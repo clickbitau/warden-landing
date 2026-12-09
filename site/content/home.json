@@ -1,0 +1,888 @@
+{
+  "hero": {
+    "badge": "Free router OS for homes and small offices",
+    "titleA": "Professional networking.",
+    "titleB": "Without the network engineer.",
+    "lead": "WardenOS turns a spare PC or mini PC into a powerful router with guest Wi-Fi, parental controls, ad blocking and VPN — all managed from your browser or phone.",
+    "ctas": [
+      {
+        "label": "Install it free",
+        "href": "/install",
+        "style": "primary"
+      },
+      {
+        "label": "See the console",
+        "href": "#screens",
+        "style": "outline"
+      }
+    ],
+    "ticks": [
+      "No Linux skills",
+      "No cloud account",
+      "Mistakes undo themselves"
+    ],
+    "panel": {
+      "model": "GW-1 · 8×1G · 2×SFP+",
+      "ariaLabel": "WardenOS gateway front panel — select a port",
+      "sfpLabel": "SFP+",
+      "autoTitle": "Set up for you automatically"
+    },
+    "ports": [
+      {
+        "iface": "eth0",
+        "role": "Internet",
+        "kind": "wan",
+        "link": true,
+        "act": true,
+        "speed": "1.1s",
+        "state": "connected · 1 Gb/s",
+        "says": "Your main internet line. During setup WardenOS spotted the internet on this port, suggested it, and told you why.",
+        "derived": [
+          "internet sharing (NAT)",
+          "health checks",
+          "nothing gets in uninvited"
+        ]
+      },
+      {
+        "iface": "eth1",
+        "role": "Backup internet",
+        "kind": "wan",
+        "link": true,
+        "act": false,
+        "speed": "4.5s",
+        "state": "standby",
+        "says": "A 4G/5G modem kept in reserve. If the main line fails, everyone moves here automatically and you get a notification.",
+        "derived": [
+          "automatic failover",
+          "health checks",
+          "phone alert"
+        ]
+      },
+      {
+        "iface": "eth2",
+        "role": "Family",
+        "kind": "lan",
+        "link": true,
+        "act": true,
+        "speed": "1.6s",
+        "state": "connected · 1 Gb/s",
+        "says": "Your own computers and phones. The trusted network can reach everything in your home.",
+        "derived": [
+          "addresses handed out",
+          "local names",
+          "full access"
+        ]
+      },
+      {
+        "iface": "eth3",
+        "role": "Guests",
+        "kind": "guest",
+        "link": true,
+        "act": true,
+        "speed": "2.1s",
+        "state": "connected",
+        "says": "Visitors get the internet and nothing else — not your printer, not your laptop. You only chose “Guest”.",
+        "derived": [
+          "separate network",
+          "internet only",
+          "no access to your devices"
+        ]
+      },
+      {
+        "iface": "eth4",
+        "role": "Smart home",
+        "kind": "iot",
+        "link": true,
+        "act": true,
+        "speed": "2.8s",
+        "state": "connected",
+        "says": "Smart plugs, TVs and speakers. They reach the internet only; your phone can still control them.",
+        "derived": [
+          "separate network",
+          "internet only",
+          "your phone can still reach them"
+        ]
+      },
+      {
+        "iface": "eth5",
+        "role": "Lab",
+        "kind": "iso",
+        "link": true,
+        "act": false,
+        "speed": "6s",
+        "state": "connected",
+        "says": "An isolated network reaches nothing at all — not even the internet. For devices you don’t trust.",
+        "derived": [
+          "fully isolated",
+          "no internet",
+          "no neighbours"
+        ]
+      },
+      {
+        "iface": "eth6",
+        "role": "Backup router",
+        "kind": "ha",
+        "link": true,
+        "act": true,
+        "speed": "3.4s",
+        "state": "paired",
+        "says": "A cable to a second WardenOS box. If this one ever fails, the other takes over (business feature).",
+        "derived": [
+          "automatic takeover",
+          "shared address",
+          "connections kept"
+        ]
+      },
+      {
+        "iface": "eth7",
+        "role": "Free port",
+        "kind": "free",
+        "link": false,
+        "act": false,
+        "speed": "0s",
+        "state": "no cable",
+        "says": "Nothing plugged in yet. Give it a job in a couple of clicks under Equipment.",
+        "derived": [
+          "ready when you are"
+        ]
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Everything a modern network needs. Nothing you have to learn first.",
+    "items": [
+      {
+        "icon": "M12 3v12M7 10l5 5 5-5M5 21h14",
+        "t": "Set up in minutes",
+        "d": "Copy one file to a spare computer and switch it on. A setup wizard does the rest — no Linux, no commands."
+      },
+      {
+        "icon": "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
+        "t": "Mistakes undo themselves",
+        "d": "Every change rolls back after 90 seconds unless you confirm it. You can never lock yourself out."
+      },
+      {
+        "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6",
+        "t": "Family and guests, sorted",
+        "d": "Separate guest Wi-Fi, bedtimes, daily time limits and safe search — per person, not per device."
+      },
+      {
+        "icon": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4",
+        "t": "Safer by default",
+        "d": "Ads and malware blocked for every device, smart gadgets kept apart, and nothing can get in uninvited."
+      }
+    ]
+  },
+  "console": {
+    "id": "screens",
+    "eyebrow": "The console",
+    "title": "One clear answer at the top of every screen.",
+    "lead": "Real screenshots from WardenOS. Each page tells you first whether things are working, then gives you the one control you need.",
+    "tablistLabel": "Console screens",
+    "urlBase": "https://192.168.1.1",
+    "moreLabel": "How to use it →",
+    "moreHref": "/guides",
+    "shots": [
+      {
+        "label": "Dashboard",
+        "route": "/",
+        "caption": "One verdict at the top, then anything that needs your attention and how the hardware is doing.",
+        "img": "/images/site/dashboard-clean.webp",
+        "alt": "WardenOS Dashboard: internet working, needs-attention list and equipment health"
+      },
+      {
+        "label": "Devices",
+        "route": "/clients",
+        "caption": "Every device on your network, who it belongs to, and how much it used today.",
+        "img": "/images/site/clients.webp",
+        "alt": "WardenOS Devices page listing every device"
+      },
+      {
+        "label": "People",
+        "route": "/people",
+        "caption": "Bedtimes, safe search, daily limits and a pause button — per person, across all their devices.",
+        "img": "/images/site/people.webp",
+        "alt": "WardenOS People page with bedtime, safe search and daily limits"
+      },
+      {
+        "label": "Filtering",
+        "route": "/filtering",
+        "caption": "Turn ad and malware blocking up or down, and check why any website is blocked.",
+        "img": "/images/site/filtering-lists.webp",
+        "alt": "WardenOS Filtering with blocklists and strictness"
+      },
+      {
+        "label": "Firewall",
+        "route": "/firewall",
+        "caption": "Who may talk to whom, worked out from what each network is for. Change it with one click.",
+        "img": "/images/site/firewall-zones.webp",
+        "alt": "WardenOS firewall zone matrix"
+      },
+      {
+        "label": "Topology",
+        "route": "/topology",
+        "caption": "A live map of your internet, router, switches and Wi-Fi points.",
+        "img": "/images/site/topology-tech.webp",
+        "alt": "WardenOS topology map"
+      }
+    ]
+  },
+  "how": {
+    "id": "how",
+    "eyebrow": "How it works",
+    "title": "Three steps. No rulebook to write.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Install on any spare computer",
+        "text": "Copy one file to a PC, mini PC or virtual machine, switch it on and open the address it shows. About fifteen minutes.",
+        "cta": "Install guide →",
+        "href": "/install"
+      },
+      {
+        "num": "02",
+        "title": "Say what each network is for",
+        "text": "Family, guests, smart gadgets. Pick the purpose and WardenOS writes every security rule for you.",
+        "cta": "Try it below ↓",
+        "href": "#intent"
+      },
+      {
+        "num": "03",
+        "title": "Apply with a safety net",
+        "text": "Every change undoes itself after 90 seconds unless you confirm it. A mistake can never lock you out.",
+        "cta": "Try it below ↓",
+        "href": "#loop"
+      }
+    ]
+  },
+  "intent": {
+    "id": "intent",
+    "step": "Step 02 · try it",
+    "title": "Pick a purpose. Watch the rules write themselves.",
+    "lead": "These are the exact rules WardenOS applies — nothing is simplified for the demo.",
+    "groupLabel": "Network purpose",
+    "chooseTitle": "What you choose",
+    "derivedTitle": "What WardenOS sets up for you",
+    "default": "guest",
+    "purposes": [
+      {
+        "key": "lan",
+        "label": "Family",
+        "hint": "your own devices",
+        "name": "Trusted network",
+        "vlan": "null",
+        "subnet": "10.10.10.0/24",
+        "plain": "Your own computers and phones. They can reach everything.",
+        "rows": [
+          {
+            "k": "Internet",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Your other networks",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Reachable from your devices",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Casting and AirPlay",
+            "v": "✓ Works",
+            "good": true
+          }
+        ]
+      },
+      {
+        "key": "guest",
+        "label": "Guests",
+        "hint": "visitors",
+        "name": "Guest network",
+        "vlan": "30",
+        "subnet": "10.10.30.0/24",
+        "plain": "Visitors get the internet and nothing else.",
+        "rows": [
+          {
+            "k": "Internet",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Your other networks",
+            "v": "✕ Blocked",
+            "good": false
+          },
+          {
+            "k": "Reachable from your devices",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Casting and AirPlay",
+            "v": "✕ Off",
+            "good": false
+          }
+        ]
+      },
+      {
+        "key": "iot",
+        "label": "Smart home",
+        "hint": "gadgets, TVs, cameras",
+        "name": "Smart-home network",
+        "vlan": "40",
+        "subnet": "10.10.40.0/24",
+        "plain": "Your phone can control the gadgets; a hacked gadget can’t reach your laptop.",
+        "rows": [
+          {
+            "k": "Internet",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Your other networks",
+            "v": "✕ Blocked",
+            "good": false
+          },
+          {
+            "k": "Reachable from your devices",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Casting and AirPlay",
+            "v": "✓ From your devices",
+            "good": true
+          }
+        ]
+      },
+      {
+        "key": "isolated",
+        "label": "Isolated",
+        "hint": "trust nothing",
+        "name": "Isolated network",
+        "vlan": "50",
+        "subnet": "10.10.50.0/24",
+        "plain": "Reaches nothing at all — not even the internet.",
+        "rows": [
+          {
+            "k": "Internet",
+            "v": "✕ Blocked",
+            "good": false
+          },
+          {
+            "k": "Your other networks",
+            "v": "✕ Blocked",
+            "good": false
+          },
+          {
+            "k": "Reachable from your devices",
+            "v": "✓ Yes",
+            "good": true
+          },
+          {
+            "k": "Casting and AirPlay",
+            "v": "✕ Off",
+            "good": false
+          }
+        ]
+      }
+    ]
+  },
+  "loop": {
+    "id": "loop",
+    "step": "Step 03 · try it",
+    "title": "Make a change. Confirm it — or let it undo itself.",
+    "lead": "If a change cuts you off, you can't confirm it — so it rolls back on its own. Both are kept in History.",
+    "demoNote": "Demo: 20 seconds. On a real router: 90 seconds.",
+    "countdownSeconds": 20,
+    "changeMsg": "Renamed the site to “Branch Office”",
+    "historyTitle": "History",
+    "historySub": "every change is saved",
+    "historyFoot": "Changed your mind days later? Open History and roll back any change with one click.",
+    "historySeed": [
+      {
+        "rev": 1,
+        "msg": "Starting configuration",
+        "tag": "setup",
+        "kind": "ok"
+      }
+    ],
+    "confirmLabel": "Confirm",
+    "lockoutLabel": "Pretend I'm locked out",
+    "phases": {
+      "idle": {
+        "title": "Rename the site to “Branch Office”",
+        "text": "Press Apply. You then have 20 seconds to confirm — or pretend the change locked you out.",
+        "big": "—",
+        "small": "ready",
+        "applyLabel": "Apply change"
+      },
+      "counting": {
+        "title": "The change is live — confirm it",
+        "text": "Still able to use the network? Press Confirm. Cut off? Do nothing: it reverts on its own.",
+        "small": "seconds left"
+      },
+      "kept": {
+        "title": "✓ Confirmed and kept",
+        "text": "Saved in History. You can still roll it back any time.",
+        "big": "✓",
+        "small": "kept",
+        "applyLabel": "Try again"
+      },
+      "reverted": {
+        "title": "↺ Undone automatically",
+        "text": "Nobody confirmed, so the change rolled back and you got an alert. Nothing was lost.",
+        "big": "↺",
+        "small": "rolled back",
+        "applyLabel": "Try again"
+      }
+    }
+  },
+  "online": {
+    "id": "online",
+    "eyebrow": "Always online",
+    "title": "Internet down? Nobody notices.",
+    "lead": "Add a 4G/5G modem as a backup line. If your main connection stops answering, WardenOS moves everyone across automatically and sends a note to your phone.",
+    "labels": {
+      "internet": "Internet",
+      "main": "Main line · fibre",
+      "backup": "Backup · 4G/5G",
+      "gateway": "WardenOS gateway",
+      "switch": "Switch",
+      "aps": [
+        "Wi-Fi · Hallway",
+        "Wi-Fi · Office",
+        "Wi-Fi · Studio"
+      ]
+    },
+    "ok": {
+      "verdict": "Online",
+      "text": "Both lines are healthy. The main line carries traffic; the backup waits on standby.",
+      "btn": "Try it: cut the main line",
+      "mainState": "in use",
+      "backupState": "on standby"
+    },
+    "cut": {
+      "verdict": "Still online",
+      "text": "The main line went down. Everyone moved to the 4G/5G backup automatically, and you got a notification.",
+      "btn": "Restore the main line",
+      "mainState": "down",
+      "backupState": "in use"
+    }
+  },
+  "security": {
+    "id": "security",
+    "eyebrow": "Safer by default",
+    "title": "Five layers of protection, switched on in minutes.",
+    "lead": "Each layer catches what the one before it can't see. Pick a layer to see what it stops.",
+    "centerLabel": "Your network",
+    "rings": [
+      {
+        "title": "Firewall",
+        "r": 330,
+        "c": "#f4a36b",
+        "stops": "Stops anyone on the internet from getting in, and keeps guests and gadgets away from your computers.",
+        "detail": "Nothing can connect in unless you open a door on purpose.",
+        "where": "Security → Firewall"
+      },
+      {
+        "title": "Ad & malware blocking",
+        "r": 266,
+        "c": "#e0a854",
+        "stops": "Blocks ads, trackers, malware and phishing sites — on every device, with nothing to install.",
+        "detail": "Uses well-known blocklists. If a site you need is blocked, allow it in one click.",
+        "where": "Security → Filtering"
+      },
+      {
+        "title": "Attack detection",
+        "r": 202,
+        "c": "#f07178",
+        "stops": "Spots known attacks hidden inside normal traffic and alerts you.",
+        "detail": "Starts in “alert only” so you can see what it finds before letting it block.",
+        "where": "Security → Intrusion detection"
+      },
+      {
+        "title": "App control",
+        "r": 140,
+        "c": "#b49cff",
+        "stops": "Recognises apps like games or social media and blocks them for one person, or at set hours.",
+        "detail": "Seeing which apps are used is free; detailed blocking is a business feature.",
+        "where": "Security → App control"
+      },
+      {
+        "title": "Your login",
+        "r": 92,
+        "c": "#53b1ff",
+        "stops": "Protects the router itself with two-step sign-in or a passkey.",
+        "detail": "Everyone else gets their own login with only the access they need.",
+        "where": "Account · Users"
+      }
+    ]
+  },
+  "audiences": {
+    "id": "for",
+    "eyebrow": "Who it's for",
+    "title": "From the family home to the small office.",
+    "items": [
+      {
+        "tag": "Families",
+        "t": "Homes",
+        "d": "A safer, calmer home network that the whole family can live with.",
+        "highlight": false,
+        "items": [
+          "Guest Wi-Fi in two clicks",
+          "Bedtimes and daily limits per child",
+          "Ads blocked on every device",
+          "Pause the internet from your phone",
+          "Smart gadgets kept apart"
+        ]
+      },
+      {
+        "tag": "Small business",
+        "t": "Offices & shops",
+        "d": "Business-grade networking without a full-time IT person.",
+        "highlight": true,
+        "items": [
+          "Backup internet line that switches itself",
+          "Separate staff, guest and device networks",
+          "Secure remote access for staff",
+          "Attack alerts and activity reports",
+          "A standby router for zero downtime"
+        ]
+      },
+      {
+        "tag": "Enthusiasts & IT",
+        "t": "Home labs & IT pros",
+        "d": "All the depth you want, with guard-rails that stop late-night mistakes.",
+        "highlight": false,
+        "items": [
+          "VLANs, routing, OSPF and BGP",
+          "WireGuard, Tailscale and IPsec",
+          "Full API and command line",
+          "Every change versioned and reversible",
+          "Ports named by hardware, never renumbered"
+        ]
+      }
+    ]
+  },
+  "app": {
+    "id": "app",
+    "eyebrow": "The WardenOS app · iPhone, iPad and Android",
+    "title": "Your whole network, in your pocket.",
+    "lead": "Pause the internet at dinner, see who is online, block an app or get told the moment something needs you. These are real screens from the app.",
+    "tablistLabel": "App screens",
+    "stores": [
+      {
+        "top": "Download on the",
+        "bottom": "App Store",
+        "href": "https://apps.apple.com/app/id6811581709",
+        "style": "solid"
+      },
+      {
+        "top": "Get it on",
+        "bottom": "Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.wardenos.app",
+        "style": "outline"
+      }
+    ],
+    "themeDarkLabel": "Show light mode",
+    "themeLightLabel": "Show dark mode",
+    "tabs": [
+      {
+        "key": "home",
+        "t": "Home",
+        "d": "Is the internet OK, and does anything need you? One glance tells you."
+      },
+      {
+        "key": "pause",
+        "t": "Pause",
+        "d": "Stop the internet for one person in two taps. Everything at home keeps working."
+      },
+      {
+        "key": "person",
+        "t": "People",
+        "d": "Each person’s devices, screen time, bedtimes and blocked apps."
+      },
+      {
+        "key": "devices",
+        "t": "Devices",
+        "d": "Everything on your network, grouped by who owns it."
+      },
+      {
+        "key": "apps",
+        "t": "Apps",
+        "d": "Block TikTok, YouTube or Roblox — for one person, always or at set hours."
+      },
+      {
+        "key": "insights",
+        "t": "Insights",
+        "d": "Where the internet went today, and which devices used it."
+      },
+      {
+        "key": "settings",
+        "t": "Settings",
+        "d": "Wi-Fi, networks, VPN and updates, without the jargon."
+      }
+    ],
+    "images": {
+      "dark": {
+        "home": "/images/site/m-dark-home.webp",
+        "insights": "/images/site/m-dark-insights.webp",
+        "devices": "/images/site/m-dark-devices.webp",
+        "apps": "/images/site/m-dark-apps.webp",
+        "settings": "/images/site/m-dark-settings.webp",
+        "pause": "/images/site/m-dark-pause.webp",
+        "person": "/images/site/m-dark-person.webp"
+      },
+      "light": {
+        "home": "/images/site/m-light-home.webp",
+        "insights": "/images/site/m-light-insights.webp",
+        "devices": "/images/site/m-light-devices.webp",
+        "apps": "/images/site/m-light-apps.webp",
+        "settings": "/images/site/m-light-settings.webp",
+        "pause": "/images/site/m-light-pause.webp",
+        "person": "/images/site/m-light-person.webp"
+      }
+    },
+    "anywhere": [
+      {
+        "icon": "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",
+        "t": "Alerts that matter",
+        "d": "Internet down, a new device, someone trying to get in. Each alert says what happened and offers the fix."
+      },
+      {
+        "icon": "M3 12h4l3-8 4 16 3-8h4",
+        "t": "Works away from home",
+        "d": "Reach your router over Tailscale or WireGuard. Set up a phone by scanning a QR code."
+      },
+      {
+        "icon": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20",
+        "t": "No cloud account",
+        "d": "The app talks only to your own router. Lose your phone and you lose nothing on the network."
+      },
+      {
+        "icon": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7H4z",
+        "t": "Face ID and widgets",
+        "d": "Unlock with Face ID or Touch ID, and check the internet from a home-screen widget."
+      }
+    ]
+  },
+  "guides": {
+    "id": "guides",
+    "eyebrow": "How-to guides",
+    "title": "Pick a job. We’ll walk you through it.",
+    "cta": "See all guides →",
+    "ctaHref": "/guides",
+    "items": [
+      {
+        "t": "Change the Wi-Fi password",
+        "d": "Rename your Wi-Fi or set a new password everywhere at once.",
+        "time": "3 min",
+        "href": "/guides"
+      },
+      {
+        "t": "Make a guest Wi-Fi",
+        "d": "Give visitors internet without access to your devices.",
+        "time": "5 min",
+        "href": "/guides"
+      },
+      {
+        "t": "Set bedtimes and limits",
+        "d": "Pause, schedule and limit the internet per person.",
+        "time": "4 min",
+        "href": "/guides"
+      },
+      {
+        "t": "Block ads and malware",
+        "d": "Turn on protection for every device in the house.",
+        "time": "3 min",
+        "href": "/guides"
+      },
+      {
+        "t": "Reach home from your phone",
+        "d": "Set up a private connection with a QR code.",
+        "time": "6 min",
+        "href": "/guides"
+      },
+      {
+        "t": "Undo a change",
+        "d": "Go back to how things were with one click.",
+        "time": "2 min",
+        "href": "/guides"
+      }
+    ]
+  },
+  "editions": {
+    "id": "editions",
+    "eyebrow": "Pricing",
+    "title": "Free for your home. Business when you need more.",
+    "lead": "Both editions are the same software. Business adds features with a licence key — no reinstall, no new hardware.",
+    "free": {
+      "tag": "Free",
+      "price": "$0",
+      "priceSub": "for a home or single site",
+      "blurb": "A complete router with no time limit and no feature walls for a home.",
+      "items": [
+        "Router, firewall, Wi-Fi networks and guest Wi-Fi",
+        "Web console and phone app",
+        "Changes that undo themselves, with full history",
+        "Remote access with WireGuard and Tailscale",
+        "Device and per-person activity",
+        "Ad, tracker and malware blocking",
+        "Parental controls: pause, bedtime, limits, safe search",
+        "Smooth video calls during big downloads"
+      ],
+      "cta": {
+        "label": "Install free",
+        "href": "/install"
+      }
+    },
+    "business": {
+      "tag": "Business",
+      "badge": "Everything in Free, plus",
+      "price": "On request",
+      "priceSub": "tailored to your sites",
+      "blurb": "For offices, shops and anyone running more than one site.",
+      "items": [
+        {
+          "t": "Standby router",
+          "d": "a second box takes over in seconds if the first fails"
+        },
+        {
+          "t": "Multiple sites",
+          "d": "see and manage every office from one place"
+        },
+        {
+          "t": "Detailed app blocking",
+          "d": "recognises apps beyond their web addresses"
+        },
+        {
+          "t": "Managed attack-detection rules",
+          "d": "kept up to date for you"
+        },
+        {
+          "t": "30-day history and reports",
+          "d": "scheduled reports and CSV export"
+        },
+        {
+          "t": "Single sign-on",
+          "d": "staff sign in with your company account"
+        },
+        {
+          "t": "Remote access relay",
+          "d": "reach sites behind 4G or CGNAT without Tailscale or port forwarding"
+        },
+        {
+          "t": "Sage with a hosted AI model",
+          "d": "ask questions about your network in plain words"
+        },
+        {
+          "t": "Support",
+          "d": "direct help from the ClickBIT team in Australia"
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Get a quote",
+          "href": "mailto:sales@clickbit.com.au?subject=WardenOS%20Business%20quote",
+          "style": "primary"
+        },
+        {
+          "label": "Compare every feature",
+          "href": "/features",
+          "style": "outline"
+        }
+      ]
+    },
+    "licence": {
+      "title": "How a Business licence works",
+      "steps": [
+        {
+          "n": "1",
+          "t": "Get your key",
+          "d": "ClickBIT sends you a licence key. It starts with CR1-."
+        },
+        {
+          "n": "2",
+          "t": "Paste it in",
+          "d": "System → Licence on the router. Features switch on straight away."
+        },
+        {
+          "n": "3",
+          "t": "Works offline",
+          "d": "The key is checked on the router itself, so it works without the internet."
+        },
+        {
+          "n": "4",
+          "t": "Never cuts you off",
+          "d": "If a licence lapses, only Business extras switch off. Your network keeps running."
+        }
+      ]
+    }
+  },
+  "faq": {
+    "id": "faq",
+    "eyebrow": "Questions",
+    "title": "What people ask first.",
+    "items": [
+      {
+        "q": "Do I need to know Linux?",
+        "a": "No. You install it by copying a file to a computer, then do everything in a web browser or the phone app. There is nothing to type in a terminal."
+      },
+      {
+        "q": "What hardware do I need?",
+        "a": "A spare PC or mini PC with at least two network ports, or a virtual machine (2+ CPUs, 2 GB memory, 16 GB disk). More ports let you wire more networks separately."
+      },
+      {
+        "q": "What if I make a mistake?",
+        "a": "Every change applies with a 90-second countdown. If you don’t confirm it — for example because the change cut you off — it undoes itself. Every change is also kept in History."
+      },
+      {
+        "q": "Does it need the cloud or an account?",
+        "a": "No. It runs entirely on your own box. Cloud services are optional extras, never required."
+      },
+      {
+        "q": "Is it really free?",
+        "a": "Yes for a home or single site — including parental controls, ad blocking, VPN and the phone app. Business adds what offices need: a standby router, multiple sites, single sign-on, longer history and support."
+      },
+      {
+        "q": "Will it work with my Wi-Fi?",
+        "a": "WardenOS manages Wi-Fi access points that run OpenWrt; many existing ones can be adopted with a small add-on, without reflashing."
+      },
+      {
+        "q": "How do updates work?",
+        "a": "Most install without a restart and roll back on their own if something isn’t healthy. Bigger ones keep the previous version so you can always go back."
+      },
+      {
+        "q": "Is it ready for my business?",
+        "a": "WardenOS is new. Routing, firewall, addresses, DNS and the console work today; several business features are still being built. Try it at home or in a test setup first."
+      }
+    ]
+  },
+  "plug": {
+    "id": "plug",
+    "off": {
+      "tag": "Ready when you are",
+      "title": "A working router in about fifteen minutes.",
+      "btn": "Plug it in"
+    },
+    "on": {
+      "tag": "● Connected · open https://192.168.1.1",
+      "title": "Online. Welcome to WardenOS.",
+      "btn": "Unplug"
+    },
+    "lead": "Download the image, plug in the computer, open the address on its screen. The setup wizard finds your internet connection for you.",
+    "cta": {
+      "label": "Install it free",
+      "href": "/install"
+    }
+  },
+  "_hidden": [],
+  "seo": {
+    "title": "WardenOS — the router OS you cannot lock yourself out of",
+    "description": "WardenOS turns a spare PC or mini PC into a powerful router with guest Wi-Fi, parental controls, ad blocking and VPN."
+  }
+}

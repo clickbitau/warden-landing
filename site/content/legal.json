@@ -1,0 +1,254 @@
+{
+  "hero": {
+    "eyebrow": "Legal",
+    "title": "Privacy, terms and how to reach us.",
+    "lead": "WardenOS is made by ClickBIT in Western Australia. These pages are written to be read, not skimmed past. Last updated [date of publication].",
+    "jumps": [
+      {
+        "href": "#privacy",
+        "t": "Privacy policy",
+        "d": "What we collect, and what we don’t"
+      },
+      {
+        "href": "#terms",
+        "t": "Terms of use",
+        "d": "Using the site and the software"
+      },
+      {
+        "href": "#licence",
+        "t": "Licence",
+        "d": "Free and Business editions"
+      },
+      {
+        "href": "#security",
+        "t": "Security",
+        "d": "Report a vulnerability"
+      },
+      {
+        "href": "#contact",
+        "t": "Contact",
+        "d": "Sales, privacy and support"
+      }
+    ]
+  },
+  "privacy": {
+    "id": "privacy",
+    "num": "01",
+    "title": "Privacy policy",
+    "intro": "This policy explains how ClickBIT (ABN [ABN]) handles personal information under the Privacy Act 1988 (Cth) and the Australian Privacy Principles. It covers this website, the WardenOS software and the WardenOS app.",
+    "promises": [
+      {
+        "t": "Your network stays yours",
+        "d": "The devices on your network, what they visit, your Wi-Fi passwords and your family settings are stored on your router. They are not sent to us."
+      },
+      {
+        "t": "No account to use the app",
+        "d": "The WardenOS app connects only to your own router. Your sign-in lives on the router, not in a ClickBIT cloud account."
+      },
+      {
+        "t": "We only keep what you send us",
+        "d": "Enquiries, licences, updates and support. Nothing else, and we never sell personal information."
+      }
+    ],
+    "sections": [
+      {
+        "h": "What we collect",
+        "p": "We collect personal information only when you give it to us or when it is needed to provide a service you asked for:",
+        "list": [
+          {
+            "k": "Enquiries and support:",
+            "v": "your name, email address, company and whatever you write to us."
+          },
+          {
+            "k": "Business licences and billing:",
+            "v": "contact and billing details, your licence key, the site it is for, and — when a router activates its licence — a router identifier and its WardenOS version."
+          },
+          {
+            "k": "Software updates:",
+            "v": "when your router checks for updates, it sends its version and update channel so we can offer the right update."
+          },
+          {
+            "k": "This website:",
+            "v": "standard server logs such as your IP address, browser type, pages visited and the time of the visit."
+          }
+        ]
+      },
+      {
+        "h": "What we don’t collect",
+        "p": "WardenOS is designed so that your network data stays on your router. We do not receive your device lists, browsing or DNS history, traffic, Wi-Fi passwords, people profiles or parental-control settings. The app shows information straight from your router; its alerts are produced on your phone from what your router reports."
+      },
+      {
+        "h": "Services your router may contact",
+        "p": "Some features need your router to contact other services. They only do so if you use the feature, and each service has its own privacy policy:",
+        "list": [
+          {
+            "k": "Blocklists and threat feeds:",
+            "v": "downloaded from the list providers you choose."
+          },
+          {
+            "k": "Speed tests:",
+            "v": "run against public speed-test servers."
+          },
+          {
+            "k": "Remote access and VPN:",
+            "v": "Tailscale or a VPN provider, if you set one up."
+          },
+          {
+            "k": "Sage with a hosted AI model:",
+            "v": "Business edition only. Your question and the network details needed to answer it are sent to the model provider. Sage’s built-in answers stay on your router."
+          }
+        ]
+      },
+      {
+        "h": "Why we use it",
+        "p": "To answer your questions, issue and manage licences, deliver updates, provide support, bill you, keep our services secure, and meet our legal obligations. We don’t use it for anything else without your consent."
+      },
+      {
+        "h": "How we store and protect it",
+        "p": "We store personal information with service providers we choose carefully, and take reasonable steps to protect it from misuse, loss and unauthorised access. Some of these providers may store information outside Australia, including in [countries — list them once hosting providers are confirmed]."
+      },
+      {
+        "h": "Your choices",
+        "p": "You can ask what personal information we hold about you and ask us to correct it. You can also deal with us anonymously or under a pseudonym where that is practical — for example, a general sales question."
+      },
+      {
+        "h": "Complaints",
+        "p": "If you think we have mishandled your personal information, email privacy@clickbit.com.au. We will reply within 30 days. If you are not satisfied with our answer, you can complain to the Office of the Australian Information Commissioner at oaic.gov.au."
+      },
+      {
+        "h": "Cookies",
+        "p": "This website does not use advertising cookies. [Confirm: list any analytics or essential cookies this site uses once it is built.]"
+      },
+      {
+        "h": "Changes to this policy",
+        "p": "We will update this page if our practices change, and change the date at the top. The WardenOS app links to this policy from its store listing and from inside the app."
+      }
+    ]
+  },
+  "terms": {
+    "id": "terms",
+    "num": "02",
+    "title": "Terms of use",
+    "sections": [
+      {
+        "h": "Using this website",
+        "p": "The information on this site is general. We work to keep it accurate, but features and details may change as WardenOS develops."
+      },
+      {
+        "h": "Early release",
+        "p": "WardenOS is new software. Features marked “being built” are not finished. Test it before relying on it for a business, and keep a backup of your settings."
+      },
+      {
+        "h": "Using the software",
+        "p": "The Free edition can be used at no cost for a home or a single site. The Business edition is used under the licence agreement you accept when you buy it."
+      },
+      {
+        "h": "Your responsibilities",
+        "p": "You are responsible for the network you run WardenOS on, for keeping your admin sign-in secure, and for following the law in how you monitor or filter the people who use your network."
+      },
+      {
+        "h": "Australian Consumer Law",
+        "p": "Nothing in these terms excludes, restricts or changes any consumer guarantee, right or remedy you have under the Australian Consumer Law that cannot lawfully be excluded."
+      },
+      {
+        "h": "Our liability",
+        "p": "To the extent the law allows, we are not liable for indirect or consequential loss arising from use of this website or the Free edition. Where our liability cannot be excluded but can be limited, it is limited to supplying the services again or paying for them to be supplied again."
+      },
+      {
+        "h": "Governing law",
+        "p": "These terms are governed by the laws of Western Australia, and the courts of Western Australia have jurisdiction."
+      }
+    ]
+  },
+  "licence": {
+    "id": "licence",
+    "num": "03",
+    "title": "Licence",
+    "cards": [
+      {
+        "tag": "Free",
+        "t": "Free edition",
+        "d": "Use WardenOS at no cost for a home or a single site, with no time limit. Business features are simply not switched on.",
+        "highlight": false
+      },
+      {
+        "tag": "Business",
+        "t": "Business edition",
+        "d": "A licence key from ClickBIT switches on Business features. The key is checked on the router itself. If it lapses, only Business features stop — routing and your access are never cut off.",
+        "highlight": true
+      },
+      {
+        "tag": "Third-party",
+        "t": "Components we build on",
+        "d": "WardenOS includes open-source components such as Linux, nftables, Kea, Unbound and Suricata. Each stays under its own licence; the full list and notices are available on request.",
+        "highlight": false
+      }
+    ]
+  },
+  "security": {
+    "id": "security",
+    "num": "04",
+    "title": "Report a security issue",
+    "lead": "WardenOS sits between a network and the internet, so security problems matter. We would much rather hear about one from you than from an incident. Please report it privately — not in a public forum.",
+    "cta": {
+      "label": "Email security@clickbit.com.au",
+      "href": "mailto:security@clickbit.com.au?subject=WardenOS%20security%20report"
+    },
+    "note": "WardenOS is pre-release. Supported versions and a security update policy will be published before version 1.0.",
+    "cards": [
+      {
+        "t": "What to include",
+        "d": "What the issue is, how to reproduce it, which version, and what an attacker could gain. A clear description helps more than a working exploit."
+      },
+      {
+        "t": "What happens next",
+        "d": "We acknowledge your report, tell you whether we see it as a vulnerability and why, and keep you updated while we fix it."
+      },
+      {
+        "t": "Credit",
+        "d": "We credit you when the fix ships, unless you’d rather we didn’t."
+      },
+      {
+        "t": "In scope",
+        "d": "WardenOS images and packages, the WardenOS app, the access-point add-on and ClickBIT licence and update services. Bugs in upstream projects belong with those projects — but tell us if our setup makes them worse."
+      }
+    ]
+  },
+  "contact": {
+    "id": "contact",
+    "num": "05",
+    "title": "Contact",
+    "cards": [
+      {
+        "k": "Sales and Business licences",
+        "v": "sales@clickbit.com.au",
+        "d": "Quotes, licences and billing.",
+        "href": "mailto:sales@clickbit.com.au"
+      },
+      {
+        "k": "Support",
+        "v": "support@clickbit.com.au",
+        "d": "Help with installing and running WardenOS.",
+        "href": "mailto:support@clickbit.com.au"
+      },
+      {
+        "k": "Privacy",
+        "v": "privacy@clickbit.com.au",
+        "d": "Access, correction and complaints.",
+        "href": "mailto:privacy@clickbit.com.au"
+      },
+      {
+        "k": "Security",
+        "v": "security@clickbit.com.au",
+        "d": "Report a vulnerability privately.",
+        "href": "mailto:security@clickbit.com.au"
+      }
+    ],
+    "org": "ClickBIT · ABN [ABN] · [registered business address], Western Australia, Australia"
+  },
+  "_hidden": [],
+  "seo": {
+    "title": "Legal — WardenOS",
+    "description": "Privacy policy, terms of use, licence details and how to contact ClickBIT."
+  }
+}

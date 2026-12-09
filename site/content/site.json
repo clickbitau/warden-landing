@@ -1,0 +1,133 @@
+{
+  "brand": {
+    "name": "WardenOS",
+    "logo": "/images/site/logo.png",
+    "home": "/"
+  },
+  "header": {
+    "nav": [
+      {
+        "id": "home",
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "id": "features",
+        "label": "Features",
+        "href": "/features"
+      },
+      {
+        "id": "guides",
+        "label": "How-to guides",
+        "href": "/guides"
+      },
+      {
+        "id": "hardware",
+        "label": "Hardware",
+        "href": "/hardware"
+      },
+      {
+        "id": "install",
+        "label": "Install",
+        "href": "/install"
+      }
+    ],
+    "cta": {
+      "label": "Download free",
+      "href": "/install"
+    }
+  },
+  "footer": {
+    "tagline": "A router OS you run on hardware you already own. Made by ClickBIT in Australia.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "All features",
+            "href": "/features"
+          },
+          {
+            "label": "Free vs Business",
+            "href": "/features#editions"
+          },
+          {
+            "label": "Phone app",
+            "href": "/#app"
+          },
+          {
+            "label": "What we don't do",
+            "href": "/features#not"
+          }
+        ]
+      },
+      {
+        "title": "Learn",
+        "links": [
+          {
+            "label": "How-to guides",
+            "href": "/guides"
+          },
+          {
+            "label": "Words explained",
+            "href": "/guides#words"
+          },
+          {
+            "label": "Install",
+            "href": "/install"
+          },
+          {
+            "label": "Hardware guide",
+            "href": "/hardware"
+          },
+          {
+            "label": "Install troubleshooting",
+            "href": "/install#help"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "Contact sales",
+            "href": "mailto:sales@clickbit.com.au"
+          },
+          {
+            "label": "Privacy policy",
+            "href": "/legal#privacy"
+          },
+          {
+            "label": "Terms of use",
+            "href": "/legal#terms"
+          },
+          {
+            "label": "Licence",
+            "href": "/legal#licence"
+          },
+          {
+            "label": "Report a security issue",
+            "href": "/legal#security"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 ClickBIT · WardenOS is a product of ClickBIT, Australia · ABN [to be added]",
+    "motto": "intent → plan → apply → confirm"
+  },
+  "links": {
+    "appStore": "https://apps.apple.com/app/id6811581709",
+    "googlePlay": "https://play.google.com/store/apps/details?id=com.wardenos.app",
+    "salesEmail": "mailto:sales@clickbit.com.au",
+    "supportEmail": "mailto:support@clickbit.com.au",
+    "privacyEmail": "mailto:privacy@clickbit.com.au",
+    "securityEmail": "mailto:security@clickbit.com.au",
+    "quoteEmail": "mailto:sales@clickbit.com.au?subject=WardenOS%20Business%20quote",
+    "hardwareQuestionEmail": "mailto:sales@clickbit.com.au?subject=WardenOS%20hardware%20question",
+    "securityReportEmail": "mailto:security@clickbit.com.au?subject=WardenOS%20security%20report"
+  }
+}

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WardenOS features</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#53b1ff;text-decoration:none}a:hover{color:#8fcbff}
+@keyframes wd-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wd-rise{animation:wd-rise .36s cubic-bezier(.22,1,.36,1)}
+.wd-card{transition:border-color .15s,background-color .15s}.wd-card:hover{border-color:rgba(83,177,255,0.6)!important;background-color:#111820!important}
+.wd-link:hover{color:#fff!important}
+button{font:inherit;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+button:focus-visible,a:focus-visible{outline:2px solid #53b1ff;outline-offset:3px}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased">
+<dc-import name="Header" current="features" hint-size="100%,80px"></dc-import>
+
+<!-- Hero -->
+<section style="background:radial-gradient(50% 80% at 50% 0%,rgba(0,112,209,0.22),rgba(0,0,0,0) 70%)">
+  <div style="max-width:1280px;margin:0 auto;padding:72px 32px 0;text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Features</div>
+    <h1 style="margin:16px auto 0;font-weight:300;font-size:clamp(38px,5vw,64px);line-height:1.05;max-width:18ch">Everything WardenOS does, on one page.</h1>
+    <p style="margin:18px auto 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:58ch">{{ totalText }} Everything a single site needs is free. Each area is marked honestly: working today, or still being built.</p>
+  </div>
+</section>
+
+<!-- At a glance index -->
+<section id="index" style="max-width:1280px;margin:0 auto;padding:48px 32px 0">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <h2 style="margin:0;font-size:22px;font-weight:600">At a glance</h2>
+    <div role="radiogroup" aria-label="Show" style="display:flex;background:#121314;border:1px solid rgba(229,229,229,0.2);border-radius:999px;padding:4px">
+      <sc-for list="{{ eds }}" as="e" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{ e.checked }}" onClick="{{ e.pick }}" style="min-height:40px;padding:6px 18px;border-radius:999px;border:0;background:{{ e.bg }};color:{{ e.ink }};font-size:14px;font-weight:600">{{ e.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(229,229,229,0.14);border:1px solid rgba(229,229,229,0.14);border-radius:18px;overflow:hidden">
+    <sc-for list="{{ areas }}" as="ix" hint-placeholder-count="5">
+      <div style="background:#0b0c0d;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px">
+        <a href="{{ ix.anchor }}" class="wd-link" style="display:block;color:#fff;text-decoration:none">
+          <span style="display:block;font-family:'JetBrains Mono',monospace;font-size:12px;color:#53b1ff">{{ ix.num }}</span>
+          <span style="display:block;margin-top:6px;font-size:18px;font-weight:600;line-height:1.25">{{ ix.kicker }}</span>
+          <span style="display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:{{ ix.stInk }}">● {{ ix.statusShort }}</span>
+        </a>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+          <sc-for list="{{ ix.rows }}" as="r" hint-placeholder-count="7">
+            <li><a href="{{ ix.anchor }}" class="wd-link" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(229,229,229,0.08);font-size:14px;color:#d6d6d6;text-decoration:none"><span>{{ r.n }}</span><span style="flex:0 0 auto;font-size:11px;font-weight:700;color:{{ r.tagInk }}">{{ r.short }}</span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin:12px 0 0;font-size:13px;color:rgba(229,229,229,0.6)"><span style="color:#53b1ff;font-weight:700">BUSINESS</span> = Business edition · <span style="color:#d6d6d6;font-weight:700">FREE</span> = in every install · <span style="color:#8fcbff;font-weight:700">FREE+</span> = free, with more in Business · click any item for details</p>
+</section>
+
+<!-- Area details -->
+<section style="max-width:1280px;margin:0 auto;padding:24px 32px 0">
+  <sc-for list="{{ detail }}" as="a" hint-placeholder-count="5">
+    <div id="{{ a.id }}" style="padding-top:80px">
+      <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(229,229,229,0.14)">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">{{ a.num }}</span>
+        <h2 style="margin:0;font-weight:300;font-size:clamp(28px,3vw,38px)">{{ a.title }}</h2>
+        <span style="font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:{{ a.stBg }};color:{{ a.stInk }}">{{ a.status }}</span>
+        <a href="#index" style="margin-left:auto;font-size:14px;font-weight:600">↑ Back to the index</a>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <div style="flex:1 1 360px;min-width:0;max-width:440px">
+          <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.75)">{{ a.sub }}</p>
+          <figure style="margin:18px 0 0;border:1px solid rgba(229,229,229,0.2);border-radius:14px;overflow:hidden;background:#000">
+            <img src="{{ a.shot }}" alt="{{ a.shotAlt }}" style="display:block;width:100%;height:240px;object-fit:cover;object-position:top">
+            <figcaption style="padding:10px 14px;font-size:12.5px;color:rgba(229,229,229,0.6);border-top:1px solid rgba(229,229,229,0.12)">Real screen · {{ a.shotAlt }}</figcaption>
+          </figure>
+        </div>
+        <div style="flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+          <sc-for list="{{ a.rows }}" as="r" hint-placeholder-count="6">
+            <div class="wd-card" style="display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                <span style="font-size:16px;font-weight:600;line-height:1.3">{{ r.n }}</span>
+                <span style="flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:0.04em;padding:4px 9px;border-radius:999px;border:1px solid {{ r.tagLine }};background:{{ r.tagBg }};color:{{ r.tagInk }}">{{ r.short }}</span>
+              </div>
+              <div style="font-size:14px;line-height:1.55;color:rgba(229,229,229,0.68)">{{ r.d }}</div>
+              <sc-if value="{{ r.hasGuide }}" hint-placeholder-val="{{ false }}"><a href="Guides.dc.html" style="margin-top:auto;font-size:13px;font-weight:600;min-height:28px;display:inline-flex;align-items:center">How-to guide →</a></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+  <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:40px;padding:40px;border:1px dashed rgba(229,229,229,0.26);border-radius:16px;text-align:center;font-size:16px;color:#cccccc">Nothing matches that filter.</div>
+  </sc-if>
+</section>
+
+<!-- Editions -->
+<section id="editions" style="max-width:1280px;margin:0 auto;padding:130px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end">
+    <h2 style="margin:0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.1;max-width:16ch">Free vs Business, line by line.</h2>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:46ch">Free is everything an excellent router for one site needs. Business adds what offices and multi-site setups need. If a licence ever lapses, your network keeps running.</p>
+  </div>
+  <div style="margin-top:32px;border:1px solid rgba(229,229,229,0.18);border-radius:16px;overflow:hidden;overflow-x:auto">
+    <div style="min-width:640px">
+      <div style="display:grid;grid-template-columns:minmax(0,2.4fr) 1fr 1fr;padding:18px 26px;background:#121314;font-size:14px;font-weight:600;color:#cccccc;border-bottom:1px solid rgba(229,229,229,0.18)"><span>What you get</span><span style="text-align:center;color:#fff">Free</span><span style="text-align:center;color:#53b1ff">Business</span></div>
+      <sc-for list="{{ table }}" as="t" hint-placeholder-count="14">
+        <div style="display:grid;grid-template-columns:minmax(0,2.4fr) 1fr 1fr;padding:14px 26px;border-bottom:1px solid rgba(229,229,229,0.08);font-size:15px;align-items:center">
+          <span>{{ t.n }}</span>
+          <span style="text-align:center;color:{{ t.fInk }}">{{ t.f }}</span>
+          <span style="text-align:center;color:{{ t.pInk }}">{{ t.p }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- Not doing -->
+<section id="not" style="max-width:1280px;margin:0 auto;padding:120px 32px 0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <h2 style="margin:0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.1">What we deliberately don't do.</h2>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:40ch">Every “no” keeps the product simple and keeps updates from breaking things.</p>
+  </div>
+  <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+    <sc-for list="{{ nots }}" as="nt" hint-placeholder-count="7">
+      <div style="padding:20px;border-radius:14px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10">
+        <div style="font-size:16px;font-weight:600"><span style="color:rgba(229,229,229,0.5);margin-right:8px">✕</span>{{ nt.n }}</div>
+        <div style="margin-top:6px;font-size:14px;line-height:1.55;color:rgba(229,229,229,0.68)">{{ nt.d }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="max-width:1280px;margin:0 auto;padding:120px 32px 140px">
+  <div style="border-radius:20px;border:1px solid rgba(83,177,255,0.45);background:radial-gradient(120% 140% at 100% 0%,rgba(0,112,209,0.28),rgba(0,0,0,0) 60%),#0b0c0d;padding:52px 48px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+    <h2 style="margin:0;font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.12;max-width:20ch">Seen enough? It's free to try on hardware you already have.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="Install.dc.html" style="background:#0070d1;color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">Install it</a>
+      <a href="Guides.dc.html" style="border:1px solid rgba(229,229,229,0.36);color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">Read the guides</a>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ed: 'all' }; }
+  renderVals() {
+    const S = this.state;
+    const ok = ['rgba(127,217,154,0.12)', '#7fd99a'], fnd = ['rgba(229,229,229,0.08)', '#cccccc'];
+    const A = [
+      ['core', 'Foundation', 'Routing, firewall and the basics', 'The OPNsense replacement. Table stakes — until all of this works, nothing else matters.', '#53b1ff', 'Working today', ok, [
+        ['Ports', 'Persistent names, live link state, blink-to-identify, unplug-to-identify, LACP bonding.', 'F', 1],
+        ['Internet (WAN)', 'DHCP, static and PPPoE; IPv6 via SLAAC and DHCPv6-PD; connectivity monitoring; multi-WAN failover and load sharing.', 'F', 1],
+        ['Networks', 'Multiple networks, 802.1Q VLANs and bridges. Pick a purpose — Trusted LAN, Guest, IoT, Isolated — and the rules derive.', 'F', 1],
+        ['Addressing', 'Kea DHCPv4/v6, reservations, options and router advertisements.', 'F', 0],
+        ['DNS', 'Unbound recursive resolver, DoT/DoH upstreams, a local zone built from leases, internal names with HTTPS.', 'F', 1],
+        ['Firewall', 'Zone matrix, plain-language rules, port forwards, NAT (SNAT/DNAT/1:1), geo and threat-feed blocking.', 'F', 1],
+        ['Routing', 'Static and policy routing; OSPF and BGP via FRR.', 'F', 0]]],
+      ['vis', 'Visibility and control', 'See everything. Decide per person.', 'The reason to switch: the screens people actually live in.', '#45c8d4', 'Visibility working today · control being built', fnd, [
+        ['Devices', 'Every device: name, IP, MAC, vendor, network, uptime, live and historical usage, per-device actions.', 'F', 1],
+        ['People', 'Devices grouped under the person who owns them, so rules follow humans.', 'F', 1],
+        ['Insights', 'Throughput by device, person, app and destination; top talkers; DNS and connection logs; security events.', 'F', 1],
+        ['Parental controls', 'Pause, bedtime schedules, daily time quotas, safe search and category rules — per person.', 'F', 1],
+        ['Web filtering', 'DNS-layer blocking of ads, trackers and malware from bring-your-own feeds, with “Check a site” and an allowlist.', 'F', 1],
+        ['App visibility', 'See which applications are in use (DNS/SNI tier).', 'F', 0],
+        ['App control at depth', 'nDPI recognises apps by behaviour and blocks them per device, network or person.', 'P', 1],
+        ['Curated web categories', 'Category databases for business filtering.', 'P', 0],
+        ['Intrusion detection', 'Suricata with managed rule sets, alert-only first; ET Open scan rules optional.', 'F', 1],
+        ['IDS/IPS feed subscriptions', 'Commercial rule feeds for organisations.', 'P', 0],
+        ['QoS', 'CAKE bufferbloat control from a speed test, per-device and per-network rate limits, prioritisation.', 'F', 1]]],
+      ['remote', 'VPN and remote access', 'Get home from anywhere — no cloud account needed.', 'WireGuard covers your own devices; IPsec covers third-party appliances.', '#b49cff', 'Foundation laid', fnd, [
+        ['WireGuard', 'Phones and laptops (QR onboarding) and site-to-site tunnels.', 'F', 1],
+        ['Tailscale', 'Operator access with advertised LAN routes, Tailscale SSH and an optional exit node.', 'F', 1],
+        ['Network VPN', 'Send the whole LAN through a commercial WireGuard provider, with a kill switch.', 'F', 1],
+        ['IPsec', 'Site-to-site with firewalls that only speak classic IPsec.', 'F', 0],
+        ['Remote access controls', 'Keys-only SSH from LAN, WireGuard or an internet allowlist; limit where the console answers.', 'F', 0],
+        ['Hosted relay', 'A convenience path when CGNAT blocks direct WireGuard. The product works fine without it.', 'P', 0],
+        ['Phone app', 'Every Simple-mode screen: Home, Insights, Devices, Apps, Settings. Alerts, widgets and Face ID. No account.', 'F', 1]]],
+      ['hw', 'Hardware and fleet', 'From one box to several sites.', 'Thin access points, heavy gateway: all policy stays central.', '#8f97ff', 'Foundation laid', fnd, [
+        ['Equipment', 'A faceplate drawn from your real NICs. Drag roles onto sockets.', 'F', 1],
+        ['Access points', 'OpenWrt plus a small Warden agent — adopt existing devices with a package, no reflash. SSIDs, bands, channels, power, roaming.', 'FP', 1],
+        ['Switches', 'Port VLANs, PoE and port stats for supported switches, vendor by vendor.', 'F', 0],
+        ['Topology', 'A live map of what plugs into what, plus a rack view.', 'F', 0],
+        ['This gateway', 'Chassis sensors, fans and power; iDRAC, iLO or XClarity out-of-band access.', 'F', 0],
+        ['Dockbit guest', 'Run one Dockbit VM beside the router; Warden balances its memory as the machine’s load changes.', 'F', 0],
+        ['High availability', 'Active/passive pair with VRRP and connection sync.', 'P', 1],
+        ['Multi-site', 'Several sites in one view, with site-to-site tunnels and shared policy.', 'P', 0]]],
+      ['ops', 'Operations and safety', 'Hard to break. Easy to fix.', 'The parts that make WardenOS safe to change on a Tuesday afternoon.', '#7fd99a', 'Working today', ok, [
+        ['Intent engine', 'Say what a network is for; Warden derives VLAN, DHCP, DNS, zone and NAT.', 'F', 1],
+        ['Staged changes', 'A pending-changes tray, a human-readable diff, and a confirm-or-auto-revert countdown.', 'F', 1],
+        ['Revisions and rollback', 'Every change is a revision. Roll back from History — the undo is itself a revision.', 'F', 1],
+        ['Drift correction', 'The reconciler repairs anything that no longer matches the configuration, and says what it found.', 'F', 0],
+        ['Backups and updates', 'Backup and restore; ZFS boot environments; live updates that roll back if unhealthy.', 'F', 1],
+        ['Recovery console', 'On the box’s own screen: set an address, reset a password, restore a revision, view logs.', 'F', 1],
+        ['Notifications', 'Incidents, not noise: “Internet is down”, “Change #4 was undone”, “New device on Guest”.', 'F', 1],
+        ['Sage assistant', 'Ask in plain words. Built-in commands work offline; hosted models come with Business.', 'FP', 0],
+        ['Accounts', 'Local users, TOTP, passkeys, roles, API tokens and an audit log.', 'F', 1],
+        ['API and CLI', 'REST and WebSocket API with OpenAPI; wardenctl over the same API.', 'F', 0],
+        ['SSO and advanced roles', 'Single sign-on and finer-grained roles for teams.', 'P', 0],
+        ['Long retention and reports', 'Longer history, scheduled reports and export.', 'P', 0]]]
+    ];
+    const SH = {
+      core: ['/_blob/206ffcf0d849dc633a42d55b6546a190', 'Firewall zone matrix'],
+      vis: ['/_blob/1629cb30f50d7a6cbea83eaa3ce9c25f', 'People with bedtime, safe search and limits'],
+      remote: ['/_blob/1874002ed7e7236b2e3b430c2904f157', 'VPN · Tailscale'],
+      hw: ['/_blob/71edfb4aa80a4e2fa744ac59eb6a3ed2', 'Topology map'],
+      ops: ['/_blob/cd962f74f0561a52b99959517b0abf54', 'History of revisions']
+    };
+    const TB = [
+      ['Routing, firewall, NAT, VLANs, DHCP, DNS, IPv6', 1, 1], ['The full web console, phone app, API and CLI', 1, 1], ['Intent engine, staged changes, revisions and rollback', 1, 1],
+      ['WireGuard, Tailscale, site-to-site, remote access', 1, 1], ['Clients, people, per-device statistics', 1, 1], ['Ad, tracker and malware blocking from free feeds', 1, 1],
+      ['Parental controls: schedules, quotas, pause, safe search', 1, 1], ['Application visibility (DNS/SNI tier)', 1, 1], ['QoS, bufferbloat control, per-device limits', 1, 1],
+      ['History retention', 'Short', 'Long + reports + export'], ['Managed access points', 'A few', 'Unlimited'],
+      ['Deep app control, curated web categories, IDS/IPS feeds', 0, 1], ['High availability, multi-site', 0, 1], ['SSO, advanced roles, remote access relay, support', 0, 1]
+    ];
+    const nots = [
+      ['A plugin marketplace', 'Features are in the product and tested, or they aren’t there. No community packages that can break an upgrade.'],
+      ['Raw rules as the main interface', 'You can read the generated ruleset, and an escape hatch exists — but the supported way is saying what you want.'],
+      ['Things that aren’t a network device', 'No proxy cache, no mail relay, no file sharing, no general container hosting.'],
+      ['OpenVPN', 'WireGuard covers your devices; IPsec covers other vendors’ appliances.'],
+      ['Requiring the cloud', 'Cloud is optional and never load-bearing. Licence checks fail open.'],
+      ['Active/active HA', 'Active/passive solves the real problem.'],
+      ['Multi-tenancy', 'One organisation, many users, roles and sites.']
+    ].map(([n, d]) => ({ n, d }));
+
+    const eds = [['all', 'Everything'], ['F', 'Free'], ['P', 'Business']].map(([id, label]) => { const on = id === S.ed; return { label, checked: on ? 'true' : 'false',
+      bg: on ? '#0070d1' : 'transparent', ink: on ? '#fff' : '#cccccc', pick: () => this.setState({ ed: id }) }; });
+    const tag = { F: ['FREE', 'rgba(229,229,229,0.3)', 'transparent', '#d6d6d6'], P: ['BUSINESS', '#0070d1', '#0070d1', '#ffffff'], FP: ['FREE+', 'rgba(83,177,255,0.5)', 'transparent', '#8fcbff'] };
+    const idxInk = { F: '#d6d6d6', P: '#53b1ff', FP: '#8fcbff' };
+    let total = 0;
+    const areas = A.map((a, i) => {
+      const rows = a[7].filter((r) => S.ed === 'all' || r[2].includes(S.ed)).map(([n, d, e, gd]) => ({ n, d, short: tag[e][0], tagLine: tag[e][1], tagBg: tag[e][2],
+        tagInk: e === 'P' ? '#ffffff' : tag[e][3], hasGuide: !!gd }));
+      const idxRows = rows.map((r) => Object.assign({}, r, { tagInk: idxInk[r.short === 'BUSINESS' ? 'P' : (r.short === 'FREE+' ? 'FP' : 'F')] }));
+      total += a[7].length;
+      const st = a[5].toLowerCase(), working = st.includes('working today'), partly = working && st.includes('being built');
+      return { id: 'a-' + a[0], anchor: '#a-' + a[0], num: String(i + 1).padStart(2, '0'), kicker: a[1], title: a[2], sub: a[3], status: a[5],
+        statusShort: partly ? 'Partly working today' : (working ? 'Working today' : 'Being built'), stBg: working ? ok[0] : fnd[0], stInk: working ? ok[1] : fnd[1],
+        shot: SH[a[0]][0], shotAlt: SH[a[0]][1], rows, idxRows };
+    }).filter((a) => a.rows.length);
+    const areasIdx = areas.map((a) => Object.assign({}, a, { rows: a.idxRows }));
+    const cell = (v) => v === 1 ? ['✓', '#7fd99a'] : v === 0 ? ['—', 'rgba(229,229,229,0.4)'] : [v, '#ffffff'];
+    const table = TB.map(([n, f, p]) => { const x = cell(f), y = cell(p); return { n, f: x[0], fInk: x[1], p: y[0], pInk: y[1] === '#ffffff' ? '#53b1ff' : y[1] }; });
+    return { eds, areas: areasIdx, detail: areas, empty: areas.length === 0, table, nots,
+      totalText: total + ' features in five areas.' };
+  }
+}
+</script>
+</body>
+</html>

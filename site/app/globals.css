@@ -1,0 +1,82 @@
+/* ── Base ─────────────────────────────────────────────── */
+:root { --wd-g: clamp(16px, 4vw, 32px); }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; background: #000; overflow-x: clip; }
+a { color: #53b1ff; text-decoration: none; }
+a:hover { color: #8fcbff; }
+pre { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+button { font: inherit; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, box-shadow .25s, transform .2s; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #53b1ff; outline-offset: 3px; }
+input::placeholder { color: rgba(229,229,229,0.5); }
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes wd-blink { 0%,100% { opacity: 1 } 50% { opacity: .2 } }
+@keyframes wd-pk { to { stroke-dashoffset: -100 } }
+@keyframes wd-pulse { 0% { transform: scale(.7); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+@keyframes wd-sweep { from { transform: translateX(-120%) } to { transform: translateX(320%) } }
+@keyframes wd-spin { to { transform: rotate(360deg) } }
+@keyframes wd-glow { 50% { opacity: .45 } }
+@keyframes wd-rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+.wd-blink { animation: wd-blink 1.1s steps(2) infinite; }
+.wd-pk { stroke-dasharray: 4 96; animation: wd-pk 2.6s linear infinite; }
+.wd-pulse { transform-box: fill-box; transform-origin: center; animation: wd-pulse 2.2s ease-out infinite; }
+.wd-spin { transform-box: fill-box; transform-origin: center; animation: wd-spin 60s linear infinite; }
+.wd-glow { animation: wd-glow 3s ease-in-out infinite; }
+.wd-sweep { animation: wd-sweep 7s cubic-bezier(.4,0,.2,1) infinite; }
+.wd-ping { transform-box: fill-box; transform-origin: center; animation: wd-pulse .9s ease-out 1s 1 both; }
+.wd-rise { animation: wd-rise .36s cubic-bezier(.22,1,.36,1); }
+
+.wd-card { transition: border-color .15s, background-color .15s, transform .2s; }
+.wd-card:hover { border-color: rgba(83,177,255,0.6) !important; transform: translateY(-2px); }
+.wd-link:hover { color: #fff !important; }
+.wd-bar { transition: width .45s cubic-bezier(.22,1,.36,1); }
+
+/* Placeholder markers on the legal page */
+.wd-tbd { background: rgba(224,168,84,0.16); color: #f2c37f; border-radius: 6px; padding: 1px 6px; font-family: 'JetBrains Mono', monospace; font-size: .88em; }
+
+/* ── Responsive chrome ────────────────────────────────── */
+.wd-burger { display: none !important; }
+@media (max-width: 899px) {
+  .wd-burger { display: inline-flex !important; }
+  .wd-nav-desktop { display: none !important; }
+}
+@media (max-width: 560px) { .wd-cta-hide { display: none !important; } }
+@media (min-width: 900px) { .wd-mnav { display: none !important; } }
+@media (max-width: 900px) { .wd-side { display: none !important; } }
+
+/* Home hero rack: shrink proportionally on small screens (scroll fallback) */
+.wd-rack { overflow-x: auto; }
+.wd-rack-in { min-width: 980px; }
+@supports (zoom: 1) {
+  @media (max-width: 860px) {
+    .wd-rack { overflow-x: hidden; }
+    .wd-rack-in { min-width: 0; zoom: calc((100vw - 2 * var(--wd-g)) / 980px); }
+  }
+}
+
+/* Compact footer on small screens: brand row + 2-col link groups */
+@media (max-width: 700px) {
+  .wd-footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 26px 16px !important; }
+  .wd-foot-brand { grid-column: 1 / -1; }
+}
+
+/* Tablets: balanced 2x2 grid so no group is orphaned on its own row */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .wd-footgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px !important; }
+}
+
+/* Tighter link rhythm on phones and tablets */
+@media (max-width: 1023px) {
+  .wd-footcol { gap: 6px !important; font-size: 13px !important; }
+  .wd-footcol-t { margin-bottom: 2px !important; }
+}
+
+/* Topology labels: shrink and allow wrap on small screens */
+@media (max-width: 700px) {
+  .wd-topo-lbl { font-size: 11px !important; }
+  .wd-topo-side { white-space: normal !important; max-width: 26vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

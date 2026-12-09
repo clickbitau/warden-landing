@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WardenOS hardware guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#53b1ff;text-decoration:none}a:hover{color:#8fcbff}
+.wd-card{transition:border-color .15s,background-color .15s}.wd-card:hover{border-color:rgba(83,177,255,0.6)!important;background-color:#111820!important}
+.wd-bar{transition:width .45s cubic-bezier(.22,1,.36,1)}
+@keyframes wd-blink{0%,100%{opacity:1}50%{opacity:.25}}.wd-blink{animation:wd-blink 1.2s steps(2) infinite}
+button{font:inherit;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+button:focus-visible,a:focus-visible{outline:2px solid #53b1ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased">
+<dc-import name="Header" current="hardware" hint-size="100%,80px"></dc-import>
+
+<!-- Hero -->
+<section style="background:radial-gradient(50% 80% at 50% 0%,rgba(0,112,209,0.22),rgba(0,0,0,0) 70%)">
+  <div style="max-width:1280px;margin:0 auto;padding:72px 32px 0;text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Hardware guide</div>
+    <h1 style="margin:16px auto 0;font-weight:300;font-size:clamp(38px,5vw,64px);line-height:1.05;max-width:18ch">What box do I need?</h1>
+    <p style="margin:18px auto 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:58ch">Probably one you already own. WardenOS runs on an ordinary PC, a small mini PC, or a virtual machine. Here is exactly what to look for.</p>
+    <div style="margin:30px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
+        <span style="display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(83,177,255,0.35);background:rgba(0,112,209,0.1);font-size:14px"><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:#53b1ff">{{ f.k }}</span><span style="color:#e6e6e6">{{ f.v }}</span></span>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- Ways to get a box -->
+<section id="ways" style="max-width:1280px;margin:0 auto;padding:72px 32px 0">
+  <h2 style="margin:0;font-size:22px;font-weight:600">Three ways to get a WardenOS box</h2>
+  <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
+    <sc-for list="{{ ways }}" as="w" hint-placeholder-count="3">
+      <div style="padding:28px;border-radius:20px;border:1px solid {{ w.line }};background:{{ w.bg }};display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span style="width:52px;height:52px;border-radius:14px;background:rgba(83,177,255,0.12);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#53b1ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ w.icon }}"></path></svg></span>
+          <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid rgba(229,229,229,0.2);color:#d6d6d6">{{ w.tag }}</span>
+        </div>
+        <h3 style="margin:4px 0 0;font-size:22px;font-weight:600">{{ w.t }}</h3>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.74)">{{ w.d }}</p>
+        <ul style="margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:#e0e0e0">
+          <sc-for list="{{ w.pts }}" as="pt" hint-placeholder-count="3"><li style="display:flex;gap:10px"><span style="color:#53b1ff">✓</span>{{ pt.t }}</li></sc-for>
+        </ul>
+        <div style="margin-top:auto;padding-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8fcbff">{{ w.file }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- Sizer -->
+<section id="sizer" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Size your box</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.08;max-width:18ch">Tick what you want. See what you need.</h2>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:46ch">Heavier features are off until you switch them on. WardenOS checks the box is strong enough first, and tells you if it isn’t.</p>
+  </div>
+  <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ mods }}" as="m" hint-placeholder-count="7">
+        <button role="checkbox" aria-checked="{{ m.checked }}" aria-disabled="{{ m.locked }}" onClick="{{ m.toggle }}" style="text-align:left;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;border:1px solid {{ m.line }};background:{{ m.bg }};color:#fff">
+          <span style="flex:0 0 24px;height:24px;border-radius:7px;border:2px solid {{ m.ring }};background:{{ m.fill }};color:#000;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ m.mark }}</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-size:16px;font-weight:600">{{ m.t }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ m.tagInk }}">{{ m.tag }}</span></span>
+            <span style="display:block;margin-top:4px;font-size:14px;line-height:1.5;color:rgba(229,229,229,0.68)">{{ m.d }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="flex:1 1 420px;min-width:0;padding:30px;border-radius:22px;border:1px solid rgba(83,177,255,0.45);background:radial-gradient(80% 60% at 100% 0%,rgba(0,112,209,0.2),rgba(0,0,0,0) 60%),#0b0c0e;display:flex;flex-direction:column;gap:22px">
+      <div>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,229,229,0.6)">Your box needs</div>
+        <div style="margin-top:8px;font-size:26px;font-weight:300;line-height:1.25">{{ need.kind }}</div>
+      </div>
+      <sc-for list="{{ need.rows }}" as="r" hint-placeholder-count="3">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:15px;font-weight:600">{{ r.k }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:14px"><span style="color:rgba(229,229,229,0.6)">at least</span> <span style="color:#fff;font-weight:600">{{ r.min }}</span> <span style="color:rgba(229,229,229,0.6)">· comfy</span> <span style="color:#7fd99a;font-weight:600">{{ r.rec }}</span></span></div>
+          <div style="margin-top:10px;position:relative;height:12px;border-radius:999px;background:rgba(229,229,229,0.08);overflow:hidden">
+            <div class="wd-bar" style="position:absolute;left:0;top:0;bottom:0;width:{{ r.recW }};background:rgba(127,217,154,0.35);border-radius:999px"></div>
+            <div class="wd-bar" style="position:absolute;left:0;top:0;bottom:0;width:{{ r.minW }};background:#53b1ff;border-radius:999px"></div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;gap:12px;font-size:13px;color:rgba(229,229,229,0.65);flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#53b1ff"></span>at least</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:rgba(127,217,154,0.55)"></span>comfortable</span></div>
+      <p style="margin:0;padding:16px 18px;border-radius:14px;background:rgba(229,229,229,0.05);font-size:15px;line-height:1.6;color:#e6e6e6">{{ need.say }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Checklist -->
+<section id="checklist" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Before you buy</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.08;max-width:18ch">Six things to check on any box.</h2>
+    </div>
+  </div>
+  <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+    <sc-for list="{{ checks }}" as="c" hint-placeholder-count="6">
+      <div style="padding:24px;border-radius:18px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10">
+        <div style="display:flex;gap:14px;align-items:center">
+          <span style="flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid #53b1ff;color:#53b1ff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ c.n }}</span>
+          <h3 style="margin:0;font-size:18px;font-weight:600">{{ c.t }}</h3>
+        </div>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.74)">{{ c.d }}</p>
+        <p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:#8fcbff">{{ c.tip }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- Ports explainer -->
+<section id="ports" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+    <div style="flex:1 1 380px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">How many ports?</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.08;max-width:16ch">One for the internet. The rest are yours.</h2>
+      <p style="margin:16px 0 0;font-size:16px;line-height:1.65;color:rgba(255,255,255,0.72);max-width:48ch">Pick a port count to see what each one could do. Two is enough to start. With more, you can wire separate networks — like a backup internet line or a smart-home network — without buying a switch.</p>
+      <div role="radiogroup" aria-label="Number of ports" style="margin-top:22px;display:inline-flex;background:#121314;border:1px solid rgba(229,229,229,0.2);border-radius:999px;padding:4px">
+        <sc-for list="{{ portOpts }}" as="po" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{ po.checked }}" onClick="{{ po.pick }}" style="min-height:42px;padding:6px 20px;border-radius:999px;border:0;background:{{ po.bg }};color:{{ po.ink }};font-size:15px;font-weight:600">{{ po.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 520px;min-width:0">
+      <div style="padding:22px;border-radius:18px;background:linear-gradient(180deg,#1b1d21,#0f1013);border:1px solid rgba(229,229,229,0.16);box-shadow:0 30px 60px rgba(0,0,0,0.5)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span style="font-size:13px;font-weight:600;color:rgba(229,229,229,0.7)">Back of your box</span><span style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#7fd99a"><span class="wd-blink" style="width:8px;height:8px;border-radius:50%;background:#7fd99a"></span>power</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px">
+          <sc-for list="{{ portRow }}" as="pr" hint-placeholder-count="6">
+            <div style="padding:12px 10px;border-radius:12px;background:#0a0a0b;border:1px solid {{ pr.line }};display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(229,229,229,0.55)">port {{ pr.n }}</span>
+              <span style="width:44px;height:34px;border-radius:4px;background:#000;border:2px solid #3a3c41;box-shadow:inset 0 -8px 0 #16171a;position:relative"><span style="position:absolute;left:5px;top:4px;width:6px;height:4px;border-radius:1px;background:{{ pr.led }}"></span><span style="position:absolute;right:5px;top:4px;width:6px;height:4px;border-radius:1px;background:{{ pr.led2 }}"></span></span>
+              <span style="font-size:13px;font-weight:600;color:{{ pr.ink }}">{{ pr.role }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin:14px 0 0;font-size:14px;line-height:1.6;color:rgba(229,229,229,0.65)">Not sure which socket is which? WardenOS names each port by its hardware, so adding a network card later never shuffles them — and you can make a port blink, or just unplug a cable, to find it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Wi-Fi -->
+<section id="wifi" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Wi‑Fi</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.08;max-width:18ch">Wi‑Fi access points that WardenOS can manage.</h2>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:46ch">The router does the thinking; access points just carry the signal. So access points can be cheap and simple. They need to run OpenWrt, a free and widely supported system.</p>
+  </div>
+  <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px">
+    <div style="flex:1 1 380px;min-width:0;padding:26px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10">
+      <h3 style="margin:0;font-size:18px;font-weight:600">Look for</h3>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#e0e0e0">
+        <sc-for list="{{ apGood }}" as="g" hint-placeholder-count="5"><li style="display:flex;gap:12px"><span style="color:#7fd99a">✓</span>{{ g.t }}</li></sc-for>
+      </ul>
+      <h3 style="margin:22px 0 0;font-size:18px;font-weight:600">Avoid</h3>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#e0e0e0">
+        <sc-for list="{{ apBad }}" as="b" hint-placeholder-count="2"><li style="display:flex;gap:12px"><span style="color:#f07178">✕</span>{{ b.t }}</li></sc-for>
+      </ul>
+    </div>
+    <div style="flex:1 1 480px;min-width:0;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;overflow:hidden">
+      <div style="padding:22px 26px 10px"><h3 style="margin:0;font-size:18px;font-weight:600">Models we develop and test with</h3><p style="margin:6px 0 0;font-size:14px;color:rgba(229,229,229,0.62)">Models change often, so check that OpenWrt supports the exact version before you buy.</p></div>
+      <sc-for list="{{ aps }}" as="a" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;padding:16px 26px;border-top:1px solid rgba(229,229,229,0.08);align-items:center">
+          <span><span style="display:block;font-size:16px;font-weight:600">{{ a.n }}</span><span style="display:block;margin-top:3px;font-size:13px;color:rgba(229,229,229,0.6)">{{ a.chip }}</span></span>
+          <span style="font-size:14px;color:#cfe6ff">{{ a.why }}</span>
+        </div>
+      </sc-for>
+      <div style="padding:16px 26px;border-top:1px solid rgba(229,229,229,0.08);background:rgba(83,177,255,0.06);font-size:14px;line-height:1.55;color:#e6e6e6">Already have an access point running OpenWrt? Install a small WardenOS add-on and adopt it — no reflashing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VM -->
+<section id="vm" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="padding:34px;border-radius:22px;border:1px solid rgba(229,229,229,0.14);background:#0a0b0d;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+    <div style="flex:1 1 380px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Already have a home server?</div>
+      <h2 style="margin:12px 0 0;font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.1">Run it as a virtual machine.</h2>
+      <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:rgba(229,229,229,0.72);max-width:52ch">Proxmox, VMware, ESXi and VirtualBox all work. Give the VM its own network ports, or bridge them, and use the installer disc image.</p>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <sc-for list="{{ vm }}" as="v" hint-placeholder-count="4">
+        <div style="padding:16px;border-radius:14px;background:#121316;border:1px solid rgba(229,229,229,0.1)"><div style="font-size:12px;color:rgba(229,229,229,0.6)">{{ v.k }}</div><div style="margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600">{{ v.v }}</div></div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="max-width:1280px;margin:0 auto;padding:96px 32px 120px">
+  <div style="padding:44px 36px;border-radius:24px;border:1px solid rgba(83,177,255,0.45);background:radial-gradient(70% 90% at 0% 0%,rgba(0,112,209,0.28),rgba(0,0,0,0) 60%),#0b0c0e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center">
+    <div>
+      <h2 style="margin:0;font-weight:300;font-size:clamp(28px,3.2vw,44px);line-height:1.1;max-width:20ch">Got a box? Install takes about fifteen minutes.</h2>
+      <p style="margin:10px 0 0;font-size:16px;color:rgba(229,229,229,0.72)">Copy one file to it, switch it on, and finish in your browser.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a href="Install.dc.html" style="display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;border-radius:999px;background:#0070d1;color:#fff;font-weight:700;font-size:16px">Start installing</a>
+      <a href="mailto:sales@clickbit.com.au?subject=WardenOS%20hardware%20question" style="display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);color:#fff;font-weight:700;font-size:16px">Ask us what to buy</a>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { base: true }, ports: 4 };
+  }
+  renderVals() {
+    const S = this.state;
+    const facts = [['2+', 'network ports'], ['64-bit', 'Intel or AMD'], ['8 GB', 'memory recommended'], ['64 GB', 'SSD recommended']].map(([k, v]) => ({ k, v }));
+
+    const ways = [
+      { icon: 'M4 5h16v11H4zM8 20h8M12 16v4', tag: 'Cheapest', t: 'Reuse an old PC', d: 'An office desktop from the last ten years is plenty for most homes. Add a network card if it only has one port.', line: 'rgba(229,229,229,0.14)', bg: '#0d0e10',
+        pts: ['Costs nothing if it’s in a cupboard', 'Add a 2- or 4-port network card', 'Louder and uses more power than a mini PC'], file: 'install with warden-os.img' },
+      { icon: 'M3 8h18v8H3zM7 12h.01M11 12h.01M15 12h2', tag: 'Most popular', t: 'Buy a mini PC with 4+ ports', d: 'Small, silent boxes with several network ports, often sold as “firewall” or “soft router” mini PCs. Made for exactly this job.', line: 'rgba(83,177,255,0.5)', bg: 'linear-gradient(180deg,#0b1a2b,#0d0e10)',
+        pts: ['Quiet, low power, runs all day', 'Enough ports for a backup line and separate networks', 'Choose 8 GB memory and a 64 GB SSD or more'], file: 'install with warden-os.img' },
+      { icon: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4', tag: 'For home labs', t: 'Use a virtual machine', d: 'Already run Proxmox or VMware? Give WardenOS a VM and pass it the network ports it needs.', line: 'rgba(229,229,229,0.14)', bg: '#0d0e10',
+        pts: ['No extra hardware', 'Snapshots before big changes', 'The host must stay on for your internet to work'], file: 'install with warden-os.iso' }
+    ].map((w) => Object.assign({}, w, { pts: w.pts.map((t) => ({ t })) }));
+
+    // Floors from the product's own capability catalogue: [cores, GB RAM, GB extra disk]
+    const M = [
+      ['base', 'Everything a home needs', 'Router, firewall, Wi‑Fi networks, ad blocking, parental controls, VPN and the phone app.', 'always on', [2, 2, 16], [2, 8, 64]],
+      ['ids', 'Attack detection', 'Spots known attacks in your traffic and alerts you.', 'optional', [2, 2, 0], [4, 4, 0]],
+      ['ips', 'Attack blocking', 'Stops those attacks as they happen, not just alerts.', 'optional', [4, 4, 0], [8, 8, 0]],
+      ['app', 'Detailed app blocking', 'Recognises apps beyond their web addresses. Business edition.', 'Business', [4, 4, 0], [8, 8, 0]],
+      ['hist', '30 days of history', 'Keep a month of who-used-what instead of a few days. Business edition.', 'Business', [2, 4, 8], [4, 8, 32]],
+      ['pcap', 'Packet capture', 'Record traffic for a set time to diagnose tricky problems.', 'optional', [4, 8, 16], [8, 16, 64]],
+      ['bgp', 'Dynamic routing', 'OSPF and BGP for larger or multi-site networks.', 'optional', [2, 2, 0], [4, 4, 0]]
+    ];
+    const mods = M.map(([id, t, d, tag, mn, rc]) => { const lock = id === 'base', on = lock || !!S.on[id];
+      return { t, d, tag, checked: on ? 'true' : 'false', locked: lock ? 'true' : 'false', mark: on ? '✓' : '',
+        ring: on ? '#53b1ff' : 'rgba(229,229,229,0.36)', fill: on ? '#53b1ff' : 'transparent', line: on ? 'rgba(83,177,255,0.5)' : 'rgba(229,229,229,0.14)', bg: on ? '#0b1a2b' : '#0d0e10',
+        tagInk: tag === 'Business' ? '#53b1ff' : 'rgba(229,229,229,0.55)',
+        toggle: () => { if (lock) return; this.setState({ on: Object.assign({}, S.on, { [id]: !S.on[id] }) }); } }; });
+    let mn = [0, 0, 0], rc = [0, 0, 0];
+    M.forEach(([id, , , , a, b]) => { if (id === 'base' || S.on[id]) { mn = [Math.max(mn[0], a[0]), Math.max(mn[1], a[1]), mn[2] + a[2]]; rc = [Math.max(rc[0], b[0]), Math.max(rc[1], b[1]), rc[2] + b[2]]; } });
+    const pct = (v, max) => Math.max(4, Math.min(100, Math.round(v / max * 100))) + '%';
+    const kind = rc[0] <= 2 && rc[1] <= 8 ? 'Almost any PC or mini PC from the last ten years.' : (rc[0] <= 4 && rc[1] <= 8 ? 'A modern mini PC with 4 cores — the typical “firewall” mini PC.' : 'A newer mini PC with 8 cores, or a small server.');
+    const say = rc[0] <= 2 && rc[1] <= 8 ? 'Good news: this is what most homes need. A spare office PC or an entry-level mini PC will do it comfortably.'
+      : (rc[0] <= 4 ? 'This is a busy home or small office. Choose a 4-core mini PC with 8 GB of memory.' : 'These are heavy features. Pick 8 cores and 16 GB of memory if you can — WardenOS will tell you if the box is too small.');
+    const need = { kind, say, rows: [
+      { k: 'Processor cores', min: mn[0], rec: rc[0], minW: pct(mn[0], 8), recW: pct(rc[0], 8) },
+      { k: 'Memory', min: mn[1] + ' GB', rec: rc[1] + ' GB', minW: pct(mn[1], 16), recW: pct(rc[1], 16) },
+      { k: 'Disk', min: mn[2] + ' GB', rec: rc[2] + ' GB', minW: pct(mn[2], 200), recW: pct(rc[2], 200) }] };
+
+    const checks = [
+      ['Two or more network ports', 'One port connects to your internet modem. The others are for your home. A box with only one port can’t be a router on its own.', 'Tip: built-in ports are best. Add a network card to a desktop PC if you need more.'],
+      ['A 64-bit Intel or AMD processor', 'Anything from about 2010 onwards works. The ready-to-install image and installer disc are for Intel and AMD only, not ARM boards like a Raspberry Pi.', 'Tip: if a listing says “x86-64” or “amd64”, you’re fine.'],
+      ['AES-NI support', 'A processor feature that makes encrypted VPN connections fast. Almost every Intel and AMD chip from the last decade has it.', 'Tip: WardenOS checks for it when you install and tells you.'],
+      ['8 GB of memory', 'It runs with less, but 8 GB leaves room for ad blocking, history and the extras you may want later.', 'Tip: more memory matters more than a faster processor.'],
+      ['A 64 GB SSD', 'An SSD is faster and more reliable than a hard drive or USB stick. Add a second disk if you want a mirror, so one can fail safely.', 'Tip: the installer erases the disk you choose — back up anything on it first.'],
+      ['Wi‑Fi comes separately', 'The box itself doesn’t need Wi‑Fi. Your existing Wi‑Fi can stay in place, or WardenOS can manage OpenWrt access points.', 'Tip: see the Wi‑Fi section below.']
+    ].map(([t, d, tip], i) => ({ n: String(i + 1), t, d, tip }));
+
+    const ROLES = { 2: ['Internet', 'Home'], 4: ['Internet', 'Home', 'Guests', 'Smart home'], 6: ['Internet', 'Backup internet', 'Home', 'Guests', 'Smart home', 'Office'] };
+    const RC = { 'Internet': '#f4a36b', 'Backup internet': '#f4a36b', 'Home': '#53b1ff', 'Guests': '#45c8d4', 'Smart home': '#8f97ff', 'Office': '#7fd99a' };
+    const portOpts = [2, 4, 6].map((n) => { const on = n === S.ports; return { label: n + ' ports', checked: on ? 'true' : 'false', bg: on ? '#0070d1' : 'transparent', ink: on ? '#fff' : '#cccccc', pick: () => this.setState({ ports: n }) }; });
+    const portRow = ROLES[S.ports].map((r, i) => ({ n: String(i + 1), role: r, ink: RC[r], line: RC[r] + '66', led: '#7fd99a', led2: i % 2 ? '#e0a854' : '#2a2c30' }));
+
+    const apGood = ['Supported by OpenWrt (check its hardware table for your exact model)', 'Wi‑Fi 6 or newer', 'At least 256 MB of memory', 'A documented way to recover it if an update goes wrong', 'Power over Ethernet (PoE) for ceiling mounting — nice to have'].map((t) => ({ t }));
+    const apBad = ['Broadcom Wi‑Fi chips — their drivers are closed', 'Devices locked so they only run the maker’s own software'].map((t) => ({ t }));
+    const aps = [['Banana Pi BPI-R3', 'MediaTek Filogic', 'Desk access point and test bench'], ['GL.iNet Flint 2 (GL-MT6000)', 'MediaTek Filogic', 'Wi‑Fi 6, easy to buy in shops'], ['TP-Link EAP653', 'Ceiling mount · PoE', 'The classic office ceiling access point']].map(([n, chip, why]) => ({ n, chip, why }));
+    const vm = [['Processors', '2 or more'], ['Memory', '2048 MB or more'], ['Disk', '16 GiB+ virtio'], ['Firmware', 'UEFI (OVMF)']].map(([k, v]) => ({ k, v }));
+
+    return { facts, ways, mods, need, checks, portOpts, portRow, apGood, apBad, aps, vm };
+  }
+}
+</script>
+</body>
+</html>

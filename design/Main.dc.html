@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WardenOS — the router OS you cannot lock yourself out of</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#53b1ff;text-decoration:none}a:hover{color:#8fcbff}
+pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
+@keyframes wd-blink{0%,100%{opacity:1}50%{opacity:.2}} @keyframes wd-pk{to{stroke-dashoffset:-100}} @keyframes wd-pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes wd-sweep{from{transform:translateX(-120%)}to{transform:translateX(320%)}} @keyframes wd-spin{to{transform:rotate(360deg)}} @keyframes wd-glow{50%{opacity:.45}}
+.wd-blink{animation:wd-blink 1.1s steps(2) infinite}.wd-pk{stroke-dasharray:4 96;animation:wd-pk 2.6s linear infinite}.wd-pulse{transform-box:fill-box;transform-origin:center;animation:wd-pulse 2.2s ease-out infinite}
+.wd-spin{transform-box:fill-box;transform-origin:center;animation:wd-spin 60s linear infinite}.wd-glow{animation:wd-glow 3s ease-in-out infinite}.wd-sweep{animation:wd-sweep 7s cubic-bezier(.4,0,.2,1) infinite}
+.wd-ping{transform-box:fill-box;transform-origin:center;animation:wd-pulse .9s ease-out 1s 1 both}.wd-card{transition:border-color .15s,background-color .15s,transform .2s}.wd-card:hover{border-color:rgba(83,177,255,0.6)!important;transform:translateY(-2px)}
+button{font:inherit;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,box-shadow .25s}
+button:focus-visible,a:focus-visible{outline:2px solid #53b1ff;outline-offset:3px}
+@media (max-width:900px){.wd-side{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden">
+
+<dc-import name="Header" current="home" hint-size="100%,80px"></dc-import>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="top" style="position:relative;background:radial-gradient(60% 55% at 70% 18%,rgba(0,112,209,0.32),rgba(0,0,0,0) 70%),linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px) 0 0/64px 64px,#000">
+  <div style="max-width:1280px;margin:0 auto;padding:88px 32px 96px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
+      <div style="flex:1 1 620px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(83,177,255,0.35);background:rgba(0,112,209,0.12);font-size:13px;color:#cfe6ff"><span class="wd-blink" style="width:8px;height:8px;border-radius:50%;background:#7fd99a;box-shadow:0 0 10px #7fd99a"></span>Free router OS for homes and small offices</div>
+        <h1 style="margin:24px 0 0;font-weight:300;font-size:clamp(46px,6.6vw,96px);line-height:1;letter-spacing:-1.5px;max-width:13ch">Professional networking. <span style="color:#53b1ff">Without the network engineer.</span></h1>
+      </div>
+      <div style="flex:0 1 420px;min-width:280px;padding-bottom:8px">
+        <p style="margin:0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.75)">WardenOS turns a spare PC or mini PC into a powerful router with guest Wi‑Fi, parental controls, ad blocking and VPN — all managed from your browser or phone.</p>
+        <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
+          <a href="Install.dc.html" style="background:#0070d1;color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;min-height:50px;box-sizing:border-box;display:inline-flex;align-items:center;box-shadow:0 10px 40px rgba(0,112,209,0.45)">Install it free</a>
+          <a href="#screens" style="border:1px solid rgba(229,229,229,0.36);color:#fff;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;min-height:50px;box-sizing:border-box;display:inline-flex;align-items:center">See the console</a>
+        </div>
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:rgba(229,229,229,0.65)"><span>✓ No Linux skills</span><span>✓ No cloud account</span><span>✓ Mistakes undo themselves</span></div>
+      </div>
+    </div>
+
+    <!-- The gateway -->
+    <div style="margin-top:72px;overflow-x:auto;padding-bottom:4px">
+      <div style="min-width:980px">
+        <div role="group" aria-label="WardenOS gateway front panel — select a port" style="position:relative;aspect-ratio:1000/112;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#34373d 0%,#1d1f23 18%,#141518 55%,#0c0d0f 100%);border:1px solid rgba(255,255,255,0.14);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 50px 140px rgba(0,112,209,0.28),0 20px 40px rgba(0,0,0,0.6);display:grid;grid-template-columns:3fr 17fr 10fr repeat(8,7.5fr) 7fr 3fr;align-items:center">
+          <div class="wd-sweep" aria-hidden="true" style="position:absolute;inset:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.06),transparent);pointer-events:none"></div>
+          <div aria-hidden="true" style="height:100%;border-right:1px solid rgba(0,0,0,0.6);background:linear-gradient(90deg,#2b2d32,#1a1b1e);display:flex;flex-direction:column;justify-content:space-around;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9da3,#3a3c40 60%,#111 100%)"></span><span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9da3,#3a3c40 60%,#111 100%)"></span></div>
+          <div style="padding:0 18px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px"><img src="/_blob/9e705d9f2ec666d89f3b162e001c8817" alt="" aria-hidden="true" style="width:26px;height:26px"><span style="font-weight:300;font-size:20px;letter-spacing:0.5px">WardenOS</span></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:rgba(229,229,229,0.55)">GW-1 · 8×1G · 2×SFP+</div>
+            <div style="display:flex;gap:14px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(229,229,229,0.55)">
+              <span style="display:flex;align-items:center;gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#7fd99a;box-shadow:0 0 8px #7fd99a"></span>PWR</span>
+              <span style="display:flex;align-items:center;gap:5px"><span class="wd-blink" style="width:6px;height:6px;border-radius:50%;background:#53b1ff;box-shadow:0 0 8px #53b1ff;animation-duration:2.2s"></span>SYS</span>
+              <span style="display:flex;align-items:center;gap:5px"><span class="wd-blink" style="width:6px;height:6px;border-radius:50%;background:#e0a854;box-shadow:0 0 8px #e0a854;animation-duration:.7s"></span>WAN</span>
+            </div>
+          </div>
+          <div aria-hidden="true" style="height:62%;margin:0 10px;border-radius:6px;background:radial-gradient(circle,#000 1.7px,transparent 2.3px) 0 0/9px 9px,#17181b"></div>
+          <sc-for list="{{ heroPorts }}" as="p" hint-placeholder-count="8">
+            <button onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" aria-label="{{ p.aria }}" style="height:100%;background:{{ p.cellBg }};border:0;border-left:1px solid rgba(255,255,255,0.04);padding:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:{{ p.numInk }}">{{ p.num }}</span>
+              <span style="position:relative;width:54px;height:44px;border-radius:4px;background:linear-gradient(180deg,#4a4d53,#26282c);padding:3px;box-sizing:border-box;box-shadow:0 0 0 1px {{ p.ring }},0 0 22px {{ p.halo }}">
+                <span style="position:absolute;left:5px;top:4px;width:7px;height:4px;border-radius:1px;background:{{ p.link }};box-shadow:0 0 8px {{ p.link }}"></span>
+                <span class="{{ p.actClass }}" style="position:absolute;right:5px;top:4px;width:7px;height:4px;border-radius:1px;background:{{ p.act }};box-shadow:0 0 8px {{ p.act }}"></span>
+                <span style="display:flex;width:100%;height:100%;background:#050506;clip-path:polygon(0 18%,100% 18%,100% 76%,70% 76%,70% 100%,30% 100%,30% 76%,0 76%);gap:2px;justify-content:center;padding-top:10px;box-sizing:border-box">
+                  <span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span><span style="width:2px;height:7px;background:#c9a24a"></span>
+                </span>
+              </span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(229,229,229,0.5)">{{ p.iface }}</span>
+            </button>
+          </sc-for>
+          <div aria-hidden="true" style="display:flex;flex-direction:column;gap:8px;align-items:center">
+            <span style="width:58px;height:18px;border-radius:2px;background:linear-gradient(180deg,#5a5d63,#2a2c30);box-shadow:inset 0 0 0 4px #0a0a0b"></span>
+            <span style="width:58px;height:18px;border-radius:2px;background:linear-gradient(180deg,#5a5d63,#2a2c30);box-shadow:inset 0 0 0 4px #0a0a0b"></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(229,229,229,0.5)">SFP+</span>
+          </div>
+          <div aria-hidden="true" style="height:100%;border-left:1px solid rgba(0,0,0,0.6);background:linear-gradient(270deg,#2b2d32,#1a1b1e);display:flex;flex-direction:column;justify-content:space-around;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9da3,#3a3c40 60%,#111 100%)"></span><span style="width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9da3,#3a3c40 60%,#111 100%)"></span></div>
+        </div>
+        <svg viewBox="0 0 1000 170" preserveAspectRatio="none" style="display:block;width:100%;height:170px;margin-top:-2px" aria-hidden="true">
+          <sc-for list="{{ cables }}" as="c" hint-placeholder-count="8">
+            <path d="{{ c.d }}" fill="none" style="stroke:{{ c.color }};stroke-width:7;stroke-opacity:{{ c.bodyOp }};stroke-linecap:round"></path>
+            <path d="{{ c.d }}" fill="none" style="stroke:{{ c.color }};stroke-width:1.5;stroke-opacity:{{ c.coreOp }}"></path>
+            <path class="wd-pk" d="{{ c.d }}" fill="none" style="stroke:#ffffff;stroke-width:4;stroke-linecap:round;animation-duration:{{ c.speed }};animation-delay:{{ c.delay }};opacity:{{ c.pkOp }}"></path>
+          </sc-for>
+        </svg>
+        <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px">
+          <sc-for list="{{ cables }}" as="c" hint-placeholder-count="8">
+            <button onClick="{{ c.pick }}" style="min-height:40px;border-radius:999px;border:1px solid {{ c.pillLine }};background:{{ c.tint }};color:{{ c.ink }};font-size:13px;font-weight:600;white-space:nowrap;padding:0 8px">{{ c.role }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:22px 26px;border-radius:16px;background:#0d0e10;border:1px solid rgba(229,229,229,0.16);display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-start">
+      <div style="flex:1 1 380px;min-width:0">
+        <div style="font-size:13px;color:rgba(229,229,229,0.6)">Port {{ port.num }} · {{ port.iface }} · {{ port.state }}</div>
+        <div style="margin-top:6px;font-weight:300;font-size:28px">{{ port.role }}</div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.75)">{{ port.says }}</p>
+      </div>
+      <div style="flex:1 1 320px;min-width:0">
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(229,229,229,0.55)">Set up for you automatically</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ port.derived }}" as="d" hint-placeholder-count="4"><span style="font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid rgba(229,229,229,0.2);color:#ddd">{{ d.t }}</span></sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BENEFITS ═══════════ -->
+<section style="max-width:1280px;margin:0 auto;padding:110px 32px 0">
+  <h2 style="margin:0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:20ch">Everything a modern network needs. Nothing you have to learn first.</h2>
+  <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+    <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+      <div style="padding:28px 26px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:linear-gradient(180deg,#101114,#0a0b0c)">
+        <div style="width:52px;height:52px;border-radius:14px;background:rgba(83,177,255,0.12);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#53b1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ b.icon }}"></path></svg></div>
+        <h3 style="margin:20px 0 0;font-size:21px;font-weight:600;line-height:1.3">{{ b.t }}</h3>
+        <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.7)">{{ b.d }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ═══════════ REAL CONSOLE ═══════════ -->
+<section id="screens" style="max-width:1280px;margin:0 auto;padding:130px 32px 0">
+  <div style="text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">The console</div>
+    <h2 style="margin:14px auto 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:18ch">One clear answer at the top of every screen.</h2>
+    <p style="margin:16px auto 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:56ch">Real screenshots from WardenOS. Each page tells you first whether things are working, then gives you the one control you need.</p>
+  </div>
+  <div role="tablist" aria-label="Console screens" style="margin:36px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+    <sc-for list="{{ gallery }}" as="gs" hint-placeholder-count="6">
+      <button role="tab" aria-selected="{{ gs.selected }}" onClick="{{ gs.pick }}" style="min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid {{ gs.line }};background:{{ gs.bg }};color:{{ gs.ink }};font-size:15px;font-weight:600">{{ gs.label }}</button>
+    </sc-for>
+  </div>
+  <figure style="margin:24px 0 0">
+    <div style="border:1px solid rgba(229,229,229,0.24);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 40px 120px rgba(0,112,209,0.22)">
+      <div style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid rgba(229,229,229,0.16);background:#0b0c0d">
+        <span style="width:10px;height:10px;border-radius:50%;background:rgba(229,229,229,0.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(229,229,229,0.22)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(229,229,229,0.22)"></span>
+        <span style="margin-left:14px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,0.05);font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(229,229,229,0.65)">https://192.168.1.1{{ shot.route }}</span>
+      </div>
+      <div style="aspect-ratio:16/9.6;background:#000">
+        <sc-if value="{{ shot.s0 }}" hint-placeholder-val="{{ true }}"><img src="/_blob/e2b0358f8bf1b9496d835dc4ec69dc7b" alt="WardenOS Dashboard: internet working, needs-attention list and equipment health" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+        <sc-if value="{{ shot.s1 }}" hint-placeholder-val="{{ false }}"><img src="/_blob/263a00d934a37ff915ce2c6833eb8f3d" alt="WardenOS Devices page listing every device" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+        <sc-if value="{{ shot.s2 }}" hint-placeholder-val="{{ false }}"><img src="/_blob/1629cb30f50d7a6cbea83eaa3ce9c25f" alt="WardenOS People page with bedtime, safe search and daily limits" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+        <sc-if value="{{ shot.s3 }}" hint-placeholder-val="{{ false }}"><img src="/_blob/2e26875e68e1da919bbba37761b33a87" alt="WardenOS Filtering with blocklists and strictness" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+        <sc-if value="{{ shot.s4 }}" hint-placeholder-val="{{ false }}"><img src="/_blob/206ffcf0d849dc633a42d55b6546a190" alt="WardenOS firewall zone matrix" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+        <sc-if value="{{ shot.s5 }}" hint-placeholder-val="{{ false }}"><img src="/_blob/71edfb4aa80a4e2fa744ac59eb6a3ed2" alt="WardenOS topology map" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+      </div>
+    </div>
+    <figcaption style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.75)"><span><b style="color:#fff">{{ shot.label }}.</b> {{ shot.caption }}</span><a href="Guides.dc.html" style="font-weight:600">How to use it →</a></figcaption>
+  </figure>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section id="how" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">How it works</div>
+    <h2 style="margin:14px auto 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:18ch">Three steps. No rulebook to write.</h2>
+  </div>
+  <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+    <a href="Install.dc.html" class="wd-card" style="display:block;padding:28px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;color:#fff;text-decoration:none">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">01</div>
+      <h3 style="margin:14px 0 0;font-size:22px;font-weight:600">Install on any spare computer</h3>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.7)">Copy one file to a PC, mini PC or virtual machine, switch it on and open the address it shows. About fifteen minutes.</p>
+      <div style="margin-top:16px;font-size:14px;font-weight:600;color:#53b1ff">Install guide →</div>
+    </a>
+    <a href="#intent" class="wd-card" style="display:block;padding:28px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;color:#fff;text-decoration:none">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">02</div>
+      <h3 style="margin:14px 0 0;font-size:22px;font-weight:600">Say what each network is for</h3>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.7)">Family, guests, smart gadgets. Pick the purpose and WardenOS writes every security rule for you.</p>
+      <div style="margin-top:16px;font-size:14px;font-weight:600;color:#53b1ff">Try it below ↓</div>
+    </a>
+    <a href="#loop" class="wd-card" style="display:block;padding:28px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;color:#fff;text-decoration:none">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">03</div>
+      <h3 style="margin:14px 0 0;font-size:22px;font-weight:600">Apply with a safety net</h3>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.7)">Every change undoes itself after 90 seconds unless you confirm it. A mistake can never lock you out.</p>
+      <div style="margin-top:16px;font-size:14px;font-weight:600;color:#53b1ff">Try it below ↓</div>
+    </a>
+  </div>
+</section>
+
+<!-- step 2 demo: intent -->
+<section id="intent" style="max-width:1280px;margin:0 auto;padding:110px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">Step 02 · try it</div>
+      <h2 style="margin:10px 0 0;font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.1;max-width:20ch">Pick a purpose. Watch the rules write themselves.</h2>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:42ch">These are the exact rules WardenOS applies — nothing is simplified for the demo.</p>
+  </div>
+  <div role="radiogroup" aria-label="Network purpose" style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <sc-for list="{{ purposes }}" as="pu" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{ pu.checked }}" onClick="{{ pu.pick }}" style="text-align:left;min-height:84px;padding:16px 20px;border-radius:16px;border:1.5px solid {{ pu.line }};background:{{ pu.bg }};color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px">
+        <span style="font-size:17px;font-weight:600">{{ pu.label }}</span><span style="font-size:14px;color:rgba(229,229,229,0.65)">{{ pu.hint }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+    <div style="background:#0d0e10;border:1px solid rgba(229,229,229,0.14);border-radius:18px;padding:26px">
+      <div style="font-size:14px;font-weight:600">What you choose</div>
+      <div style="margin-top:14px;font-weight:300;font-size:30px">{{ intent.name }}</div>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.75)">{{ intent.plain }}</p>
+      <pre style="margin-top:18px;padding:16px;border-radius:12px;background:#000;border:1px solid rgba(229,229,229,0.12);font-size:13px;line-height:1.75;color:#bbbbbb;white-space:pre-wrap">"purpose": "{{ intent.key }}",
+"vlan": {{ intent.vlan }},
+"subnet": "{{ intent.subnet }}"</pre>
+    </div>
+    <div style="background:#0d0e10;border:1px solid rgba(229,229,229,0.14);border-radius:18px;padding:26px">
+      <div style="font-size:14px;font-weight:600">What WardenOS sets up for you</div>
+      <ul style="list-style:none;margin:12px 0 0;padding:0">
+        <sc-for list="{{ intent.rows }}" as="r" hint-placeholder-count="6">
+          <li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(229,229,229,0.1);font-size:15px"><span style="color:#d6d6d6">{{ r.k }}</span><span style="font-weight:600;color:{{ r.ink }};text-align:right">{{ r.v }}</span></li>
+        </sc-for>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- step 3 demo: safe changes -->
+<section id="loop" style="max-width:1280px;margin:0 auto;padding:110px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">Step 03 · try it</div>
+      <h2 style="margin:10px 0 0;font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.1;max-width:20ch">Make a change. Confirm it — or let it undo itself.</h2>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:42ch">If a change cuts you off, you can't confirm it — so it rolls back on its own. Both are kept in History.</p>
+  </div>
+  <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:stretch">
+    <div style="flex:1 1 380px;border-radius:20px;border:1px solid {{ sim.line }};background:radial-gradient(70% 70% at 50% 40%,{{ sim.halo }},rgba(0,0,0,0) 70%),#0a0b0c;padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;transition:border-color .3s">
+      <div style="position:relative;width:220px;height:220px">
+        <svg viewBox="0 0 260 260" style="width:220px;height:220px" aria-hidden="true">
+          <circle cx="130" cy="130" r="110" style="fill:none;stroke:rgba(229,229,229,0.1);stroke-width:12"></circle>
+          <circle cx="130" cy="130" r="110" transform="rotate(-90 130 130)" style="fill:none;stroke:{{ sim.ring }};stroke-width:12;stroke-linecap:round;stroke-dasharray:691;stroke-dashoffset:{{ sim.offset }};transition:stroke-dashoffset 1s linear,stroke .3s"></circle>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <span style="font-weight:300;font-size:60px;line-height:1">{{ sim.big }}</span>
+          <span style="margin-top:6px;font-size:13px;color:rgba(229,229,229,0.6)">{{ sim.small }}</span>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:19px;font-weight:600">{{ sim.title }}</div>
+        <div style="margin-top:6px;font-size:15px;line-height:1.55;color:rgba(255,255,255,0.75);max-width:38ch">{{ sim.text }}</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <sc-if value="{{ sim.canApply }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ apply }}" style="min-height:50px;padding:12px 26px;border-radius:999px;border:0;background:#0070d1;color:#fff;font-size:15px;font-weight:700">{{ sim.applyLabel }}</button>
+        </sc-if>
+        <sc-if value="{{ sim.counting }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ confirm }}" style="min-height:50px;padding:12px 26px;border-radius:999px;border:0;background:#0070d1;color:#fff;font-size:15px;font-weight:700">Confirm</button>
+          <button onClick="{{ lockout }}" style="min-height:50px;padding:12px 22px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);background:transparent;color:#fff;font-size:15px;font-weight:700">Pretend I'm locked out</button>
+        </sc-if>
+      </div>
+      <div style="font-size:13px;color:rgba(229,229,229,0.55)">Demo: 20 seconds. On a real router: 90 seconds.</div>
+    </div>
+    <div style="flex:1 1 380px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;padding:24px 26px">
+      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span>History</span><span style="font-weight:400;font-size:13px;color:rgba(229,229,229,0.55)">every change is saved</span></div>
+      <ul style="list-style:none;margin:12px 0 0;padding:0">
+        <sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+          <li style="display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(229,229,229,0.1);font-size:15px">
+            <span style="font-family:'JetBrains Mono',monospace;color:{{ h.ink }};flex:0 0 44px">#{{ h.rev }}</span>
+            <span style="flex:1;color:#e6e6e6">{{ h.msg }}</span>
+            <span style="font-size:12px;font-weight:600;color:{{ h.ink }}">{{ h.tag }}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:rgba(229,229,229,0.6)">Changed your mind days later? Open History and roll back any change with one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STAY ONLINE ═══════════ -->
+<section id="online" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+    <div style="flex:1 1 360px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Always online</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06">Internet down? Nobody notices.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.75)">Add a 4G/5G modem as a backup line. If your main connection stops answering, WardenOS moves everyone across automatically and sends a note to your phone.</p>
+      <div style="margin-top:26px;padding:22px;border-radius:18px;background:{{ topo.cardBg }};border:1px solid {{ topo.cardLine }};transition:all .3s">
+        <div style="display:flex;align-items:center;gap:12px"><span class="wd-blink" style="width:12px;height:12px;border-radius:50%;background:{{ topo.dot }};box-shadow:0 0 14px {{ topo.dot }};animation-duration:{{ topo.blink }}"></span><span style="font-weight:300;font-size:30px">{{ topo.verdict }}</span></div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.75)">{{ topo.text }}</p>
+        <button onClick="{{ toggleCut }}" style="margin-top:16px;min-height:48px;padding:12px 24px;border-radius:999px;border:{{ topo.btnBorder }};background:{{ topo.btnBg }};color:#fff;font-size:15px;font-weight:700">{{ topo.btn }}</button>
+      </div>
+    </div>
+    <div style="flex:1.4 1 520px;min-width:0;position:relative;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:radial-gradient(60% 60% at 50% 45%,rgba(0,112,209,0.12),rgba(0,0,0,0) 70%),#0a0b0c;padding:14px 14px 34px">
+      <div style="position:relative;aspect-ratio:1000/520">
+        <svg viewBox="0 0 1000 520" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+          <ellipse class="wd-glow" cx="500" cy="60" rx="150" ry="40" style="fill:rgba(83,177,255,0.06);stroke:rgba(83,177,255,0.35);stroke-width:1.2"></ellipse>
+          <path d="M 400 90 C 380 160 430 190 450 236" fill="none" style="stroke:{{ topo.fColor }};stroke-width:6;stroke-opacity:0.25;stroke-linecap:round"></path>
+          <path d="M 400 90 C 380 160 430 190 450 236" fill="none" style="stroke:{{ topo.fColor }};stroke-width:1.6;stroke-dasharray:{{ topo.fDash }}"></path>
+          <sc-if value="{{ topo.fOn }}" hint-placeholder-val="{{ true }}"><path class="wd-pk" d="M 400 90 C 380 160 430 190 450 236" fill="none" style="stroke:#fff;stroke-width:4;stroke-linecap:round;animation-duration:1.4s"></path></sc-if>
+          <sc-if value="{{ topo.cut }}" hint-placeholder-val="{{ false }}"><circle class="wd-pulse" cx="402" cy="160" r="12" style="fill:none;stroke:#f07178;stroke-width:2"></circle></sc-if>
+          <path d="M 600 90 C 620 160 570 190 550 236" fill="none" style="stroke:{{ topo.lColor }};stroke-width:6;stroke-opacity:0.25;stroke-linecap:round"></path>
+          <path d="M 600 90 C 620 160 570 190 550 236" fill="none" style="stroke:{{ topo.lColor }};stroke-width:1.6;stroke-dasharray:{{ topo.lDash }}"></path>
+          <sc-if value="{{ topo.lOn }}" hint-placeholder-val="{{ false }}"><path class="wd-pk" d="M 600 90 C 620 160 570 190 550 236" fill="none" style="stroke:#fff;stroke-width:4;stroke-linecap:round;animation-duration:1.4s"></path></sc-if>
+          <rect x="390" y="236" width="220" height="62" rx="10" style="fill:#121316;stroke:#53b1ff;stroke-width:1.6"></rect>
+          <path d="M 500 298 L 500 356" fill="none" style="stroke:rgba(229,229,229,0.35);stroke-width:2"></path>
+          <path class="wd-pk" d="M 500 298 L 500 356" fill="none" style="stroke:#53b1ff;stroke-width:4;stroke-linecap:round;animation-duration:.9s"></path>
+          <rect x="420" y="356" width="160" height="44" rx="8" style="fill:#121316;stroke:rgba(229,229,229,0.35);stroke-width:1.2"></rect>
+          <path d="M 500 400 C 500 430, 220 420, 220 450" fill="none" style="stroke:rgba(229,229,229,0.3);stroke-width:1.6"></path>
+          <path class="wd-pk" d="M 500 400 C 500 430, 220 420, 220 450" fill="none" style="stroke:#53b1ff;stroke-width:4;stroke-linecap:round;animation-duration:1.3s"></path>
+          <path d="M 500 400 L 500 450" fill="none" style="stroke:rgba(229,229,229,0.3);stroke-width:1.6"></path>
+          <path class="wd-pk" d="M 500 400 L 500 450" fill="none" style="stroke:#53b1ff;stroke-width:4;stroke-linecap:round;animation-duration:1.8s"></path>
+          <path d="M 500 400 C 500 430, 780 420, 780 450" fill="none" style="stroke:rgba(229,229,229,0.3);stroke-width:1.6"></path>
+          <path class="wd-pk" d="M 500 400 C 500 430, 780 420, 780 450" fill="none" style="stroke:#53b1ff;stroke-width:4;stroke-linecap:round;animation-duration:2.6s"></path>
+          <circle class="wd-pulse" cx="220" cy="472" r="22" style="fill:none;stroke:#53b1ff;stroke-width:1.2"></circle>
+          <circle cx="220" cy="472" r="22" style="fill:#121316;stroke:#53b1ff;stroke-width:1.6"></circle>
+          <circle class="wd-pulse" cx="500" cy="472" r="22" style="fill:none;stroke:#53b1ff;stroke-width:1.2;animation-delay:-.7s"></circle>
+          <circle cx="500" cy="472" r="22" style="fill:#121316;stroke:#53b1ff;stroke-width:1.6"></circle>
+          <circle class="wd-pulse" cx="780" cy="472" r="22" style="fill:none;stroke:#53b1ff;stroke-width:1.2;animation-delay:-1.4s"></circle>
+          <circle cx="780" cy="472" r="22" style="fill:#121316;stroke:#53b1ff;stroke-width:1.6"></circle>
+        </svg>
+        <div style="position:absolute;left:50%;top:11.5%;transform:translate(-50%,-50%);font-size:15px;font-weight:600">Internet</div>
+        <div style="position:absolute;left:30%;top:31%;transform:translate(-100%,-50%);text-align:right;font-size:12.5px;line-height:1.4;color:{{ topo.fInk }};white-space:nowrap">Main line · fibre<br>{{ topo.fState }}</div>
+        <div style="position:absolute;left:70%;top:31%;transform:translate(0,-50%);font-size:12.5px;line-height:1.4;color:{{ topo.lInk }};white-space:nowrap">Backup · 4G/5G<br>{{ topo.lState }}</div>
+        <div style="position:absolute;left:50%;top:51.3%;transform:translate(-50%,-50%);font-size:14px;font-weight:600;white-space:nowrap">WardenOS gateway</div>
+        <div style="position:absolute;left:50%;top:72.7%;transform:translate(-50%,-50%);font-size:13px;color:#ddd;white-space:nowrap">Switch</div>
+        <div style="position:absolute;left:22%;top:100%;transform:translate(-50%,0);font-size:13px;color:#ddd;white-space:nowrap">Wi‑Fi · Hallway</div>
+        <div style="position:absolute;left:50%;top:100%;transform:translate(-50%,0);font-size:13px;color:#ddd;white-space:nowrap">Wi‑Fi · Office</div>
+        <div style="position:absolute;left:78%;top:100%;transform:translate(-50%,0);font-size:13px;color:#ddd;white-space:nowrap">Wi‑Fi · Studio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SAFER BY DEFAULT ═══════════ -->
+<section id="security" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Safer by default</div>
+    <h2 style="margin:14px auto 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:18ch">Five layers of protection, switched on in minutes.</h2>
+    <p style="margin:16px auto 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:56ch">Each layer catches what the one before it can't see. Pick a layer to see what it stops.</p>
+  </div>
+  <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0;max-width:560px;margin:0 auto;position:relative">
+      <svg viewBox="0 0 800 800" style="display:block;width:100%;height:auto" aria-hidden="true">
+        <sc-for list="{{ rings }}" as="rg" hint-placeholder-count="5">
+          <circle cx="400" cy="400" r="{{ rg.r }}" style="fill:{{ rg.fill }};stroke:{{ rg.c }};stroke-width:{{ rg.sw }};stroke-opacity:{{ rg.op }};transition:all .3s"></circle>
+          <circle class="wd-spin" cx="400" cy="400" r="{{ rg.r }}" style="fill:none;stroke:{{ rg.c }};stroke-width:3;stroke-dasharray:2 34;stroke-opacity:{{ rg.op }};animation-duration:{{ rg.spin }}"></circle>
+        </sc-for>
+        <sc-for list="{{ threats }}" as="th" hint-placeholder-count="15">
+          <g transform="{{ th.rot }}"><path class="wd-pk" d="{{ th.d }}" fill="none" style="stroke:{{ th.c }};stroke-width:10;stroke-linecap:round;animation-duration:{{ th.dur }};animation-delay:{{ th.delay }};opacity:{{ th.op }}"></path></g>
+        </sc-for>
+        <circle cx="400" cy="400" r="46" style="fill:#0b1a2b;stroke:#53b1ff;stroke-width:1.5"></circle>
+      </svg>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:13px;font-weight:600;line-height:1.3">Your<br>network</div>
+    </div>
+    <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{ rings }}" as="rb" hint-placeholder-count="5">
+        <button onClick="{{ rb.pick }}" aria-pressed="{{ rb.pressed }}" style="text-align:left;padding:16px 20px;border-radius:16px;border:1px solid {{ rb.line }};background:{{ rb.bg }};color:#fff;display:flex;gap:14px;align-items:flex-start">
+          <span style="flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid {{ rb.c }};color:{{ rb.c }};font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ rb.n }}</span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:17px;font-weight:600">{{ rb.title }}</span>
+            <span style="display:block;margin-top:4px;font-size:14.5px;line-height:1.55;color:rgba(229,229,229,0.72)">{{ rb.stops }}</span>
+            <sc-if value="{{ rb.open }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:10px;font-size:14px;line-height:1.6;color:#cfcfcf">{{ rb.detail }} <span style="color:#53b1ff">{{ rb.where }}</span></span></sc-if>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHO IT'S FOR ═══════════ -->
+<section id="for" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Who it's for</div>
+    <h2 style="margin:14px auto 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:18ch">From the family home to the small office.</h2>
+  </div>
+  <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
+    <sc-for list="{{ audiences }}" as="au" hint-placeholder-count="3">
+      <div style="padding:30px 28px;border-radius:20px;border:1px solid {{ au.line }};background:{{ au.bg }}">
+        <div style="font-size:13px;font-weight:600;color:#53b1ff">{{ au.tag }}</div>
+        <h3 style="margin:10px 0 0;font-weight:300;font-size:30px">{{ au.t }}</h3>
+        <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.72)">{{ au.d }}</p>
+        <ul style="list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ au.items }}" as="ai" hint-placeholder-count="5"><li style="display:flex;gap:12px;font-size:15px;color:#e6e6e6"><span style="color:#53b1ff">✓</span>{{ ai.t }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ═══════════ PHONE APP ═══════════ -->
+<section id="app" style="position:relative;max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+    <div style="flex:1 1 460px;min-width:0">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">The WardenOS app · iPhone, iPad and Android</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:15ch">Your whole network, in your pocket.</h2>
+      <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:48ch">Pause the internet at dinner, see who is online, block an app or get told the moment something needs you. These are real screens from the app.</p>
+      <div role="tablist" aria-label="App screens" style="margin-top:28px;display:flex;flex-direction:column;gap:6px;max-width:520px">
+        <sc-for list="{{ appTabs }}" as="at" hint-placeholder-count="7">
+          <button role="tab" aria-selected="{{ at.selected }}" onClick="{{ at.pick }}" style="text-align:left;display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid {{ at.line }};background:{{ at.bg }};color:#fff">
+            <span style="flex:0 0 8px;height:8px;border-radius:50%;background:{{ at.dot }}"></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{ at.t }}</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.45;color:rgba(229,229,229,0.68)">{{ at.d }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <a href="https://apps.apple.com/app/id6811581709" target="_blank" rel="noopener" style="display:inline-flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 22px;border-radius:14px;background:#fff;color:#000;line-height:1.15"><span style="font-size:11px;font-weight:500">Download on the</span><span style="font-size:18px;font-weight:700">App Store</span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.wardenos.app" target="_blank" rel="noopener" style="display:inline-flex;flex-direction:column;justify-content:center;min-height:54px;padding:8px 22px;border-radius:14px;border:1px solid rgba(229,229,229,0.4);color:#fff;line-height:1.15"><span style="font-size:11px;font-weight:500;color:rgba(229,229,229,0.75)">Get it on</span><span style="font-size:18px;font-weight:700">Google Play</span></a>
+        <button onClick="{{ toggleAppTheme }}" aria-pressed="{{ appTheme.pressed }}" style="min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(229,229,229,0.3);background:transparent;color:#e6e6e6;font-size:14px;font-weight:600">{{ appTheme.label }}</button>
+      </div>
+    </div>
+    <div style="flex:1 1 440px;min-width:0;position:relative;display:flex;justify-content:center;align-items:center;gap:0;padding:20px 0 30px">
+      <div aria-hidden="true" class="wd-glow" style="position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,112,209,0.45),rgba(0,0,0,0));filter:blur(20px)"></div>
+      <div class="wd-side" aria-hidden="true" style="position:relative;width:180px;margin-right:-52px;transform:rotate(-6deg) translateY(26px);opacity:.55;border-radius:30px;border:7px solid #1b1c20;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,0.6)">
+        <img src="{{ phone.prev }}" alt="" style="display:block;width:100%;aspect-ratio:390/844;object-fit:cover;background:#0a0a0b">
+      </div>
+      <div style="position:relative;z-index:2;width:min(300px,78vw);border-radius:46px;border:11px solid #1b1c20;outline:1px solid rgba(229,229,229,0.18);overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,0.75),0 0 0 1px rgba(83,177,255,0.15)">
+        <img src="{{ phone.src }}" alt="{{ phone.alt }}" style="display:block;width:100%;aspect-ratio:390/844;object-fit:cover;background:#0a0a0b">
+      </div>
+      <div class="wd-side" aria-hidden="true" style="position:relative;width:180px;margin-left:-52px;transform:rotate(6deg) translateY(26px);opacity:.55;border-radius:30px;border:7px solid #1b1c20;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,0.6)">
+        <img src="{{ phone.next }}" alt="" style="display:block;width:100%;aspect-ratio:390/844;object-fit:cover;background:#0a0a0b">
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+    <sc-for list="{{ anywhere }}" as="aw" hint-placeholder-count="4">
+      <div style="padding:24px;border-radius:20px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10">
+        <div style="width:44px;height:44px;border-radius:12px;background:rgba(83,177,255,0.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#53b1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ aw.icon }}"></path></svg></div>
+        <h3 style="margin:16px 0 0;font-size:18px;font-weight:600">{{ aw.t }}</h3>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.72)">{{ aw.d }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ═══════════ GUIDES ═══════════ -->
+<section id="guides" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-end">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">How-to guides</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:16ch">Pick a job. We’ll walk you through it.</h2>
+    </div>
+    <a href="Guides.dc.html" style="display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:#0070d1;color:#fff;font-weight:700;font-size:15px">See all guides →</a>
+  </div>
+  <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px">
+    <sc-for list="{{ guides }}" as="gd" hint-placeholder-count="6">
+      <a href="Guides.dc.html" class="wd-card" style="display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid rgba(229,229,229,0.14);background:#0d0e10;color:#fff;text-decoration:none">
+        <span style="font-size:18px;font-weight:600">{{ gd.t }}</span>
+        <span style="font-size:14px;line-height:1.5;color:rgba(229,229,229,0.68)">{{ gd.d }}</span>
+        <span style="margin-top:6px;font-size:13px;color:#53b1ff;font-weight:600">⏱ {{ gd.time }} · Open guide →</span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ═══════════ EDITIONS ═══════════ -->
+<section id="editions" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Pricing</div>
+    <h2 style="margin:14px auto 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06;max-width:18ch">Free for your home. Business when you need more.</h2>
+    <p style="margin:16px auto 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:56ch">Both editions are the same software. Business adds features with a licence key — no reinstall, no new hardware.</p>
+  </div>
+  <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+    <div style="background:#0d0e10;border:1px solid rgba(229,229,229,0.16);border-radius:22px;padding:34px;display:flex;flex-direction:column">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,229,229,0.6)">Free</div>
+      <div style="margin-top:10px;display:flex;align-items:baseline;gap:10px"><span style="font-weight:300;font-size:52px;line-height:1">$0</span><span style="font-size:15px;color:rgba(229,229,229,0.6)">for a home or single site</span></div>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.72)">A complete router with no time limit and no feature walls for a home.</p>
+      <ul style="margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#e0e0e0;flex:1">
+        <sc-for list="{{ freeList }}" as="f" hint-placeholder-count="8"><li style="display:flex;gap:12px"><span style="color:#53b1ff">✓</span>{{ f.t }}</li></sc-for>
+      </ul>
+      <a href="Install.dc.html" style="margin-top:28px;align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:12px 26px;border-radius:999px;background:#0070d1;color:#fff;font-weight:700;font-size:15px">Install free</a>
+    </div>
+    <div style="background:radial-gradient(90% 70% at 100% 0%,rgba(0,112,209,0.22),rgba(0,0,0,0) 60%),#0d0e10;border:1px solid rgba(83,177,255,0.5);border-radius:22px;padding:34px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#53b1ff">Business</span><span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(83,177,255,0.14);color:#cfe6ff">Everything in Free, plus</span></div>
+      <div style="margin-top:10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-weight:300;font-size:52px;line-height:1">On request</span><span style="font-size:15px;color:rgba(229,229,229,0.6)">tailored to your sites</span></div>
+      <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:rgba(229,229,229,0.72)">For offices, shops and anyone running more than one site.</p>
+      <ul style="margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px;color:#e0e0e0;flex:1">
+        <sc-for list="{{ paidList }}" as="f" hint-placeholder-count="9"><li style="display:flex;gap:12px"><span style="color:#53b1ff">+</span><span><span style="font-weight:600">{{ f.t }}</span> <span style="color:rgba(229,229,229,0.62)">— {{ f.d }}</span></span></li></sc-for>
+      </ul>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px">
+        <a href="mailto:sales@clickbit.com.au?subject=WardenOS%20Business%20quote" style="display:inline-flex;align-items:center;min-height:50px;padding:12px 26px;border-radius:999px;background:#0070d1;color:#fff;font-weight:700;font-size:15px">Get a quote</a>
+        <a href="Features.dc.html" style="display:inline-flex;align-items:center;min-height:50px;padding:12px 26px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);color:#fff;font-weight:700;font-size:15px">Compare every feature</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:14px;padding:30px 32px;border-radius:22px;border:1px solid rgba(229,229,229,0.14);background:#0a0b0d">
+    <h3 style="margin:0;font-size:20px;font-weight:600">How a Business licence works</h3>
+    <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+      <sc-for list="{{ licSteps }}" as="ls" hint-placeholder-count="4">
+        <div style="display:flex;gap:14px">
+          <span style="flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid #53b1ff;color:#53b1ff;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ ls.n }}</span>
+          <span><span style="display:block;font-size:16px;font-weight:600">{{ ls.t }}</span><span style="display:block;margin-top:4px;font-size:14.5px;line-height:1.55;color:rgba(229,229,229,0.7)">{{ ls.d }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" style="max-width:1280px;margin:0 auto;padding:140px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;gap:48px">
+    <div style="flex:1 1 300px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">Questions</div>
+      <h2 style="margin:14px 0 0;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.06">What people ask first.</h2>
+    </div>
+    <div style="flex:2 1 560px;min-width:0;border-top:1px solid rgba(229,229,229,0.2)">
+      <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="8">
+        <div style="border-bottom:1px solid rgba(229,229,229,0.2)">
+          <button onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;min-height:66px;background:transparent;border:0;color:#fff;text-align:left;font-size:18px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0">
+            <span>{{ q.q }}</span><span style="flex:0 0 30px;height:30px;border-radius:50%;border:1px solid rgba(83,177,255,0.5);display:flex;align-items:center;justify-content:center;font-size:18px;color:#53b1ff">{{ q.sign }}</span>
+          </button>
+          <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 0 22px;font-size:16px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:64ch">{{ q.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PLUG IT IN ═══════════ -->
+<section id="plug" style="max-width:1280px;margin:0 auto;padding:140px 32px 140px">
+  <div style="position:relative;overflow:hidden;border-radius:28px;border:1px solid {{ cta.line }};background:radial-gradient(70% 120% at 85% 50%,{{ cta.halo }},rgba(0,0,0,0) 60%),#0a0b0c;padding:60px 56px;display:flex;flex-wrap:wrap;gap:40px;align-items:center;transition:border-color .5s">
+    <div style="flex:1 1 420px;min-width:0">
+      <div style="font-size:14px;font-weight:600;color:{{ cta.ink }}">{{ cta.tag }}</div>
+      <h2 style="margin:12px 0 0;font-weight:300;font-size:clamp(38px,4.6vw,62px);line-height:1.04;color:#ffffff">{{ cta.title }}</h2>
+      <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:rgba(255,255,255,0.78);max-width:44ch">Download the image, plug in the computer, open the address on its screen. The setup wizard finds your internet connection for you.</p>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="Install.dc.html" style="background:#0070d1;color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;min-height:54px;box-sizing:border-box;display:inline-flex;align-items:center;box-shadow:0 12px 40px rgba(0,112,209,0.5)">Install it free</a>
+        <button onClick="{{ togglePlug }}" style="min-height:54px;padding:14px 28px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);background:transparent;color:#fff;font-weight:700;font-size:16px">{{ cta.btn }}</button>
+      </div>
+    </div>
+    <div aria-hidden="true" style="flex:1 1 440px;min-width:360px;position:relative;overflow:hidden;border-radius:18px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)">
+      <svg viewBox="0 0 600 240" style="display:block;width:100%;height:auto">
+        <defs>
+          <linearGradient id="wd-chassis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3e44"></stop><stop offset="0.12" stop-color="#24262a"></stop><stop offset="1" stop-color="#0d0e10"></stop></linearGradient>
+          <linearGradient id="wd-face" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4d53"></stop><stop offset="1" stop-color="#2a2c30"></stop></linearGradient>
+          <linearGradient id="wd-boot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8ee0"></stop><stop offset="1" stop-color="#0b4a85"></stop></linearGradient>
+          <linearGradient id="wd-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f2ff" stop-opacity="0.75"></stop><stop offset="1" stop-color="#9fb8d2" stop-opacity="0.35"></stop></linearGradient>
+          <radialGradient id="wd-portglow"><stop offset="0" stop-color="#7fd99a" stop-opacity="0.55"></stop><stop offset="1" stop-color="#7fd99a" stop-opacity="0"></stop></radialGradient>
+        </defs>
+        <!-- glow behind the port -->
+        <circle cx="440" cy="125" r="120" style="fill:url(#wd-portglow);opacity:{{ cta.glowOp }};transition:opacity .6s ease .9s"></circle>
+        <!-- moving plug + cable -->
+        <g style="transform:translateX({{ cta.x }});transition:transform {{ cta.dur }} {{ cta.ease }}">
+          <path d="M 368 125 C 300 125 250 126 190 146 S 40 196 -240 200" fill="none" style="stroke:#0b3a66;stroke-width:16;stroke-linecap:round"></path>
+          <path d="M 368 125 C 300 125 250 126 190 146 S 40 196 -240 200" fill="none" style="stroke:#2a7fd0;stroke-width:10;stroke-linecap:round"></path>
+          <path d="M 368 121 C 300 121 250 122 190 142 S 40 192 -240 196" fill="none" style="stroke:rgba(255,255,255,0.28);stroke-width:2;stroke-linecap:round"></path>
+          <path class="wd-pk" d="M -240 200 C 40 196 190 146 190 146 S 300 125 368 125" fill="none" style="stroke:#ffffff;stroke-width:6;stroke-linecap:round;opacity:{{ cta.dataOp }};transition:opacity .4s ease {{ cta.dataDelay }};animation-duration:1.1s"></path>
+          <rect x="366" y="98" width="46" height="54" rx="9" style="fill:url(#wd-boot)"></rect>
+          <rect x="370" y="104" width="38" height="4" rx="2" style="fill:rgba(255,255,255,0.22)"></rect>
+          <rect x="406" y="104" width="76" height="42" rx="3" style="fill:url(#wd-body);stroke:rgba(255,255,255,0.55);stroke-width:1"></rect>
+          <path d="M 418 104 L 450 92 L 456 96 L 430 104 Z" style="fill:rgba(220,235,255,0.6);stroke:rgba(255,255,255,0.6);stroke-width:1"></path>
+          <rect x="452" y="107" width="3" height="10" style="fill:#d9b65a"></rect><rect x="457" y="107" width="3" height="10" style="fill:#d9b65a"></rect><rect x="462" y="107" width="3" height="10" style="fill:#d9b65a"></rect><rect x="467" y="107" width="3" height="10" style="fill:#d9b65a"></rect><rect x="472" y="107" width="3" height="10" style="fill:#d9b65a"></rect>
+          <rect x="412" y="128" width="64" height="2" style="fill:rgba(255,255,255,0.35)"></rect><rect x="412" y="134" width="64" height="2" style="fill:rgba(255,255,255,0.2)"></rect>
+        </g>
+        <!-- router housing (covers the inserted part) -->
+        <rect x="432" y="22" width="168" height="206" rx="14" style="fill:url(#wd-chassis);stroke:rgba(255,255,255,0.14);stroke-width:1"></rect>
+        <rect x="432" y="22" width="16" height="206" rx="6" style="fill:url(#wd-face)"></rect>
+        <rect x="432" y="98" width="18" height="54" rx="2" style="fill:#050506"></rect>
+        <rect x="434" y="100" width="3" height="50" style="fill:rgba(255,255,255,0.08)"></rect>
+        <rect x="433" y="80" width="10" height="8" rx="2" style="fill:{{ cta.led1 }};filter:drop-shadow(0 0 6px {{ cta.led1 }});transition:fill .3s ease {{ cta.ledDelay }}"></rect>
+        <rect class="{{ cta.led2Class }}" x="433" y="162" width="10" height="8" rx="2" style="fill:{{ cta.led2 }};filter:drop-shadow(0 0 6px {{ cta.led2 }});animation-duration:.45s;transition:fill .3s ease {{ cta.ledDelay }}"></rect>
+        <rect x="470" y="48" width="112" height="6" rx="3" style="fill:rgba(255,255,255,0.06)"></rect>
+        <rect x="470" y="62" width="112" height="6" rx="3" style="fill:rgba(255,255,255,0.06)"></rect>
+        <rect x="470" y="76" width="112" height="6" rx="3" style="fill:rgba(255,255,255,0.06)"></rect>
+        <sc-if value="{{ cta.on }}" hint-placeholder-val="{{ false }}"><circle class="wd-ping" cx="441" cy="125" r="26" style="fill:none;stroke:#7fd99a;stroke-width:2"></circle></sc-if>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":12400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shot: 0, port: 3, purpose: 'guest', simPhase: 'idle', simT: 20, rev: 2,
+      hist: [{ rev: 1, msg: 'Starting configuration', tag: 'setup', k: 'ok' }], cut: false, ring: 0, faq: 0, plugged: false, appShot: 0, appDark: true };
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  startSim() {
+    if (this.timer) clearInterval(this.timer);
+    this.setState({ simPhase: 'counting', simT: 20 });
+    this.timer = setInterval(() => { const t = this.state.simT - 1; if (t <= 0) this.endSim(false); else this.setState({ simT: t }); }, 1000);
+  }
+  endSim(kept) {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    const S = this.state, r = S.rev;
+    const add = kept ? [{ rev: r, msg: 'Renamed the site to “Branch Office”', tag: 'confirmed', k: 'ok' }]
+      : [{ rev: r, msg: 'Renamed the site to “Branch Office”', tag: 'not confirmed', k: 'warn' }, { rev: r + 1, msg: 'Change #' + r + ' undone automatically', tag: 'auto-undo', k: 'warn' }];
+    this.setState({ simPhase: kept ? 'kept' : 'reverted', simT: 0, rev: r + (kept ? 1 : 2), hist: add.reverse().concat(S.hist).slice(0, 5) });
+  }
+  renderVals() {
+    const S = this.state;
+    const R = { wan: ['#f4a36b', 'rgba(232,93,4,0.14)'], lan: ['#53b1ff', 'rgba(83,177,255,0.13)'], guest: ['#45c8d4', 'rgba(69,200,212,0.13)'], iot: ['#8f97ff', 'rgba(143,151,255,0.13)'],
+      iso: ['#b49cff', 'rgba(180,156,255,0.13)'], ha: ['#7fd99a', 'rgba(127,217,154,0.12)'], free: ['#a3b2c6', 'rgba(163,178,198,0.08)'] };
+    const HP = [
+      ['eth0', 'Internet', 'wan', 1, 1, '1.1s', 'connected · 1 Gb/s', 'Your main internet line. During setup WardenOS spotted the internet on this port, suggested it, and told you why.', ['internet sharing (NAT)', 'health checks', 'nothing gets in uninvited']],
+      ['eth1', 'Backup internet', 'wan', 1, 0, '4.5s', 'standby', 'A 4G/5G modem kept in reserve. If the main line fails, everyone moves here automatically and you get a notification.', ['automatic failover', 'health checks', 'phone alert']],
+      ['eth2', 'Family', 'lan', 1, 1, '1.6s', 'connected · 1 Gb/s', 'Your own computers and phones. The trusted network can reach everything in your home.', ['addresses handed out', 'local names', 'full access']],
+      ['eth3', 'Guests', 'guest', 1, 1, '2.1s', 'connected', 'Visitors get the internet and nothing else — not your printer, not your laptop. You only chose “Guest”.', ['separate network', 'internet only', 'no access to your devices']],
+      ['eth4', 'Smart home', 'iot', 1, 1, '2.8s', 'connected', 'Smart plugs, TVs and speakers. They reach the internet only; your phone can still control them.', ['separate network', 'internet only', 'your phone can still reach them']],
+      ['eth5', 'Lab', 'iso', 1, 0, '6s', 'connected', 'An isolated network reaches nothing at all — not even the internet. For devices you don’t trust.', ['fully isolated', 'no internet', 'no neighbours']],
+      ['eth6', 'Backup router', 'ha', 1, 1, '3.4s', 'paired', 'A cable to a second WardenOS box. If this one ever fails, the other takes over (business feature).', ['automatic takeover', 'shared address', 'connections kept']],
+      ['eth7', 'Free port', 'free', 0, 0, '0s', 'no cable', 'Nothing plugged in yet. Give it a job in a couple of clicks under Equipment.', ['ready when you are']]
+    ];
+    const heroPorts = HP.map((p, i) => { const on = i === S.port, c = R[p[2]][0]; return { iface: p[0], num: String(i + 1), pressed: on ? 'true' : 'false', aria: 'Port ' + (i + 1) + ': ' + p[1],
+      link: p[3] ? '#7fd99a' : '#2a2c30', act: p[4] ? '#e0a854' : '#2a2c30', actClass: p[4] ? 'wd-blink' : '',
+      cellBg: on ? 'linear-gradient(180deg,rgba(83,177,255,0.16),rgba(83,177,255,0.02))' : 'transparent', ring: on ? c : 'rgba(0,0,0,0.7)', halo: on ? c : 'transparent',
+      numInk: on ? '#fff' : 'rgba(229,229,229,0.45)', pick: () => this.setState({ port: i }) }; });
+    const cables = HP.map((p, i) => { const x = 337.5 + 75 * i, dx = 62.5 + 125 * i, on = i === S.port, c = R[p[2]][0], tint = R[p[2]][1];
+      const down = `M ${x} 0 C ${x} 90, ${dx} 70, ${dx} 170`, up = `M ${dx} 170 C ${dx} 70, ${x} 90, ${x} 0`;
+      return { d: p[2] === 'wan' ? up : down, color: c, role: p[1], tint: on ? tint : 'rgba(255,255,255,0.03)', ink: on ? '#fff' : c, pillLine: on ? c : 'rgba(255,255,255,0.1)',
+        bodyOp: p[3] ? (on ? 0.4 : 0.15) : 0.05, coreOp: p[3] ? (on ? 1 : 0.55) : 0.2, pkOp: p[4] ? 1 : 0, speed: p[5], delay: (-0.37 * i) + 's', pick: () => this.setState({ port: i }) }; });
+    const P = HP[S.port];
+    const port = { num: S.port + 1, iface: P[0], role: P[1], state: P[6], says: P[7], derived: P[8].map((t) => ({ t })) };
+
+    const benefits = [
+      { icon: 'M12 3v12M7 10l5 5 5-5M5 21h14', t: 'Set up in minutes', d: 'Copy one file to a spare computer and switch it on. A setup wizard does the rest — no Linux, no commands.' },
+      { icon: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', t: 'Mistakes undo themselves', d: 'Every change rolls back after 90 seconds unless you confirm it. You can never lock yourself out.' },
+      { icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6', t: 'Family and guests, sorted', d: 'Separate guest Wi‑Fi, bedtimes, daily time limits and safe search — per person, not per device.' },
+      { icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4', t: 'Safer by default', d: 'Ads and malware blocked for every device, smart gadgets kept apart, and nothing can get in uninvited.' }
+    ];
+
+    const GL = [
+      ['Dashboard', '/', 'One verdict at the top, then anything that needs your attention and how the hardware is doing.'],
+      ['Devices', '/clients', 'Every device on your network, who it belongs to, and how much it used today.'],
+      ['People', '/people', 'Bedtimes, safe search, daily limits and a pause button — per person, across all their devices.'],
+      ['Filtering', '/filtering', 'Turn ad and malware blocking up or down, and check why any website is blocked.'],
+      ['Firewall', '/firewall', 'Who may talk to whom, worked out from what each network is for. Change it with one click.'],
+      ['Topology', '/topology', 'A live map of your internet, router, switches and Wi‑Fi points.']
+    ];
+    const gallery = GL.map(([label], i) => { const on = i === S.shot; return { label, selected: on ? 'true' : 'false', line: on ? '#53b1ff' : 'rgba(229,229,229,0.22)',
+      bg: on ? 'rgba(83,177,255,0.14)' : 'transparent', ink: on ? '#fff' : '#cccccc', pick: () => this.setState({ shot: i }) }; });
+    const shot = { label: GL[S.shot][0], route: GL[S.shot][1], caption: GL[S.shot][2] };
+    GL.forEach((_, i) => { shot['s' + i] = i === S.shot; });
+
+    const PU = {
+      lan: { label: 'Family', hint: 'your own devices', name: 'Trusted network', vlan: 'null', subnet: '10.10.10.0/24', plain: 'Your own computers and phones. They can reach everything.',
+        rows: [['Internet', '✓ Yes', 1], ['Your other networks', '✓ Yes', 1], ['Reachable from your devices', '✓ Yes', 1], ['Casting and AirPlay', '✓ Works', 1]] },
+      guest: { label: 'Guests', hint: 'visitors', name: 'Guest network', vlan: '30', subnet: '10.10.30.0/24', plain: 'Visitors get the internet and nothing else.',
+        rows: [['Internet', '✓ Yes', 1], ['Your other networks', '✕ Blocked', 0], ['Reachable from your devices', '✓ Yes', 1], ['Casting and AirPlay', '✕ Off', 0]] },
+      iot: { label: 'Smart home', hint: 'gadgets, TVs, cameras', name: 'Smart-home network', vlan: '40', subnet: '10.10.40.0/24', plain: 'Your phone can control the gadgets; a hacked gadget can’t reach your laptop.',
+        rows: [['Internet', '✓ Yes', 1], ['Your other networks', '✕ Blocked', 0], ['Reachable from your devices', '✓ Yes', 1], ['Casting and AirPlay', '✓ From your devices', 1]] },
+      isolated: { label: 'Isolated', hint: 'trust nothing', name: 'Isolated network', vlan: '50', subnet: '10.10.50.0/24', plain: 'Reaches nothing at all — not even the internet.',
+        rows: [['Internet', '✕ Blocked', 0], ['Your other networks', '✕ Blocked', 0], ['Reachable from your devices', '✓ Yes', 1], ['Casting and AirPlay', '✕ Off', 0]] }
+    };
+    const purposes = Object.keys(PU).map((k) => { const on = k === S.purpose; return { label: PU[k].label, hint: PU[k].hint, checked: on ? 'true' : 'false',
+      line: on ? '#53b1ff' : 'rgba(229,229,229,0.16)', bg: on ? '#0b1a2b' : '#0d0e10', pick: () => this.setState({ purpose: k }) }; });
+    const I = PU[S.purpose];
+    const intent = { key: S.purpose, name: I.name, vlan: I.vlan, subnet: I.subnet, plain: I.plain, rows: I.rows.map(([k, v, g]) => ({ k, v, ink: g ? '#7fd99a' : '#f07178' })) };
+
+    const ph = S.simPhase;
+    const SM = {
+      idle: { title: 'Rename the site to “Branch Office”', text: 'Press Apply. You then have 20 seconds to confirm — or pretend the change locked you out.', big: '—', small: 'ready', ring: 'rgba(229,229,229,0.3)', line: 'rgba(229,229,229,0.14)', halo: 'rgba(0,0,0,0)', applyLabel: 'Apply change', offset: 0 },
+      counting: { title: 'The change is live — confirm it', text: 'Still able to use the network? Press Confirm. Cut off? Do nothing: it reverts on its own.', big: String(S.simT), small: 'seconds left', ring: '#53b1ff', line: 'rgba(83,177,255,0.55)', halo: 'rgba(0,112,209,0.22)', applyLabel: '', offset: Math.round(691 * (1 - S.simT / 20)) },
+      kept: { title: '✓ Confirmed and kept', text: 'Saved in History. You can still roll it back any time.', big: '✓', small: 'kept', ring: '#7fd99a', line: 'rgba(127,217,154,0.5)', halo: 'rgba(127,217,154,0.12)', applyLabel: 'Try again', offset: 0 },
+      reverted: { title: '↺ Undone automatically', text: 'Nobody confirmed, so the change rolled back and you got an alert. Nothing was lost.', big: '↺', small: 'rolled back', ring: '#e0a854', line: 'rgba(224,168,84,0.5)', halo: 'rgba(224,168,84,0.12)', applyLabel: 'Try again', offset: 0 }
+    };
+    const sim = Object.assign({ canApply: ph !== 'counting', counting: ph === 'counting' }, SM[ph]);
+    const history = S.hist.map((h) => ({ rev: h.rev, msg: h.msg, tag: h.tag, ink: h.k === 'ok' ? '#7fd99a' : '#e0a854' }));
+
+    const cut = S.cut;
+    const topo = { cut, fOn: !cut, lOn: cut, fColor: cut ? '#f07178' : '#f4a36b', fDash: cut ? '6 6' : 'none', lColor: cut ? '#f4a36b' : 'rgba(244,163,107,0.45)', lDash: cut ? 'none' : '6 6',
+      fState: cut ? 'down' : 'in use', lState: cut ? 'in use' : 'on standby', fInk: cut ? '#f07178' : '#f4a36b', lInk: cut ? '#f4a36b' : 'rgba(229,229,229,0.6)',
+      verdict: cut ? 'Still online' : 'Online', dot: cut ? '#e0a854' : '#7fd99a', blink: cut ? '.6s' : '2.4s',
+      text: cut ? 'The main line went down. Everyone moved to the 4G/5G backup automatically, and you got a notification.' : 'Both lines are healthy. The main line carries traffic; the backup waits on standby.',
+      cardBg: cut ? 'rgba(224,168,84,0.06)' : 'rgba(127,217,154,0.05)', cardLine: cut ? 'rgba(224,168,84,0.45)' : 'rgba(127,217,154,0.35)',
+      btn: cut ? 'Restore the main line' : 'Try it: cut the main line', btnBg: cut ? 'transparent' : '#0070d1', btnBorder: cut ? '1px solid rgba(229,229,229,0.36)' : '0' };
+
+    const RG = [
+      ['Firewall', 330, '#f4a36b', 'Stops anyone on the internet from getting in, and keeps guests and gadgets away from your computers.', 'Nothing can connect in unless you open a door on purpose.', 'Security → Firewall'],
+      ['Ad & malware blocking', 266, '#e0a854', 'Blocks ads, trackers, malware and phishing sites — on every device, with nothing to install.', 'Uses well-known blocklists. If a site you need is blocked, allow it in one click.', 'Security → Filtering'],
+      ['Attack detection', 202, '#f07178', 'Spots known attacks hidden inside normal traffic and alerts you.', 'Starts in “alert only” so you can see what it finds before letting it block.', 'Security → Intrusion detection'],
+      ['App control', 140, '#b49cff', 'Recognises apps like games or social media and blocks them for one person, or at set hours.', 'Seeing which apps are used is free; detailed blocking is a business feature.', 'Security → App control'],
+      ['Your login', 92, '#53b1ff', 'Protects the router itself with two-step sign-in or a passkey.', 'Everyone else gets their own login with only the access they need.', 'Account · Users']
+    ];
+    const rings = RG.map(([title, r, c, stops, detail, where], i) => { const on = i === S.ring;
+      return { n: String(i + 1), title, r, c, stops, detail, where, open: on, pressed: on ? 'true' : 'false', sw: on ? 3 : 1.2, op: on ? 1 : 0.4, fill: on ? c + '12' : 'none',
+        spin: (90 - i * 12) + 's', line: on ? c : 'rgba(229,229,229,0.14)', bg: on ? '#121316' : '#0d0e10', pick: () => this.setState({ ring: i }) }; });
+    const ANG = [[20, 0], [62, 0], [140, 1], [205, 0], [250, 1], [300, 2], [335, 1], [100, 2], [170, 3], [228, 3], [280, 4], [8, 4], [118, 0], [318, 0], [190, 1]];
+    const threats = ANG.map(([deg, ri], k) => { const rr = RG[ri][1]; return { rot: 'rotate(' + deg + ' 400 400)', c: RG[ri][2], d: 'M 400 12 L 400 ' + (400 - rr - 10),
+      dur: (2.4 + (k % 4) * 0.5).toFixed(1) + 's', delay: (-k * 0.61).toFixed(2) + 's', op: S.ring === ri ? 1 : 0.45 }; });
+
+    const audiences = [
+      { tag: 'Families', t: 'Homes', d: 'A safer, calmer home network that the whole family can live with.', line: 'rgba(229,229,229,0.14)', bg: '#0d0e10',
+        items: ['Guest Wi‑Fi in two clicks', 'Bedtimes and daily limits per child', 'Ads blocked on every device', 'Pause the internet from your phone', 'Smart gadgets kept apart'].map((t) => ({ t })) },
+      { tag: 'Small business', t: 'Offices & shops', d: 'Business-grade networking without a full-time IT person.', line: 'rgba(83,177,255,0.45)', bg: 'linear-gradient(180deg,#0b1a2b,#0d0e10)',
+        items: ['Backup internet line that switches itself', 'Separate staff, guest and device networks', 'Secure remote access for staff', 'Attack alerts and activity reports', 'A standby router for zero downtime'].map((t) => ({ t })) },
+      { tag: 'Enthusiasts & IT', t: 'Home labs & IT pros', d: 'All the depth you want, with guard-rails that stop late-night mistakes.', line: 'rgba(229,229,229,0.14)', bg: '#0d0e10',
+        items: ['VLANs, routing, OSPF and BGP', 'WireGuard, Tailscale and IPsec', 'Full API and command line', 'Every change versioned and reversible', 'Ports named by hardware, never renumbered'].map((t) => ({ t })) }
+    ];
+    const anywhere = [
+      { icon: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0', t: 'Alerts that matter', d: 'Internet down, a new device, someone trying to get in. Each alert says what happened and offers the fix.' },
+      { icon: 'M3 12h4l3-8 4 16 3-8h4', t: 'Works away from home', d: 'Reach your router over Tailscale or WireGuard. Set up a phone by scanning a QR code.' },
+      { icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20', t: 'No cloud account', d: 'The app talks only to your own router. Lose your phone and you lose nothing on the network.' },
+      { icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', t: 'Face ID and widgets', d: 'Unlock with Face ID or Touch ID, and check the internet from a home-screen widget.' }
+    ];
+    const B = '/_blob/';
+    const MS = { dark: { home: '5628604788e05d05c6d5d6147f71184a', insights: '1f9ebf5b3d6d1986eacc4a45a0a57a97', devices: '8391a9f2ef8f1b294f439455fa0fdb17', apps: '58b0a91b153f6f7cafad5c3c5a3e12f3', settings: '76f790a7b1115e3e57a479aa83d5ac4a', pause: '2b3139493e8579c96f24e0972020e498', person: '3aa470d27d0b4f05ec88d269698f1761' },
+      light: { home: 'f31e9cf8871e4b1ae7d9ecee3cceef1d', insights: 'd2feab6004d60ea5d93dfea8157a57ab', devices: '88678e5c66de57c9a6c016080d35dde1', apps: 'dcc8764e1de91b02c4e78ca3e5091d62', settings: '174182957f0d7153bea9b69221558a0d', pause: '7c280bd829e31d07d3cba978593f4afe', person: '766c1110b00a7a56f8eb92687947b8fd' } };
+    const AT = [['home', 'Home', 'Is the internet OK, and does anything need you? One glance tells you.'],
+      ['pause', 'Pause', 'Stop the internet for one person in two taps. Everything at home keeps working.'],
+      ['person', 'People', 'Each person’s devices, screen time, bedtimes and blocked apps.'],
+      ['devices', 'Devices', 'Everything on your network, grouped by who owns it.'],
+      ['apps', 'Apps', 'Block TikTok, YouTube or Roblox — for one person, always or at set hours.'],
+      ['insights', 'Insights', 'Where the internet went today, and which devices used it.'],
+      ['settings', 'Settings', 'Wi‑Fi, networks, VPN and updates, without the jargon.']];
+    const th = S.appDark ? 'dark' : 'light', ai = S.appShot, nA = AT.length;
+    const appTabs = AT.map(([k, t, d], i) => { const on = i === ai; return { t, d, selected: on ? 'true' : 'false', line: on ? '#53b1ff' : 'rgba(229,229,229,0.12)', bg: on ? '#0b1a2b' : 'transparent', dot: on ? '#53b1ff' : 'rgba(229,229,229,0.25)', pick: () => this.setState({ appShot: i }) }; });
+    const phone = { src: B + MS[th][AT[ai][0]], alt: 'WardenOS phone app, ' + AT[ai][1] + ' screen (' + th + ' mode)', prev: B + MS[th][AT[(ai + nA - 1) % nA][0]], next: B + MS[th][AT[(ai + 1) % nA][0]] };
+    const appTheme = { label: S.appDark ? 'Show light mode' : 'Show dark mode', pressed: S.appDark ? 'true' : 'false' };
+    const guides = [['Change the Wi‑Fi password', 'Rename your Wi‑Fi or set a new password everywhere at once.', '3 min'], ['Make a guest Wi‑Fi', 'Give visitors internet without access to your devices.', '5 min'],
+      ['Set bedtimes and limits', 'Pause, schedule and limit the internet per person.', '4 min'], ['Block ads and malware', 'Turn on protection for every device in the house.', '3 min'],
+      ['Reach home from your phone', 'Set up a private connection with a QR code.', '6 min'], ['Undo a change', 'Go back to how things were with one click.', '2 min']].map(([t, d, time]) => ({ t, d, time }));
+
+    const freeList = ['Router, firewall, Wi‑Fi networks and guest Wi‑Fi', 'Web console and phone app', 'Changes that undo themselves, with full history', 'Remote access with WireGuard and Tailscale', 'Device and per-person activity', 'Ad, tracker and malware blocking', 'Parental controls: pause, bedtime, limits, safe search', 'Smooth video calls during big downloads'].map((t) => ({ t }));
+    const paidList = [['Standby router', 'a second box takes over in seconds if the first fails'], ['Multiple sites', 'see and manage every office from one place'],
+      ['Detailed app blocking', 'recognises apps beyond their web addresses'], ['Managed attack-detection rules', 'kept up to date for you'],
+      ['30-day history and reports', 'scheduled reports and CSV export'], ['Single sign-on', 'staff sign in with your company account'],
+      ['Remote access relay', 'reach sites behind 4G or CGNAT without Tailscale or port forwarding'], ['Sage with a hosted AI model', 'ask questions about your network in plain words'],
+      ['Support', 'direct help from the ClickBIT team in Australia']].map(([t, d]) => ({ t, d }));
+    const licSteps = [['1', 'Get your key', 'ClickBIT sends you a licence key. It starts with CR1-.'], ['2', 'Paste it in', 'System → Licence on the router. Features switch on straight away.'],
+      ['3', 'Works offline', 'The key is checked on the router itself, so it works without the internet.'], ['4', 'Never cuts you off', 'If a licence lapses, only Business extras switch off. Your network keeps running.']].map(([n, t, d]) => ({ n, t, d }));
+
+    const FQ = [
+      ['Do I need to know Linux?', 'No. You install it by copying a file to a computer, then do everything in a web browser or the phone app. There is nothing to type in a terminal.'],
+      ['What hardware do I need?', 'A spare PC or mini PC with at least two network ports, or a virtual machine (2+ CPUs, 2 GB memory, 16 GB disk). More ports let you wire more networks separately.'],
+      ['What if I make a mistake?', 'Every change applies with a 90-second countdown. If you don’t confirm it — for example because the change cut you off — it undoes itself. Every change is also kept in History.'],
+      ['Does it need the cloud or an account?', 'No. It runs entirely on your own box. Cloud services are optional extras, never required.'],
+      ['Is it really free?', 'Yes for a home or single site — including parental controls, ad blocking, VPN and the phone app. Business adds what offices need: a standby router, multiple sites, single sign-on, longer history and support.'],
+      ['Will it work with my Wi‑Fi?', 'WardenOS manages Wi‑Fi access points that run OpenWrt; many existing ones can be adopted with a small add-on, without reflashing.'],
+      ['How do updates work?', 'Most install without a restart and roll back on their own if something isn’t healthy. Bigger ones keep the previous version so you can always go back.'],
+      ['Is it ready for my business?', 'WardenOS is new. Routing, firewall, addresses, DNS and the console work today; several business features are still being built. Try it at home or in a test setup first.']
+    ];
+    const faqs = FQ.map(([q, a], i) => { const open = i === S.faq; return { q, a, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) }; });
+
+    const pl = S.plugged;
+    const cta = { on: pl, x: pl ? '0px' : '-190px', dur: pl ? '1.1s' : '.7s', ease: pl ? 'cubic-bezier(.25,.9,.3,1.12)' : 'cubic-bezier(.6,0,.4,1)',
+      dataOp: pl ? 1 : 0, dataDelay: pl ? '1.1s' : '0s', ledDelay: pl ? '1s' : '0s', glow: '#7fd99a', glowOp: pl ? 1 : 0, tag: pl ? '● Connected · open https://192.168.1.1' : 'Ready when you are', ink: pl ? '#7fd99a' : '#53b1ff',
+      title: pl ? 'Online. Welcome to WardenOS.' : 'A working router in about fifteen minutes.', btn: pl ? 'Unplug' : 'Plug it in',
+      led1: pl ? '#7fd99a' : '#2a2c30', led2: pl ? '#e0a854' : '#2a2c30', led2Class: pl ? 'wd-blink' : '',
+      line: pl ? 'rgba(127,217,154,0.5)' : 'rgba(83,177,255,0.35)', halo: pl ? 'rgba(127,217,154,0.16)' : 'rgba(0,112,209,0.22)' };
+
+    return { heroPorts, cables, port, benefits, gallery, shot, purposes, intent, sim, history,
+      apply: () => this.startSim(), confirm: () => this.endSim(true), lockout: () => this.endSim(false),
+      topo, toggleCut: () => this.setState({ cut: !S.cut }), rings, threats, audiences, anywhere, appTabs, phone, appTheme, toggleAppTheme: () => this.setState({ appDark: !S.appDark }), guides, freeList, paidList, licSteps, faqs, cta, togglePlug: () => this.setState({ plugged: !pl }) };
+  }
+}
+</script>
+</body>
+</html>

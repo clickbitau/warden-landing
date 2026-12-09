@@ -1,0 +1,494 @@
+{
+  "hero": {
+    "eyebrow": "Features",
+    "title": "Everything WardenOS does, on one page.",
+    "leadSuffix": "Everything a single site needs is free. Each area is marked honestly: working today, or still being built."
+  },
+  "index": {
+    "title": "At a glance",
+    "groupLabel": "Show",
+    "filters": [
+      {
+        "id": "all",
+        "label": "Everything"
+      },
+      {
+        "id": "F",
+        "label": "Free"
+      },
+      {
+        "id": "P",
+        "label": "Business"
+      }
+    ],
+    "legend": "BUSINESS = Business edition · FREE = in every install · FREE+ = free, with more in Business · click any item for details",
+    "emptyText": "Nothing matches that filter.",
+    "backLabel": "↑ Back to the index",
+    "guideLabel": "How-to guide →",
+    "guideHref": "/guides"
+  },
+  "areas": [
+    {
+      "id": "core",
+      "kicker": "Foundation",
+      "title": "Routing, firewall and the basics",
+      "sub": "The OPNsense replacement. Table stakes — until all of this works, nothing else matters.",
+      "status": "Working today",
+      "shot": "/images/site/firewall-zones.webp",
+      "shotAlt": "Firewall zone matrix",
+      "rows": [
+        {
+          "n": "Ports",
+          "d": "Persistent names, live link state, blink-to-identify, unplug-to-identify, LACP bonding.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Internet (WAN)",
+          "d": "DHCP, static and PPPoE; IPv6 via SLAAC and DHCPv6-PD; connectivity monitoring; multi-WAN failover and load sharing.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Networks",
+          "d": "Multiple networks, 802.1Q VLANs and bridges. Pick a purpose — Trusted LAN, Guest, IoT, Isolated — and the rules derive.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Addressing",
+          "d": "Kea DHCPv4/v6, reservations, options and router advertisements.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "DNS",
+          "d": "Unbound recursive resolver, DoT/DoH upstreams, a local zone built from leases, internal names with HTTPS.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Firewall",
+          "d": "Zone matrix, plain-language rules, port forwards, NAT (SNAT/DNAT/1:1), geo and threat-feed blocking.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Routing",
+          "d": "Static and policy routing; OSPF and BGP via FRR.",
+          "e": "F",
+          "guide": false
+        }
+      ]
+    },
+    {
+      "id": "vis",
+      "kicker": "Visibility and control",
+      "title": "See everything. Decide per person.",
+      "sub": "The reason to switch: the screens people actually live in.",
+      "status": "Visibility working today · control being built",
+      "shot": "/images/site/people.webp",
+      "shotAlt": "People with bedtime, safe search and limits",
+      "rows": [
+        {
+          "n": "Devices",
+          "d": "Every device: name, IP, MAC, vendor, network, uptime, live and historical usage, per-device actions.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "People",
+          "d": "Devices grouped under the person who owns them, so rules follow humans.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Insights",
+          "d": "Throughput by device, person, app and destination; top talkers; DNS and connection logs; security events.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Parental controls",
+          "d": "Pause, bedtime schedules, daily time quotas, safe search and category rules — per person.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Web filtering",
+          "d": "DNS-layer blocking of ads, trackers and malware from bring-your-own feeds, with “Check a site” and an allowlist.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "App visibility",
+          "d": "See which applications are in use (DNS/SNI tier).",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "App control at depth",
+          "d": "nDPI recognises apps by behaviour and blocks them per device, network or person.",
+          "e": "P",
+          "guide": true
+        },
+        {
+          "n": "Curated web categories",
+          "d": "Category databases for business filtering.",
+          "e": "P",
+          "guide": false
+        },
+        {
+          "n": "Intrusion detection",
+          "d": "Suricata with managed rule sets, alert-only first; ET Open scan rules optional.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "IDS/IPS feed subscriptions",
+          "d": "Commercial rule feeds for organisations.",
+          "e": "P",
+          "guide": false
+        },
+        {
+          "n": "QoS",
+          "d": "CAKE bufferbloat control from a speed test, per-device and per-network rate limits, prioritisation.",
+          "e": "F",
+          "guide": true
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "kicker": "VPN and remote access",
+      "title": "Get home from anywhere — no cloud account needed.",
+      "sub": "WireGuard covers your own devices; IPsec covers third-party appliances.",
+      "status": "Foundation laid",
+      "shot": "/images/site/vpn-tailscale.webp",
+      "shotAlt": "VPN · Tailscale",
+      "rows": [
+        {
+          "n": "WireGuard",
+          "d": "Phones and laptops (QR onboarding) and site-to-site tunnels.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Tailscale",
+          "d": "Operator access with advertised LAN routes, Tailscale SSH and an optional exit node.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Network VPN",
+          "d": "Send the whole LAN through a commercial WireGuard provider, with a kill switch.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "IPsec",
+          "d": "Site-to-site with firewalls that only speak classic IPsec.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "Remote access controls",
+          "d": "Keys-only SSH from LAN, WireGuard or an internet allowlist; limit where the console answers.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "Hosted relay",
+          "d": "A convenience path when CGNAT blocks direct WireGuard. The product works fine without it.",
+          "e": "P",
+          "guide": false
+        },
+        {
+          "n": "Phone app",
+          "d": "Every Simple-mode screen: Home, Insights, Devices, Apps, Settings. Alerts, widgets and Face ID. No account.",
+          "e": "F",
+          "guide": true
+        }
+      ]
+    },
+    {
+      "id": "hw",
+      "kicker": "Hardware and fleet",
+      "title": "From one box to several sites.",
+      "sub": "Thin access points, heavy gateway: all policy stays central.",
+      "status": "Foundation laid",
+      "shot": "/images/site/topology-tech.webp",
+      "shotAlt": "Topology map",
+      "rows": [
+        {
+          "n": "Equipment",
+          "d": "A faceplate drawn from your real NICs. Drag roles onto sockets.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Access points",
+          "d": "OpenWrt plus a small Warden agent — adopt existing devices with a package, no reflash. SSIDs, bands, channels, power, roaming.",
+          "e": "FP",
+          "guide": true
+        },
+        {
+          "n": "Switches",
+          "d": "Port VLANs, PoE and port stats for supported switches, vendor by vendor.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "Topology",
+          "d": "A live map of what plugs into what, plus a rack view.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "This gateway",
+          "d": "Chassis sensors, fans and power; iDRAC, iLO or XClarity out-of-band access.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "Dockbit guest",
+          "d": "Run one Dockbit VM beside the router; Warden balances its memory as the machine’s load changes.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "High availability",
+          "d": "Active/passive pair with VRRP and connection sync.",
+          "e": "P",
+          "guide": true
+        },
+        {
+          "n": "Multi-site",
+          "d": "Several sites in one view, with site-to-site tunnels and shared policy.",
+          "e": "P",
+          "guide": false
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "kicker": "Operations and safety",
+      "title": "Hard to break. Easy to fix.",
+      "sub": "The parts that make WardenOS safe to change on a Tuesday afternoon.",
+      "status": "Working today",
+      "shot": "/images/site/history-full.webp",
+      "shotAlt": "History of revisions",
+      "rows": [
+        {
+          "n": "Intent engine",
+          "d": "Say what a network is for; Warden derives VLAN, DHCP, DNS, zone and NAT.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Staged changes",
+          "d": "A pending-changes tray, a human-readable diff, and a confirm-or-auto-revert countdown.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Revisions and rollback",
+          "d": "Every change is a revision. Roll back from History — the undo is itself a revision.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Drift correction",
+          "d": "The reconciler repairs anything that no longer matches the configuration, and says what it found.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "Backups and updates",
+          "d": "Backup and restore; ZFS boot environments; live updates that roll back if unhealthy.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Recovery console",
+          "d": "On the box’s own screen: set an address, reset a password, restore a revision, view logs.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Notifications",
+          "d": "Incidents, not noise: “Internet is down”, “Change #4 was undone”, “New device on Guest”.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "Sage assistant",
+          "d": "Ask in plain words. Built-in commands work offline; hosted models come with Business.",
+          "e": "FP",
+          "guide": false
+        },
+        {
+          "n": "Accounts",
+          "d": "Local users, TOTP, passkeys, roles, API tokens and an audit log.",
+          "e": "F",
+          "guide": true
+        },
+        {
+          "n": "API and CLI",
+          "d": "REST and WebSocket API with OpenAPI; wardenctl over the same API.",
+          "e": "F",
+          "guide": false
+        },
+        {
+          "n": "SSO and advanced roles",
+          "d": "Single sign-on and finer-grained roles for teams.",
+          "e": "P",
+          "guide": false
+        },
+        {
+          "n": "Long retention and reports",
+          "d": "Longer history, scheduled reports and export.",
+          "e": "P",
+          "guide": false
+        }
+      ]
+    }
+  ],
+  "editions": {
+    "id": "editions",
+    "title": "Free vs Business, line by line.",
+    "lead": "Free is everything an excellent router for one site needs. Business adds what offices and multi-site setups need. If a licence ever lapses, your network keeps running.",
+    "head": [
+      "What you get",
+      "Free",
+      "Business"
+    ],
+    "rows": [
+      {
+        "n": "Routing, firewall, NAT, VLANs, DHCP, DNS, IPv6",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "The full web console, phone app, API and CLI",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "Intent engine, staged changes, revisions and rollback",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "WireGuard, Tailscale, site-to-site, remote access",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "Clients, people, per-device statistics",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "Ad, tracker and malware blocking from free feeds",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "Parental controls: schedules, quotas, pause, safe search",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "Application visibility (DNS/SNI tier)",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "QoS, bufferbloat control, per-device limits",
+        "f": true,
+        "p": true
+      },
+      {
+        "n": "History retention",
+        "f": "Short",
+        "p": "Long + reports + export"
+      },
+      {
+        "n": "Managed access points",
+        "f": "A few",
+        "p": "Unlimited"
+      },
+      {
+        "n": "Deep app control, curated web categories, IDS/IPS feeds",
+        "f": false,
+        "p": true
+      },
+      {
+        "n": "High availability, multi-site",
+        "f": false,
+        "p": true
+      },
+      {
+        "n": "SSO, advanced roles, remote access relay, support",
+        "f": false,
+        "p": true
+      }
+    ]
+  },
+  "not": {
+    "id": "not",
+    "title": "What we deliberately don't do.",
+    "lead": "Every “no” keeps the product simple and keeps updates from breaking things.",
+    "items": [
+      {
+        "n": "A plugin marketplace",
+        "d": "Features are in the product and tested, or they aren’t there. No community packages that can break an upgrade."
+      },
+      {
+        "n": "Raw rules as the main interface",
+        "d": "You can read the generated ruleset, and an escape hatch exists — but the supported way is saying what you want."
+      },
+      {
+        "n": "Things that aren’t a network device",
+        "d": "No proxy cache, no mail relay, no file sharing, no general container hosting."
+      },
+      {
+        "n": "OpenVPN",
+        "d": "WireGuard covers your devices; IPsec covers other vendors’ appliances."
+      },
+      {
+        "n": "Requiring the cloud",
+        "d": "Cloud is optional and never load-bearing. Licence checks fail open."
+      },
+      {
+        "n": "Active/active HA",
+        "d": "Active/passive solves the real problem."
+      },
+      {
+        "n": "Multi-tenancy",
+        "d": "One organisation, many users, roles and sites."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Seen enough? It's free to try on hardware you already have.",
+    "buttons": [
+      {
+        "label": "Install it",
+        "href": "/install",
+        "style": "primary"
+      },
+      {
+        "label": "Read the guides",
+        "href": "/guides",
+        "style": "outline"
+      }
+    ]
+  },
+  "_hidden": [],
+  "seo": {
+    "title": "Features — WardenOS",
+    "description": "Every feature in WardenOS: networks and Wi-Fi, people and devices, access from anywhere, insights, and free vs Business editions."
+  }
+}

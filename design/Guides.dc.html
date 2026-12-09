@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WardenOS how-to guides</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#53b1ff;text-decoration:none}a:hover{color:#8fcbff}
+@keyframes wd-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wd-rise{animation:wd-rise .36s cubic-bezier(.22,1,.36,1)}
+.wd-card{transition:border-color .15s,background-color .15s,transform .2s}.wd-card:hover{border-color:rgba(83,177,255,0.7)!important;background-color:#121a24!important;transform:translateY(-2px)}
+button{font:inherit;cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #53b1ff;outline-offset:3px}
+input::placeholder{color:rgba(229,229,229,0.5)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased">
+<dc-import name="Header" current="guides" hint-size="100%,80px"></dc-import>
+
+<!-- Hero + search -->
+<section style="background:radial-gradient(50% 80% at 50% 0%,rgba(0,112,209,0.22),rgba(0,0,0,0) 70%)">
+  <div style="max-width:1280px;margin:0 auto;padding:72px 32px 0;text-align:center">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#53b1ff">How-to guides</div>
+    <h1 style="margin:16px auto 0;font-weight:300;font-size:clamp(38px,5vw,64px);line-height:1.05;max-width:20ch">Every feature, explained like you've never touched a router.</h1>
+    <p style="margin:18px auto 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.72);max-width:56ch">Short, step-by-step guides for every job. Each one says what you need, where to click, and how to know it worked.</p>
+    <label style="margin:32px auto 0;max-width:640px;display:flex;align-items:center;gap:12px;background:#121314;border:1px solid rgba(83,177,255,0.5);border-radius:999px;padding:0 22px;min-height:60px;box-shadow:0 10px 40px rgba(0,112,209,0.2)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#53b1ff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the guides</span>
+      <input type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="Search: “wifi password”, “block ads”, “locked out”…" style="flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:17px;outline:none;height:58px">
+    </label>
+    <div style="margin-top:12px;font-size:14px;color:rgba(229,229,229,0.6)">{{ countText }}</div>
+  </div>
+</section>
+
+<!-- Most common tasks -->
+<sc-if value="{{ showFeatured }}" hint-placeholder-val="{{ true }}">
+<section style="max-width:1280px;margin:0 auto;padding:56px 32px 0">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <h2 style="margin:0;font-weight:600;font-size:22px">What do you want to do?</h2>
+    <span style="font-size:14px;color:rgba(229,229,229,0.6)">The eight things people do first</span>
+  </div>
+  <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+    <sc-for list="{{ featured }}" as="f" hint-placeholder-count="8">
+      <a href="#reader" onClick="{{ f.pick }}" class="wd-card" style="display:flex;gap:16px;align-items:center;min-height:92px;padding:18px 20px;border-radius:16px;border:1px solid rgba(229,229,229,0.16);background:#0d0e10;color:#fff;text-decoration:none">
+        <span style="flex:0 0 48px;height:48px;border-radius:12px;background:rgba(83,177,255,0.12);display:flex;align-items:center;justify-content:center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#53b1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ f.icon }}"></path></svg>
+        </span>
+        <span style="min-width:0"><span style="display:block;font-size:16px;font-weight:600;line-height:1.3">{{ f.title }}</span><span style="display:block;margin-top:4px;font-size:13px;color:rgba(229,229,229,0.6)">{{ f.meta }}</span></span>
+      </a>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<!-- Topic jump bar -->
+<section id="catalog" style="max-width:1280px;margin:0 auto;padding:64px 32px 0">
+  <nav aria-label="Topics" style="display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:16px;background:#0b0c0d;border:1px solid rgba(229,229,229,0.12)">
+    <span style="align-self:center;padding:0 8px;font-size:13px;font-weight:600;color:rgba(229,229,229,0.6)">Jump to</span>
+    <sc-for list="{{ sections }}" as="j" hint-placeholder-count="7">
+      <a href="{{ j.anchor }}" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(229,229,229,0.2);color:#fff;font-size:14px;font-weight:500;text-decoration:none">{{ j.label }}<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#53b1ff">{{ j.count }}</span></a>
+    </sc-for>
+  </nav>
+</section>
+
+<!-- Catalogue -->
+<section style="max-width:1280px;margin:0 auto;padding:8px 32px 0">
+  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:40px;padding:40px;border-radius:16px;border:1px dashed rgba(229,229,229,0.26);text-align:center;font-size:16px;line-height:1.6;color:#cccccc">No guide matches “{{ q }}”. Try a simpler word, like “wifi”, “block” or “phone”.<br><button onClick="{{ clearQ }}" style="margin-top:16px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);background:transparent;color:#fff;font-weight:600">Clear search</button></div>
+  </sc-if>
+  <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="7">
+    <div id="{{ sec.id }}" style="padding-top:56px">
+      <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(229,229,229,0.14)">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#53b1ff">{{ sec.num }}</span>
+        <h2 style="margin:0;font-weight:300;font-size:32px">{{ sec.label }}</h2>
+        <span style="font-size:15px;color:rgba(229,229,229,0.6)">{{ sec.desc }}</span>
+        <span style="margin-left:auto;font-size:14px;color:rgba(229,229,229,0.6)">{{ sec.countText }}</span>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+        <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="5">
+          <a href="#reader" onClick="{{ it.pick }}" aria-current="{{ it.aria }}" class="wd-card" style="display:flex;flex-direction:column;gap:10px;min-height:168px;padding:20px;border-radius:16px;border:1px solid {{ it.line }};background:{{ it.bg }};color:#fff;text-decoration:none;box-sizing:border-box">
+            <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#53b1ff">Guide {{ it.num }}</span><span style="font-size:12px;font-weight:600;color:{{ it.stateInk }}">{{ it.state }}</span></span>
+            <span style="font-size:18px;font-weight:600;line-height:1.3">{{ it.title }}</span>
+            <span style="font-size:14px;line-height:1.5;color:rgba(229,229,229,0.68);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ it.what }}</span>
+            <span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:rgba(229,229,229,0.6)"><span>⏱ {{ it.time }}</span><span>{{ it.level }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11.5px">{{ it.where }}</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</section>
+
+<!-- Reader -->
+<section id="reader" style="max-width:1280px;margin:0 auto;padding:96px 32px 0">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-radius:14px 14px 0 0;background:#0b1a2b;border:1px solid rgba(83,177,255,0.45);border-bottom:0">
+    <a href="#catalog" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:600;font-size:14px">← All guides</a>
+    <span style="font-size:13px;color:rgba(229,229,229,0.7)">{{ g.catLabel }} · Guide {{ g.num }} of {{ g.total }}</span>
+  </div>
+  <article class="wd-rise" aria-live="polite" style="background:#0d0e10;border:1px solid rgba(83,177,255,0.45);border-radius:0 0 18px 18px;padding:40px clamp(20px,4vw,56px) 36px">
+    <div style="display:flex;flex-wrap:wrap;gap:32px">
+      <div style="flex:1 1 460px;min-width:0">
+        <h2 style="margin:0;font-weight:300;font-size:clamp(32px,3.4vw,46px);line-height:1.1">{{ g.title }}</h2>
+        <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,0.78)">{{ g.what }}</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(229,229,229,0.08);color:#ddd">⏱ {{ g.time }}</span>
+          <span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(229,229,229,0.08);color:#ddd">{{ g.level }}</span>
+          <span style="font-size:13px;padding:7px 12px;border-radius:999px;background:rgba(83,177,255,0.14);color:#8fcbff;font-family:'JetBrains Mono',monospace">{{ g.where }}</span>
+        </div>
+        <div style="margin-top:24px;padding:18px 20px;border-radius:12px;border:1px solid rgba(229,229,229,0.16)">
+          <div style="font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(229,229,229,0.6)">You'll need</div>
+          <ul style="margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.7;color:#d6d6d6">
+            <sc-for list="{{ g.need }}" as="n" hint-placeholder-count="2"><li>{{ n.t }}</li></sc-for>
+          </ul>
+        </div>
+      </div>
+      <sc-if value="{{ g.hasShot }}" hint-placeholder-val="{{ true }}">
+        <figure style="flex:1 1 460px;min-width:0;margin:0">
+          <button onClick="{{ toggleZoom }}" aria-label="{{ g.zoomLabel }}" style="display:block;width:100%;padding:0;border:1px solid rgba(229,229,229,0.3);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in">
+            <span style="display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:1px solid rgba(229,229,229,0.18);background:#0b0c0d">
+              <span style="width:8px;height:8px;border-radius:50%;background:rgba(229,229,229,0.2)"></span><span style="width:8px;height:8px;border-radius:50%;background:rgba(229,229,229,0.2)"></span><span style="width:8px;height:8px;border-radius:50%;background:rgba(229,229,229,0.2)"></span>
+              <span style="margin-left:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(229,229,229,0.6)">{{ g.shotUrlBar }}</span>
+              <span style="margin-left:auto;font-size:11px;color:#53b1ff">{{ g.zoomHint }}</span>
+            </span>
+            <img src="{{ g.shot }}" alt="{{ g.shotAlt }}" style="display:block;width:100%;height:{{ g.shotH }};object-fit:{{ g.shotFit }};object-position:top;background:#000">
+          </button>
+          <figcaption style="margin-top:8px;font-size:13px;color:rgba(229,229,229,0.6)">What you'll see — a real WardenOS screen, from its built-in demo site.</figcaption>
+        </figure>
+      </sc-if>
+    </div>
+
+    <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0;font-size:20px;font-weight:600">Steps <span style="font-weight:400;font-size:14px;color:rgba(229,229,229,0.6)">— tap the circle when you've done one</span></h3>
+      <div style="font-size:14px;font-weight:600;color:{{ g.progInk }}">{{ g.progText }}</div>
+    </div>
+    <div style="margin-top:10px;height:6px;border-radius:3px;background:rgba(229,229,229,0.12)"><div style="height:6px;border-radius:3px;width:{{ g.prog }};background:{{ g.progBar }};transition:width .36s cubic-bezier(.22,1,.36,1)"></div></div>
+    <ol style="list-style:none;margin:10px 0 0;padding:0">
+      <sc-for list="{{ g.steps }}" as="s" hint-placeholder-count="5">
+        <li style="display:flex;gap:18px;padding:18px 0;border-top:1px solid rgba(229,229,229,0.1)">
+          <button onClick="{{ s.toggle }}" role="checkbox" aria-checked="{{ s.checked }}" aria-label="{{ s.aria }}" style="flex:0 0 42px;height:42px;border-radius:50%;border:1.5px solid {{ s.ring }};background:{{ s.fill }};color:{{ s.ink }};font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center">{{ s.mark }}</button>
+          <div style="flex:1;min-width:0;padding-top:7px">
+            <div style="font-size:17px;line-height:1.55;color:{{ s.textInk }}">{{ s.t }}</div>
+            <sc-if value="{{ s.hasLook }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:6px;font-size:14px;line-height:1.55;color:rgba(229,229,229,0.6)"><span style="color:#53b1ff">Look for:</span> {{ s.look }}</div>
+            </sc-if>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+      <div style="padding:20px 22px;border-radius:12px;background:rgba(127,217,154,0.07);border:1px solid rgba(127,217,154,0.35)">
+        <div style="font-size:15px;font-weight:600;color:#7fd99a">✓ It worked if…</div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#d6d6d6">{{ g.worked }}</p>
+      </div>
+      <div style="padding:20px 22px;border-radius:12px;background:#121314;border:1px solid rgba(229,229,229,0.2)">
+        <div style="font-size:15px;font-weight:600">Stuck?</div>
+        <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ g.stuck }}" as="st" hint-placeholder-count="2"><li style="font-size:14px;line-height:1.55;color:#cccccc"><span style="color:#fff;font-weight:600">{{ st.p }}</span> — {{ st.f }}</li></sc-for>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:30px;padding-top:22px;border-top:1px solid rgba(229,229,229,0.16);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+      <a href="#reader" onClick="{{ prev }}" style="display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 22px;border-radius:999px;border:1px solid rgba(229,229,229,0.36);color:#fff;font-size:14px;text-decoration:none"><span style="font-size:11px;color:rgba(229,229,229,0.6)">← Previous</span>{{ g.prevTitle }}</a>
+      <a href="#catalog" style="display:inline-flex;align-items:center;min-height:52px;padding:8px 22px;border-radius:999px;color:#cccccc;font-size:14px;font-weight:600">All guides</a>
+      <a href="#reader" onClick="{{ next }}" style="display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-end;min-height:52px;padding:8px 22px;border-radius:999px;background:#0070d1;color:#fff;font-size:14px;text-decoration:none"><span style="font-size:11px;color:rgba(255,255,255,0.85)">Next →</span>{{ g.nextTitle }}</a>
+    </div>
+  </article>
+</section>
+
+<!-- Glossary -->
+<section id="words" style="max-width:1280px;margin:0 auto;padding:120px 32px 0">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end">
+    <h2 style="margin:0;font-weight:300;font-size:clamp(32px,3.8vw,50px);line-height:1.1;max-width:16ch">Words you might see, explained.</h2>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.7);max-width:42ch">Tap a word to see what it means.</p>
+  </div>
+  <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:16px">
+    <div role="group" aria-label="Glossary words" style="flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start">
+      <sc-for list="{{ terms }}" as="tm" hint-placeholder-count="22">
+        <button onClick="{{ tm.pick }}" aria-pressed="{{ tm.pressed }}" style="min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid {{ tm.line }};background:{{ tm.bg }};color:{{ tm.ink }};font-size:15px;font-weight:500">{{ tm.w }}</button>
+      </sc-for>
+    </div>
+    <div class="wd-rise" style="flex:1 1 420px;min-width:0;background:#0d0e10;border:1px solid rgba(83,177,255,0.45);border-radius:16px;padding:28px 30px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#53b1ff">{{ term.w }}</div>
+      <div style="margin-top:10px;font-weight:300;font-size:28px;line-height:1.25">{{ term.short }}</div>
+      <p style="margin:12px 0 0;font-size:16px;line-height:1.65;color:rgba(255,255,255,0.75)">{{ term.long }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Help band -->
+<section style="max-width:1280px;margin:0 auto;padding:110px 32px 130px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="padding:26px;border-radius:16px;background:#0d0e10;border:1px solid rgba(229,229,229,0.16)">
+      <div style="font-size:18px;font-weight:600">Inside the console, press Docs</div>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.7)">Every page has a Docs button with a beginner guide for that screen, and small ? tips next to tricky controls.</p>
+    </div>
+    <a href="Install.dc.html" class="wd-card" style="display:block;padding:26px;border-radius:16px;background:#0d0e10;border:1px solid rgba(229,229,229,0.16);color:#fff;text-decoration:none">
+      <div style="font-size:18px;font-weight:600">Can't find the console?</div>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.7)">The Install page has a fix for every “nothing loads” problem.</p>
+      <div style="margin-top:14px;color:#53b1ff;font-weight:600;font-size:15px">Install troubleshooting →</div>
+    </a>
+    <a href="Features.dc.html" class="wd-card" style="display:block;padding:26px;border-radius:16px;background:#0d0e10;border:1px solid rgba(229,229,229,0.16);color:#fff;text-decoration:none">
+      <div style="font-size:18px;font-weight:600">Want the big picture?</div>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.7)">Every feature, what's free and what's paid.</p>
+      <div style="margin-top:14px;color:#53b1ff;font-weight:600;font-size:15px">All features →</div>
+    </a>
+  </div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,320px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0, q: '', done: {}, term: 0, zoom: false }; }
+  renderVals() {
+    const S = this.state;
+    const CATS = [
+      ['start', 'Start here', 'Install, sign in, learn the basics'], ['every', 'Everyday', 'Check things, names, people, parental controls'],
+      ['net', 'Wi‑Fi & networks', 'Wi‑Fi, guest and gadget networks, internet lines'], ['sec', 'Safety & security', 'Blocking, firewall, attacks, your login'],
+      ['remote', 'Remote access', 'Reach home from anywhere'], ['fix', 'Fix problems', 'Undo, recover, back up, update'], ['adv', 'Advanced', 'Access points, failover pairs, migration']
+    ];
+    const catOf = {}; CATS.forEach(([id, label], i) => { catOf[id] = { label, num: String(i + 1).padStart(2, '0') }; });
+    const G = [
+      ['start', 'Put WardenOS on a spare computer', 'Turn an old PC or mini PC into your router. You copy one file onto its disk, then switch it on.', 'About 15 min', 'Easy', 'Your other computer',
+        ['A spare PC or mini PC (its disk will be wiped)', 'Another computer with internet', 'A USB stick or the PC’s disk, and an ethernet cable'],
+        [['Download the file called warden-os.img.', 'The download button on the Install page.'],
+         ['Install the free app balenaEtcher on your other computer and open it.', 'Three big buttons: Flash from file, Select target, Flash!'],
+         ['Click Flash from file and pick warden-os.img.', ''],
+         ['Click Select target and pick the USB stick or disk for the router. Everything on it will be erased — double-check it’s the right one.', 'The size of the disk, so you can tell which is which.'],
+         ['Click Flash! and wait until it says it’s finished.', ''],
+         ['Put the disk in the spare PC, plug in power and an ethernet cable, and switch it on.', 'Its screen says “warden-os is ready” and shows an address.']],
+        'The spare PC’s screen says “warden-os is ready” and lists an address such as https://192.168.1.1.',
+        [['The PC boots something else', 'Open its boot menu (often F12 or Esc while starting) and pick the USB stick or disk.'], ['Etcher won’t let me pick a disk', 'It hides your system disk on purpose. Plug the USB stick in and click Select target again.']]],
+      ['start', 'Install it in a virtual machine', 'Run WardenOS inside Proxmox, VMware, ESXi or VirtualBox instead of on its own computer.', 'About 20 min', 'Medium', 'Your VM host',
+        ['A VM host such as Proxmox', 'The file warden-os.iso'],
+        [['Upload warden-os.iso to your host. In Proxmox: local → ISO Images → Upload.', ''],
+         ['Create a VM: 2 or more CPUs, 2048 MB or more memory, a 16 GiB or bigger disk, network bridged to your LAN.', ''],
+         ['Set the BIOS to OVMF (UEFI) and add an EFI disk. This one matters.', 'The BIOS setting in the VM’s hardware options.'],
+         ['Attach warden-os.iso as the CD and start the VM. Keep the first menu option, Install warden-os (browser).', ''],
+         ['On another computer, open the address shown on the VM’s console.', 'https://192.168.1.1 or an address your network handed out.'],
+         ['Pick your disks, type ERASE, enter the one-time code shown on the VM console, and wait.', ''],
+         ['When it says it’s finished, eject the ISO. The VM restarts by itself.', '']],
+        'After the restart, the VM console shows an address again — open it and you see “create your admin account”.',
+        [['It installed but won’t start afterwards', 'The VM is set to SeaBIOS. Change it to OVMF (UEFI) with an EFI disk — the installed system only starts with UEFI.'], ['I want two disks for safety', 'Add a second disk of at least 16 GiB and choose mirror during install.']]],
+      ['start', 'Sign in and run the setup wizard', 'Create your admin account and tell WardenOS which cable is the internet. It takes a few minutes.', 'About 5 min', 'Easy', 'https://192.168.1.1',
+        ['WardenOS installed and switched on', 'A laptop and an ethernet cable'],
+        [['Plug your laptop into a port the box’s screen marks as “cable in”. Turn the laptop’s Wi‑Fi off for now.', 'The port list on the box’s screen.'],
+         ['In your browser, go to https://192.168.1.1', ''],
+         ['Your browser warns the connection isn’t private. That’s normal for a new router — choose to continue.', 'A button like Advanced → Continue.'],
+         ['Create your admin account. Use a strong password you won’t forget.', ''],
+         ['Check which port is the internet. WardenOS suggests one and explains why.', 'A port with “cable in” and an internet connection behind it.'],
+         ['Keep the suggested home network address, or type your own, and finish.', '']],
+        'You land on the Dashboard and its big status says Online with a green dot.',
+        [['The page doesn’t load', 'Give your laptop a fixed address of 192.168.1.10, mask 255.255.255.0, gateway blank, then try again.'], ['I see a 169.254… address', 'That only means the network hasn’t given your laptop an address yet. Use https://192.168.1.1 instead.']]],
+      ['start', 'Find your way around the console', 'A two-minute tour, so nothing on the screen surprises you later.', 'About 3 min', 'Easy', 'The whole console',
+        ['Signed in to the console'],
+        [['The menu on the left has five groups: Overview, Network, Security, Hardware and System.', ''],
+         ['Home is the Dashboard. It answers one question: is everything OK?', 'A big word such as Online at the top.'],
+         ['Switch between Simple and Technical view. Simple hides the expert pages; Technical shows routes, HA and topology.', 'The view switch in the menu.'],
+         ['Press Search to jump to any setting by typing what you want.', ''],
+         ['Press Docs on any page for a beginner guide to that screen. Hover the little ? marks for quick tips.', 'Docs in the page header.']],
+        'You can open Devices, find the Docs button, and get back to the Dashboard without guessing.',
+        [['A page from a guide is missing', 'You’re in Simple view. Switch to Technical.']]],
+      ['start', 'Save a change safely', 'How every change works in WardenOS — and why you can never lock yourself out.', 'About 3 min', 'Easy', 'The apply bar',
+        ['Signed in to the console'],
+        [['Change any setting. Nothing happens yet — it waits in the pending-changes tray.', 'A bar at the bottom saying a change is staged.'],
+         ['Press Review to see exactly what will change, in plain words.', ''],
+         ['Press Apply. The change goes live and a 90-second countdown starts.', ''],
+         ['Check things still work, then press Confirm.', 'The Confirm button in the same bar.'],
+         ['If you can’t reach the console any more, do nothing. After 90 seconds the change undoes itself.', '']],
+        'The bar disappears after you press Confirm, and the change is listed in Overview → History.',
+        [['I missed the countdown', 'The change was undone and you got a notice. Make it again and confirm in time.'], ['I want to undo something I confirmed', 'See the guide “Undo a change”.']]],
+
+      ['every', 'Check everything is OK', 'The Dashboard tells you in one glance if the internet and your network are healthy.', 'About 1 min', 'Easy', 'Overview → Dashboard',
+        ['Signed in to the console or the phone app'],
+        [['Open the Dashboard — it’s the first page after signing in.', ''],
+         ['Read the big word at the top. Online with a green dot means all is well.', ''],
+         ['Look at the Internet card. Each line shows its speed of reply (latency) and whether it’s healthy.', 'Healthy, Standby or Down next to each link.'],
+         ['If anything is red, click it. It takes you to the page that fixes it.', '']],
+        'You see Online, a green dot, and every internet link says Healthy or Standby.',
+        [['It says something is waiting for confirmation', 'Someone applied a change. Confirm it from the bar, or let it undo itself.']]],
+      ['every', 'See who’s using the internet', 'Find which device or person is using all the bandwidth, and which sites they visit.', 'About 3 min', 'Easy', 'Overview → Insights',
+        ['Signed in', 'Devices named — see “Give a device a proper name”'],
+        [['Open Insights.', ''],
+         ['Choose whose activity to see: yourself, a person, or one device.', 'A picker at the top of the page.'],
+         ['Pick a time window, then look at the usage chart and the top lists.', ''],
+         ['Open DNS to see which websites were looked up, or Destinations to see where traffic went.', ''],
+         ['If a security alert is listed, click it to read what happened.', '']],
+        'You can say “the TV used the most this evening” and name the sites a device talked to.',
+        [['Everything is listed by strange names', 'Name your devices first. Insights is only as readable as your device names.']]],
+      ['every', 'Give a device a proper name', 'Turn “a4:83:e7:…” into “Living room TV” so everything else is easy to read.', 'About 2 min', 'Easy', 'Network → Devices',
+        ['Signed in'],
+        [['Open Devices.', 'A list of every phone, laptop and gadget the router has seen.'],
+         ['Search or scroll to the device. Its maker (Apple, Samsung…) helps you tell which is which.', ''],
+         ['Open it and type a friendly name, like “Sam’s iPad”.', ''],
+         ['If you know who owns it, attach it to that person.', ''],
+         ['Save, then apply and confirm.', '']],
+        'The device shows its new name in Devices, Insights and the phone app.',
+        [['I can’t tell which device is which', 'Turn the device’s Wi‑Fi off and on — the one that drops and reappears is it.']]],
+      ['every', 'Put devices under a person', 'Group someone’s phone, tablet and laptop under their name, so rules and reports follow the person.', 'About 4 min', 'Easy', 'Security → People',
+        ['Signed in', 'The devices already named'],
+        [['Open People.', ''],
+         ['Create a person, for example “Sam”.', ''],
+         ['Add Sam’s devices from the device list.', ''],
+         ['Link your own account to your person if you want a “Me” view in Insights.', ''],
+         ['Apply and confirm.', '']],
+        'Sam’s card lists all of Sam’s devices, and Insights can show “Sam” as one line.',
+        [['Shared devices like the family TV', 'Leave them without a person, or make a “Household” person for them.'], ['Someone got a new phone', 'Add it to their person. Old devices can be removed.']]],
+      ['every', 'Pause the internet, set bedtime and daily time', 'Stop the internet for one person now, every night, or after they’ve used their time for the day.', 'About 4 min', 'Easy', 'Security → People',
+        ['A person with their devices added', 'Optional: the phone app'],
+        [['Open People and choose the person.', ''],
+         ['To stop it right now, press Pause. Press Resume to turn it back on.', 'Pause internet on their card, or in the app.'],
+         ['For every night, set a bedtime schedule, for example 21:00 to 07:00.', ''],
+         ['For a daily limit, set the daily time, for example 2 hours.', 'A bar showing how much time is left today.'],
+         ['Turn on safe search if you want search engines to hide adult results.', ''],
+         ['Apply and confirm.', '']],
+        'The person’s card shows Paused, the bedtime, or how many minutes are left — and their devices stop at the right time.',
+        [['It didn’t stop one device', 'That device isn’t added to the person yet. Add it under People.'], ['They use mobile data instead', 'The router can only control what goes through it.']]],
+      ['every', 'Set up the phone app and alerts', 'Control the router from your phone and get a notification when something needs you.', 'About 5 min', 'Easy', 'Phone app',
+        ['The WardenOS app on your phone', 'Your phone on the home Wi‑Fi'],
+        [['Connect your phone to your home Wi‑Fi and open the app.', ''],
+         ['The app looks for the router by itself. If it doesn’t find it, tap Find gateway or type the address.', ''],
+         ['Sign in with your admin account.', ''],
+         ['Allow notifications when your phone asks.', ''],
+         ['Explore the tabs: Home, Insights, Devices, Apps and Settings.', '']],
+        'The app shows your Dashboard, and you get a notification if the internet drops.',
+        [['The app can’t find the router (iPhone)', 'Allow it in Settings → Privacy & Security → Local Network.'], ['I want to use it away from home', 'See “Reach home from your phone”.']]],
+      ['every', 'Run a speed test and fix lag', 'Measure your internet speed, then stop video calls and games from lagging when someone downloads.', 'About 5 min', 'Medium', 'Network → Internet',
+        ['Signed in', 'A quiet moment on the network'],
+        [['Open Internet.', ''],
+         ['Run the speed test and wait for the result.', 'Download and upload speeds.'],
+         ['Choose to apply the result to bufferbloat control. WardenOS uses 90% of the measured speed so the line never gets clogged.', ''],
+         ['Apply and confirm.', ''],
+         ['The last result also shows on the Dashboard.', '']],
+        'Video calls stay smooth while a big download runs.',
+        [['The test is slower than my plan', 'Test again when nobody is streaming, and try a wired laptop.']]],
+
+      ['net', 'Change the Wi‑Fi name or password', 'Rename your Wi‑Fi or set a new password. Every access point WardenOS manages updates at once.', 'About 3 min', 'Easy', 'Network → Wi‑Fi',
+        ['Signed in', 'Access points adopted by WardenOS'],
+        [['Open Wi‑Fi.', 'A list of your Wi‑Fi names (SSIDs).'],
+         ['Choose the Wi‑Fi you want to change.', ''],
+         ['Type the new name or password. Use at least 12 characters for the password.', ''],
+         ['Apply and confirm.', ''],
+         ['Reconnect your phones with the new name or password.', '']],
+        'Your phone connects with the new password.',
+        [['Changed it from a Wi‑Fi device and got cut off', 'Normal — your device was on the old password. Reconnect with the new one, then confirm before the countdown ends.']]],
+      ['net', 'Make a guest Wi‑Fi', 'Give visitors internet without letting them near your computers, printer or files.', 'About 5 min', 'Easy', 'Network → Networks · Wi‑Fi',
+        ['Signed in', 'Access points adopted by WardenOS'],
+        [['Open Networks and add a network called “Guest”.', ''],
+         ['Set its purpose to Guest. WardenOS fills in the rest; keep its suggestions.', 'A purpose picker: Trusted LAN, Guest, IoT, Isolated.'],
+         ['Open Wi‑Fi, add a Wi‑Fi name like “Home-Guest” with a password, and connect it to the Guest network.', ''],
+         ['Apply and confirm.', ''],
+         ['Join it from a phone and check the internet works.', '']],
+        'A phone on Home-Guest can browse the web but cannot see your printer or shared folders.',
+        [['Guests can’t cast to the TV', 'That’s on purpose. Put the TV on an IoT network instead — your trusted devices can reach it, guests can’t.']]],
+      ['net', 'Keep smart gadgets separate', 'Put smart plugs, cameras and TVs on their own network, so a hacked gadget can’t reach your laptop.', 'About 6 min', 'Easy', 'Network → Networks',
+        ['Signed in'],
+        [['Open Networks and add a network called “Smart home”.', ''],
+         ['Set its purpose to IoT.', ''],
+         ['Give it its own Wi‑Fi name, or assign it to the ports the gadgets plug into.', ''],
+         ['Apply and confirm.', ''],
+         ['Move your gadgets onto it one at a time.', '']],
+        'Your phone on the main network still controls the gadgets, but the gadgets can’t reach your computers.',
+        [['My phone can’t find a gadget any more', 'Your phone must be on the trusted network. Gadget discovery (AirPlay, Cast) is passed from IoT to trusted.']]],
+      ['net', 'Give your media server an easy name', 'Type plex.internal instead of a number like 10.10.10.101:32400.', 'About 4 min', 'Easy', 'Network → Internal names',
+        ['Signed in', 'The device’s address and the port it uses'],
+        [['Open Internal names and choose Edit names.', ''],
+         ['Press + Add name.', ''],
+         ['Type the short name, the device’s address and its port.', ''],
+         ['Tick “Open in the browser without a port” so you can leave off the :32400.', ''],
+         ['Optional: tick HTTPS. Install the site certificate once from System → Services → Certificates.', ''],
+         ['Apply, then confirm.', '']],
+        'Typing plex.internal in a browser on your network opens the server.',
+        [['The name doesn’t work on one device', 'That device uses its own DNS. Let it get its settings automatically from the router.']]],
+      ['net', 'Add a backup internet connection', 'Plug in a second line or a 4G/5G modem so the internet keeps working when the main one drops.', 'About 8 min', 'Medium', 'Network → Internet',
+        ['A second internet line or 4G/5G modem', 'A free port on the box'],
+        [['Plug the backup modem into a free port.', ''],
+         ['Open Internet and add a connection on that port.', ''],
+         ['Choose how it connects: usually Automatic (DHCP). Use PPPoE or Static only if your provider says so.', ''],
+         ['Mark it as the backup (failover).', ''],
+         ['Apply and confirm. Then check the Dashboard: it should say Standby.', '']],
+        'The backup shows Standby. If the main line fails, you get “Switched to another uplink” and stay online.',
+        [['PPPoE authentication failed', 'Re-type the username and password from your provider exactly.']]],
+      ['net', 'Tell WardenOS what each port is for', 'Choose which socket on the box is the internet and which go to your networks.', 'About 5 min', 'Medium', 'Hardware → Equipment',
+        ['Signed in'],
+        [['Open Equipment. A picture of your box’s ports is at the top.', 'Little lights showing which ports have a cable.'],
+         ['Not sure which socket is which? Unplug a cable and watch which picture goes dark.', ''],
+         ['Drag a role (Internet, or a network) onto a port.', ''],
+         ['Apply, then confirm before the countdown ends.', '']],
+        'Each port in the picture shows the role you gave it, and devices plugged in get the right network.',
+        [['I gave the internet role to my laptop’s port', 'Do nothing — it undoes itself in 90 seconds. Then try again.']]],
+
+      ['sec', 'Block ads, trackers and malware', 'Stop ads and dangerous sites on every device at once — phones, TVs and consoles included. Nothing to install on them.', 'About 3 min', 'Easy', 'Security → Filtering',
+        ['Signed in'],
+        [['Open Filtering.', 'A list of blocklists with on/off switches.'],
+         ['Turn on a list for ads and malware, such as StevenBlack or Hagezi Multi.', ''],
+         ['Turn on a threat list such as ThreatFox to block known malware servers.', ''],
+         ['Optional: turn on adult or gambling lists for the whole house.', ''],
+         ['Apply and confirm.', '']],
+        'Ads disappear on websites and in apps after they reload.',
+        [['A site I need stopped working', 'See “Unblock a site that should work”.'], ['Ads still show on one device', 'It may use its own DNS or an encrypted DNS setting. Turn that off on the device.']]],
+      ['sec', 'Unblock a site that should work', 'Find out why a site is blocked and let it through.', 'About 2 min', 'Easy', 'Security → Filtering',
+        ['The site’s address, like mybank.example'],
+        [['Open Filtering and find Check a site.', ''],
+         ['Type the address and check it.', 'Which list blocks it, or that it’s allowed.'],
+         ['If it’s blocked by mistake, add it to the allowlist. The allowlist always wins.', ''],
+         ['Apply and confirm, then reload the site.', '']],
+        'Check a site now says Allowed, and the site loads.',
+        [['It says allowed but still won’t load', 'The problem isn’t filtering. Check Intrusion detection or App control.']]],
+      ['sec', 'Open a port for a game or server', 'Let people on the internet reach one thing at home, like a game server — and nothing else.', 'About 6 min', 'Medium', 'Security → Firewall',
+        ['The device’s address', 'The port number the game or server needs'],
+        [['Give the device a fixed address so it doesn’t move.', 'A reservation option on the device in Devices.'],
+         ['Open Firewall and choose Port forwards.', ''],
+         ['Add one: the outside port, the device, and its port.', ''],
+         ['If only certain people should reach it, limit the source to their addresses.', ''],
+         ['Apply and confirm. Test from outside, using mobile data.', '']],
+        'Your friend can join the game from outside, and nothing else in your home is reachable.',
+        [['I get “Someone is trying to get into…”', 'Many attempts hit your open port. Limit the source, or close the forward if you don’t need it.']]],
+      ['sec', 'Watch for attacks', 'Get warned when something on your network is scanned, probed or attacked.', 'About 5 min', 'Medium', 'Security → Intrusion detection',
+        ['Signed in'],
+        [['Open Intrusion detection and turn it on.', ''],
+         ['Choose the networks to watch.', ''],
+         ['Leave it in alert-only for now. It reports but doesn’t block.', ''],
+         ['Apply and confirm.', ''],
+         ['Read the alerts for a week or two before you let it block anything.', 'Alerts in Insights and in the notification bell.']],
+        'Alerts start appearing in Insights.',
+        [['There are lots of harmless alerts', 'That’s why you start in alert-only. Learn what’s normal before blocking.']]],
+      ['sec', 'Block an app', 'Stop an app like a game or social network — for one person, all the time or at set hours.', 'About 4 min', 'Easy', 'Phone app → Apps · Security → App control',
+        ['The phone app, or the console'],
+        [['In the app, open the Apps tab.', ''],
+         ['Pick the app you want to block.', ''],
+         ['Choose who: everyone, or one person.', ''],
+         ['Choose when: now, always, or at set hours.', ''],
+         ['Confirm.', '']],
+        'The app stops loading on that person’s devices at the times you chose.',
+        [['It still works through a website', 'Also block the site under Filtering.'], ['Technical: check App control', 'Its worker must be running and receiving labels, or app rules match nothing.']]],
+      ['sec', 'Lock down your admin account', 'Make sure only you can change the router, even if someone learns your password.', 'About 5 min', 'Easy', 'Your account · System → Users',
+        ['An authenticator app or a passkey on your phone'],
+        [['Open your Account from the bottom of the menu.', ''],
+         ['Change to a strong password if you haven’t.', ''],
+         ['Turn on two-step sign-in with your authenticator app, or add a passkey. Save the recovery codes somewhere safe.', ''],
+         ['Look at Active sessions and sign out anything you don’t recognise.', ''],
+         ['Giving someone else access? Create their own user under System → Users with the smallest role they need.', '']],
+        'Signing in asks for your code or passkey, and only your sessions are listed.',
+        [['I lost my phone with the authenticator', 'Use a recovery code, or reset the password at the box’s own screen.']]],
+
+      ['remote', 'Reach home from your phone (WireGuard)', 'A private tunnel so your phone can use your home network from anywhere.', 'About 6 min', 'Medium', 'Security → VPN → WireGuard',
+        ['The WireGuard app on your phone'],
+        [['Open VPN and choose the WireGuard tab.', ''],
+         ['Turn on the server.', ''],
+         ['Add a peer (that’s your phone) and choose what it may reach.', ''],
+         ['Open the WireGuard app and scan the QR code on screen.', 'A QR code next to the new peer.'],
+         ['Apply and confirm. Then turn off your phone’s Wi‑Fi and test on mobile data.', '']],
+        'On mobile data, your phone opens your home server or the console.',
+        [['It never connects', 'Your provider may use CGNAT. Turn on the optional Relay, or use Tailscale instead.']]],
+      ['remote', 'Manage from anywhere with Tailscale', 'Reach the console from your laptop anywhere, without opening anything to the internet.', 'About 6 min', 'Medium', 'Security → VPN → Tailscale',
+        ['A Tailscale account'],
+        [['Open VPN and choose the Tailscale tab.', ''],
+         ['Turn it on and sign in to your Tailscale account when asked.', ''],
+         ['Choose to advertise your home networks.', ''],
+         ['Approve the routes in the Tailscale admin website.', 'The VPN page says when it’s waiting for approval.'],
+         ['Apply and confirm.', '']],
+        'From another place, your laptop with Tailscale opens the console.',
+        [['Have a second way in', 'Tailscale is one door. Also set up WireGuard, in case Tailscale is ever unavailable.']]],
+      ['remote', 'Send the whole house through a VPN provider', 'Hide every device’s address behind a VPN provider, without installing an app on each device.', 'About 6 min', 'Medium', 'Security → VPN → Network VPN',
+        ['A VPN provider subscription that offers WireGuard configs'],
+        [['Download a WireGuard config file from your VPN provider’s website.', ''],
+         ['Open VPN and choose Network VPN.', ''],
+         ['Import the config.', ''],
+         ['Turn on the kill switch, so nothing leaks out if the VPN drops.', ''],
+         ['Apply and confirm. Check your public IP on a “what’s my IP” site.', '']],
+        'Every device shows the VPN provider’s address instead of yours.',
+        [['Some sites block VPNs', 'That’s the site, not WardenOS. Your provider may offer other server locations.']]],
+
+      ['fix', 'Undo a change', 'Go back to how things were before something broke.', 'About 2 min', 'Easy', 'Overview → History',
+        ['Signed in'],
+        [['If the countdown is still running, do nothing. It undoes itself.', ''],
+         ['Otherwise open History.', 'Every change, newest first.'],
+         ['Open the change that broke things and read what it did.', ''],
+         ['Choose roll back.', ''],
+         ['Confirm, then check the Dashboard.', '']],
+        'Things work again. History shows the roll-back as a new entry — nothing was deleted.',
+        [['I can’t open the console at all', 'See “Locked out? Use the box’s own screen”.']]],
+      ['fix', 'Locked out? Use the box’s own screen', 'When nothing works over the network, plug a screen and keyboard into the box itself.', 'About 5 min', 'Medium', 'Recovery console on the box',
+        ['A screen and keyboard for the box, or a serial cable'],
+        [['Plug a screen and keyboard into the WardenOS box.', 'The recovery console menu.'],
+         ['To get back in: reset the admin password, or set an address on a port.', ''],
+         ['To undo damage: restore an earlier revision.', ''],
+         ['You can also read the logs, or make a new root console password (shown once).', ''],
+         ['Factory reset is the last resort. It erases your settings.', '']],
+        'You can open the console in your browser again.',
+        [['The screen stays black', 'Press a key. Try another video port on the box.']]],
+      ['fix', 'Back up your settings', 'Keep a copy of your setup so a new box can be ready in minutes.', 'About 2 min', 'Easy', 'System → General',
+        ['Signed in'],
+        [['Open System (called Settings in Simple view).', ''],
+         ['Under General, find Backup.', ''],
+         ['Export a backup and save the file somewhere safe, not only on the router.', ''],
+         ['To restore on a new box, choose restore during setup.', '']],
+        'You have a backup file saved on your computer or cloud drive.',
+        [['When should I back up?', 'Before updates, before big changes, and before swapping hardware.']]],
+      ['fix', 'Install an update', 'Get the latest version, with an automatic way back if anything goes wrong.', 'About 5 min', 'Easy', 'System → Updates',
+        ['Signed in', 'A recent backup'],
+        [['Open System and choose Updates.', 'Installed version and available version, side by side.'],
+         ['If an update is available, read whether it needs a restart.', ''],
+         ['Install it. Most updates finish without a restart.', ''],
+         ['If it needs a restart, do it at a quiet time.', ''],
+         ['After it starts, check the Dashboard.', '']],
+        'The installed version matches the available one and the Dashboard says Online.',
+        [['Available is empty', 'The box couldn’t reach the update server. It says so rather than pretending you’re up to date.'], ['Something broke after updating', 'Live updates go back by themselves if unhealthy. Bigger ones can be rolled back to the previous version.']]],
+
+      ['adv', 'Add a Wi‑Fi access point', 'Let WardenOS run your access points, so Wi‑Fi settings live in one place.', 'About 15 min', 'Advanced', 'Hardware → Equipment',
+        ['An access point that runs OpenWrt'],
+        [['Install the WardenOS agent package on the OpenWrt access point. No reflash needed.', ''],
+         ['Plug the access point into your network.', ''],
+         ['Open Equipment and adopt it when it appears.', 'A new device waiting to be adopted.'],
+         ['Your Wi‑Fi names from Network → Wi‑Fi apply to it automatically.', ''],
+         ['Apply and confirm.', '']],
+        'The access point shows as adopted and broadcasts your Wi‑Fi.',
+        [['How many can I add?', 'Free includes a few managed access points; paid is unlimited.']]],
+      ['adv', 'Pair two gateways for failover', 'If one box dies, the second takes over. For businesses that can’t be offline. Paid feature.', 'About 30 min', 'Advanced', 'Hardware → HA (Technical view)',
+        ['Two matching WardenOS boxes', 'A cable between them', 'A screen for each, just in case'],
+        [['Switch to Technical view and open HA.', ''],
+         ['Choose which box is primary and which is standby.', ''],
+         ['Set the shared addresses both boxes will use.', ''],
+         ['Apply carefully and confirm.', ''],
+         ['Test failover at a quiet time: switch off the primary and check the standby takes over.', '']],
+        'With the primary off, the internet keeps working through the standby.',
+        [['Address conflicts', 'Both boxes are claiming the same address. Check the HA settings, using each box’s own screen if needed.'], ['Calls dropped during the switch', 'A short break is normal. Turn on connection sync to keep sessions.']]],
+      ['adv', 'Move over from OPNsense', 'Bring your old router’s settings across instead of typing everything again.', 'About 20 min', 'Advanced', 'System → Advanced → Import',
+        ['A configuration export from your old router'],
+        [['Open System and choose Advanced.', ''],
+         ['Choose Import and upload your old configuration.', ''],
+         ['Read every warning. Some things may not convert exactly.', ''],
+         ['Review the result, then apply and confirm.', ''],
+         ['Test the internet, Wi‑Fi and any port forwards.', '']],
+        'Your networks, addresses and forwards show up in WardenOS.',
+        [['Something didn’t come across', 'Add it by hand. The warnings tell you what was skipped.']]]
+    ];
+
+    // Real screenshots from wardenosd -mock, one per guide (null = no screen for this one).
+    const SHOT = {
+      login: ['/_blob/073f255541e6694614ed8461f8ec20fd', '/login', 'The WardenOS sign-in page'],
+      dashboard: ['/_blob/fa3b877f8e8b3e4ed9900e37042d5808', '/', 'Dashboard with the Finish setting up checklist'],
+      dashClean: ['/_blob/e2b0358f8bf1b9496d835dc4ec69dc7b', '/', 'Dashboard showing internet status, needs-attention list and equipment'],
+      history: ['/_blob/cd962f74f0561a52b99959517b0abf54', '/history', 'History page listing revisions'],
+      insights: ['/_blob/b84a5463b7e200f3e0f132d8c3807e14', '/insights', 'Insights page with activity charts'],
+      device: ['/_blob/66ac856ed23dee2c18ead250024fb882', '/clients', 'Devices page with one device opened'],
+      people: ['/_blob/1629cb30f50d7a6cbea83eaa3ce9c25f', '/people', 'People page listing Alex, Sam and Guest phone'],
+      personEdit: ['/_blob/22c2c34881cd751641f7ab25f73e3c4c', '/people', 'Editing a person and their devices'],
+      mHome: ['/_blob/5628604788e05d05c6d5d6147f71184a', 'phone app · Home', 'The WardenOS phone app home screen showing an alert, live speed and quick actions'],
+      wans: ['/_blob/6ae8b401df62308ac45c4e244ca719da', '/wans', 'Internet page with the fibre line and its latency graph'],
+      wifi: ['/_blob/ed034237e1bec7db7b970e224a58330c', '/wifi', 'Wi-Fi names list with access points'],
+      netAdd: ['/_blob/16aea88afd06d04b7090985f88ee90cb', '/networks', 'Adding a network: name, purpose, VLAN and subnet'],
+      networks: ['/_blob/a8e78f1fd5c434f3f3f8f46db701b045', '/networks', 'Networks page'],
+      names: ['/_blob/839fb661ec25629ecd0b56b3a83fcfb8', '/internal-names', 'Internal names page'],
+      ports: ['/_blob/0b4ab94ce6863e8d5fb0e620a5c31720', '/equipment', 'Physical ports faceplate on the Equipment page'],
+      lists: ['/_blob/2e26875e68e1da919bbba37761b33a87', '/filtering', 'Filtering with strictness and blocklists'],
+      filtering: ['/_blob/585c935b00baa0bbd62ab7cb2139fbe3', '/filtering', 'Filtering page with blocked share over time'],
+      forwards: ['/_blob/36ac820bac3d7d6d0eee32b35581a3df', '/firewall', 'Firewall port forwards tab'],
+      ids: ['/_blob/79f4388b2d7d266deb19dfc79dfbb769', '/intrusion-detection', 'Intrusion detection page'],
+      apps: ['/_blob/16a757638e9dbcbf9798ed9ce18b0ada', '/app-control', 'App control page with app blocks'],
+      account: ['/_blob/20f59979a4f349ad657ae64c69893cc9', '/profile', 'Account page: appearance, help tips and notifications'],
+      wg: ['/_blob/435844bb98203251bb307cc813301e05', '/vpn', 'VPN page, WireGuard tab'],
+      ts: ['/_blob/1874002ed7e7236b2e3b430c2904f157', '/vpn', 'VPN page, Tailscale tab'],
+      vpn: ['/_blob/500c4fbdab55bb860ed941beaf607d57', '/vpn', 'VPN page overview'],
+      system: ['/_blob/952842e36cb2b2d77601c4ac14265135', '/system', 'System settings page'],
+      updates: ['/_blob/2fefe68e2a79c948193e83f37231712b', '/system', 'System updates tab: installed and available versions'],
+      equipment: ['/_blob/80f3cdb9b733bcd96d3721b127c00098', '/equipment', 'Equipment page: adopted switches and access points'],
+      ha: ['/_blob/256ea93de21817fe3d2a07e3fcf91dff', '/ha', 'High availability page']
+    };
+    const shotFor = ['login', 'login', 'dashboard', 'dashClean', 'history', 'dashClean', 'insights', 'device', 'people', 'personEdit', 'mHome', 'wans',
+      'wifi', 'netAdd', 'networks', 'names', 'wans', 'ports', 'lists', 'filtering', 'forwards', 'ids', 'apps', 'account', 'wg', 'ts', 'vpn',
+      'history', null, 'system', 'updates', 'equipment', 'ha', 'system'];
+
+
+    const T = [
+      ['Router / gateway', 'The box that connects your home to the internet.', 'Everything in your home talks to the internet through it. WardenOS turns a computer into one.'],
+      ['WAN', 'The internet side.', 'The cable that comes from your internet provider’s modem. “WAN port” means the socket that cable plugs into.'],
+      ['LAN', 'The home side.', 'Your own devices — laptops, phones, TVs. A trusted LAN can reach everything else in your home.'],
+      ['VLAN', 'A separate network on the same cables.', 'Like having several networks without running new wires. Each one gets a number, such as 30 for guests.'],
+      ['SSID', 'A Wi‑Fi name.', 'The name you pick from the list on your phone, like “Home” or “Home-Guest”.'],
+      ['IP address', 'A device’s address on the network.', 'A number like 10.10.10.25 so data finds the right device — like a house number.'],
+      ['DHCP', 'Hands out addresses automatically.', 'When a phone joins, the router gives it an address so you never have to type one.'],
+      ['DNS', 'The internet’s phone book.', 'Turns names like wikipedia.org into addresses. Blocking a name here is how ad blocking works.'],
+      ['Firewall', 'The bouncer.', 'Decides which traffic is allowed in, out and between your networks.'],
+      ['Port forward', 'A door opened on purpose.', 'Lets people on the internet reach one thing at home, like a game server. Keep as few as possible.'],
+      ['Purpose', 'What a network is for.', 'Trusted LAN, Guest, IoT or Isolated. WardenOS works out all the rules from this one choice.'],
+      ['Apply & confirm', 'Save, then say “yes, keep it”.', 'If you don’t confirm within 90 seconds, the change undoes itself — so a mistake can’t lock you out.'],
+      ['Revision', 'A saved version of your settings.', 'Every change makes one. History lists them so you can go back.'],
+      ['Blocklist / allowlist', 'Lists of sites to block, or always allow.', 'Blocklists stop ads and malware. The allowlist always wins, for sites that must work.'],
+      ['VPN', 'A private tunnel over the internet.', 'Lets your phone reach home safely from anywhere, or hides your home’s address.'],
+      ['WireGuard', 'A fast, simple kind of VPN.', 'You scan a QR code on your phone and you’re connected.'],
+      ['Tailscale', 'A VPN that links your own devices.', 'Handy for reaching the console from anywhere without opening anything to the internet.'],
+      ['Access point', 'The thing that broadcasts Wi‑Fi.', 'WardenOS manages them centrally, so changing Wi‑Fi in one place updates them all.'],
+      ['Bufferbloat', 'Lag when the line is busy.', 'Why calls stutter during a big download. WardenOS can fix it with a speed test and one click.'],
+      ['High availability (HA)', 'A spare router on standby.', 'Two boxes; if one fails, the other takes over.'],
+      ['Intrusion detection', 'An alarm for attacks.', 'Watches traffic for known attack patterns and tells you.'],
+      ['ZFS', 'A safe way of storing data on disk.', 'WardenOS uses it so updates can be rolled back to a working version.']
+    ];
+    const q = S.q.trim().toLowerCase().replace(/‑/g, '-');
+    const match = (x) => {
+      if (!q) return true;
+      const hay = (x[1] + ' ' + x[2] + ' ' + x[5] + ' ' + x[7].map((s) => s[0]).join(' ')).toLowerCase().replace(/‑/g, '-');
+      return q.split(/\s+/).every((w) => hay.includes(w) || hay.replace(/-/g, '').includes(w));
+    };
+    const doneCount = (gi) => G[gi][7].filter((_, si) => S.done[gi + '-' + si]).length;
+    const pickG = (gi) => () => this.setState({ sel: gi, zoom: false });
+
+    const sections = [];
+    CATS.forEach(([id, label, desc], ci) => {
+      const items = [];
+      G.forEach((x, gi) => { if (x[0] === id && match(x)) {
+        const on = gi === S.sel, dc = doneCount(gi), all = dc === x[7].length;
+        items.push({ num: String(gi + 1).padStart(2, '0'), title: x[1], what: x[2], time: x[3].replace('About ', ''), level: x[4], where: x[5],
+          aria: on ? 'page' : 'false', line: on ? '#53b1ff' : 'rgba(229,229,229,0.16)', bg: on ? '#0b1a2b' : '#0d0e10',
+          state: all ? '✓ Done' : (on ? 'Reading' : (dc ? dc + '/' + x[7].length + ' steps' : '')), stateInk: all ? '#7fd99a' : '#53b1ff', pick: pickG(gi) });
+      } });
+      if (items.length) sections.push({ id: 't-' + id, anchor: '#t-' + id, num: String(ci + 1).padStart(2, '0'), label, desc, items,
+        count: String(items.length), countText: items.length + (items.length === 1 ? ' guide' : ' guides') });
+    });
+    const shown = sections.reduce((n, s) => n + s.items.length, 0);
+    const countText = q ? (shown + ' of ' + G.length + ' guides match') : (G.length + ' guides · 7 topics · tap any card to open it');
+
+    const FEAT = [
+      [12, 'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0M12 19.5h.01'],
+      [13, 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6'],
+      [9, 'M10 15V9M14 15V9M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20'],
+      [18, 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4'],
+      [10, 'M17 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M12 18h.01'],
+      [24, 'M3 12h4l3-8 4 16 3-8h4'],
+      [27, 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'],
+      [0, 'M12 3v12M7 10l5 5 5-5M5 21h14']
+    ];
+    const featured = FEAT.map(([gi, icon]) => ({ title: G[gi][1], meta: G[gi][3] + ' · ' + G[gi][4], icon, pick: pickG(gi) }));
+
+    const x = G[S.sel];
+    const dc = doneCount(S.sel), n = x[7].length;
+    const steps = x[7].map(([t, look], si) => { const k = S.sel + '-' + si, d = !!S.done[k]; return { t, look, hasLook: !!look, checked: d ? 'true' : 'false',
+      aria: 'Step ' + (si + 1) + (d ? ', done' : ', not done'), mark: d ? '✓' : String(si + 1), ring: d ? '#7fd99a' : 'rgba(83,177,255,0.6)', fill: d ? '#7fd99a' : 'transparent',
+      ink: d ? '#000' : '#53b1ff', textInk: d ? 'rgba(229,229,229,0.55)' : '#fff',
+      toggle: () => this.setState({ done: Object.assign({}, S.done, { [k]: !d }) }) }; });
+    const pi = (S.sel - 1 + G.length) % G.length, ni = (S.sel + 1) % G.length;
+    const sk = shotFor[S.sel], sh = sk ? SHOT[sk] : null, phone = sk === 'mHome', z = !!S.zoom;
+    const g = { title: x[1], what: x[2], time: x[3], level: x[4], where: x[5], catLabel: catOf[x[0]].label,
+      num: S.sel + 1, total: G.length, need: x[6].map((t) => ({ t })), steps, worked: x[8], stuck: x[9].map(([p, f]) => ({ p, f })),
+      prog: Math.round((dc / n) * 100) + '%', progText: dc === n ? 'All done — nice work' : dc + ' of ' + n + ' steps done', progInk: dc === n ? '#7fd99a' : 'rgba(229,229,229,0.6)', progBar: dc === n ? '#7fd99a' : '#53b1ff',
+      prevTitle: G[pi][1], nextTitle: G[ni][1],
+      hasShot: !!sh, shot: sh ? sh[0] : '', shotUrlBar: sh ? (phone ? 'WardenOS app · Home' : 'https://192.168.1.1' + sh[1]) : '', shotAlt: sh ? sh[2] : '',
+      shotFit: phone ? 'contain' : 'cover', shotH: phone ? '560px' : (z ? 'auto' : '320px'),
+      zoomHint: phone ? '' : (z ? 'Click to shrink' : 'Click to see the whole screen'), zoomLabel: z ? 'Shrink screenshot' : 'Show the whole screenshot' };
+
+    const terms = T.map(([w], i) => { const on = i === S.term; return { w, pressed: on ? 'true' : 'false', line: on ? '#53b1ff' : 'rgba(229,229,229,0.22)',
+      bg: on ? 'rgba(83,177,255,0.14)' : 'transparent', ink: on ? '#fff' : '#cccccc', pick: () => this.setState({ term: i }) }; });
+    const term = { w: T[S.term][0], short: T[S.term][1], long: T[S.term][2] };
+
+    return { q: S.q, onQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), showFeatured: !q,
+      featured, sections, noResults: shown === 0, countText, g, terms, term,
+      prev: pickG(pi), next: pickG(ni), toggleZoom: () => this.setState({ zoom: !S.zoom }) };
+  }
+}
+</script>
+</body>
+</html>

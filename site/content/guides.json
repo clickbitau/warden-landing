@@ -1,0 +1,1862 @@
+{
+  "hero": {
+    "eyebrow": "How-to guides",
+    "title": "Every feature, explained like you've never touched a router.",
+    "lead": "Short, step-by-step guides for every job. Each one says what you need, where to click, and how to know it worked.",
+    "searchLabel": "Search the guides",
+    "searchPlaceholder": "Search: “wifi password”, “block ads”, “locked out”…",
+    "countAll": "{n} guides · 7 topics · tap any card to open it",
+    "countMatch": "{shown} of {n} guides match",
+    "noResultsA": "No guide matches “{q}”. Try a simpler word, like “wifi”, “block” or “phone”.",
+    "clearLabel": "Clear search"
+  },
+  "featured": {
+    "title": "What do you want to do?",
+    "sub": "The eight things people do first",
+    "items": [
+      {
+        "guide": 12,
+        "icon": "M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a14.5 14.5 0 0 1 20 0M12 19.5h.01"
+      },
+      {
+        "guide": 13,
+        "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"
+      },
+      {
+        "guide": 9,
+        "icon": "M10 15V9M14 15V9M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20"
+      },
+      {
+        "guide": 18,
+        "icon": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10M9 12l2 2 4-4"
+      },
+      {
+        "guide": 10,
+        "icon": "M17 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2M12 18h.01"
+      },
+      {
+        "guide": 24,
+        "icon": "M3 12h4l3-8 4 16 3-8h4"
+      },
+      {
+        "guide": 27,
+        "icon": "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"
+      },
+      {
+        "guide": 0,
+        "icon": "M12 3v12M7 10l5 5 5-5M5 21h14"
+      }
+    ]
+  },
+  "jumpLabel": "Jump to",
+  "categories": [
+    {
+      "id": "start",
+      "label": "Start here",
+      "desc": "Install, sign in, learn the basics"
+    },
+    {
+      "id": "every",
+      "label": "Everyday",
+      "desc": "Check things, names, people, parental controls"
+    },
+    {
+      "id": "net",
+      "label": "Wi-Fi & networks",
+      "desc": "Wi-Fi, guest and gadget networks, internet lines"
+    },
+    {
+      "id": "sec",
+      "label": "Safety & security",
+      "desc": "Blocking, firewall, attacks, your login"
+    },
+    {
+      "id": "remote",
+      "label": "Remote access",
+      "desc": "Reach home from anywhere"
+    },
+    {
+      "id": "fix",
+      "label": "Fix problems",
+      "desc": "Undo, recover, back up, update"
+    },
+    {
+      "id": "adv",
+      "label": "Advanced",
+      "desc": "Access points, failover pairs, migration"
+    }
+  ],
+  "reader": {
+    "backLabel": "← All guides",
+    "allLabel": "All guides",
+    "of": "of",
+    "guideWord": "Guide",
+    "needTitle": "You'll need",
+    "caption": "What you'll see — a real WardenOS screen, from its built-in demo site.",
+    "stepsTitle": "Steps",
+    "stepsHint": "— tap the circle when you've done one",
+    "doneAll": "All done — nice work",
+    "doneOf": "{done} of {n} steps done",
+    "workedTitle": "✓ It worked if…",
+    "stuckTitle": "Stuck?",
+    "prevLabel": "← Previous",
+    "nextLabel": "Next →",
+    "zoomIn": "Click to see the whole screen",
+    "zoomOut": "Click to shrink",
+    "zoomLabelIn": "Show the whole screenshot",
+    "zoomLabelOut": "Shrink screenshot",
+    "urlBase": "https://192.168.1.1"
+  },
+  "glossary": {
+    "id": "words",
+    "title": "Words you might see, explained.",
+    "lead": "Tap a word to see what it means.",
+    "groupLabel": "Glossary words"
+  },
+  "helpBand": [
+    {
+      "type": "text",
+      "t": "Inside the console, press Docs",
+      "d": "Every page has a Docs button with a beginner guide for that screen, and small ? tips next to tricky controls."
+    },
+    {
+      "type": "link",
+      "t": "Can't find the console?",
+      "d": "The Install page has a fix for every “nothing loads” problem.",
+      "cta": "Install troubleshooting →",
+      "href": "/install#help"
+    },
+    {
+      "type": "link",
+      "t": "Want the big picture?",
+      "d": "Every feature, what's free and what's paid.",
+      "cta": "All features →",
+      "href": "/features"
+    }
+  ],
+  "guides": [
+    {
+      "cat": "start",
+      "title": "Put WardenOS on a spare computer",
+      "what": "Turn an old PC or mini PC into your router. You copy one file onto its disk, then switch it on.",
+      "time": "About 15 min",
+      "level": "Easy",
+      "where": "Your other computer",
+      "need": [
+        "A spare PC or mini PC (its disk will be wiped)",
+        "Another computer with internet",
+        "A USB stick or the PC’s disk, and an ethernet cable"
+      ],
+      "steps": [
+        {
+          "t": "Download the file called warden-os.img.",
+          "look": "The download button on the Install page."
+        },
+        {
+          "t": "Install the free app balenaEtcher on your other computer and open it.",
+          "look": "Three big buttons: Flash from file, Select target, Flash!"
+        },
+        {
+          "t": "Click Flash from file and pick warden-os.img.",
+          "look": ""
+        },
+        {
+          "t": "Click Select target and pick the USB stick or disk for the router. Everything on it will be erased — double-check it’s the right one.",
+          "look": "The size of the disk, so you can tell which is which."
+        },
+        {
+          "t": "Click Flash! and wait until it says it’s finished.",
+          "look": ""
+        },
+        {
+          "t": "Put the disk in the spare PC, plug in power and an ethernet cable, and switch it on.",
+          "look": "Its screen says “warden-os is ready” and shows an address."
+        }
+      ],
+      "worked": "The spare PC’s screen says “warden-os is ready” and lists an address such as https://192.168.1.1.",
+      "stuck": [
+        {
+          "p": "The PC boots something else",
+          "f": "Open its boot menu (often F12 or Esc while starting) and pick the USB stick or disk."
+        },
+        {
+          "p": "Etcher won’t let me pick a disk",
+          "f": "It hides your system disk on purpose. Plug the USB stick in and click Select target again."
+        }
+      ],
+      "shot": "login"
+    },
+    {
+      "cat": "start",
+      "title": "Install it in a virtual machine",
+      "what": "Run WardenOS inside Proxmox, VMware, ESXi or VirtualBox instead of on its own computer.",
+      "time": "About 20 min",
+      "level": "Medium",
+      "where": "Your VM host",
+      "need": [
+        "A VM host such as Proxmox",
+        "The file warden-os.iso"
+      ],
+      "steps": [
+        {
+          "t": "Upload warden-os.iso to your host. In Proxmox: local → ISO Images → Upload.",
+          "look": ""
+        },
+        {
+          "t": "Create a VM: 2 or more CPUs, 2048 MB or more memory, a 16 GiB or bigger disk, network bridged to your LAN.",
+          "look": ""
+        },
+        {
+          "t": "Set the BIOS to OVMF (UEFI) and add an EFI disk. This one matters.",
+          "look": "The BIOS setting in the VM’s hardware options."
+        },
+        {
+          "t": "Attach warden-os.iso as the CD and start the VM. Keep the first menu option, Install warden-os (browser).",
+          "look": ""
+        },
+        {
+          "t": "On another computer, open the address shown on the VM’s console.",
+          "look": "https://192.168.1.1 or an address your network handed out."
+        },
+        {
+          "t": "Pick your disks, type ERASE, enter the one-time code shown on the VM console, and wait.",
+          "look": ""
+        },
+        {
+          "t": "When it says it’s finished, eject the ISO. The VM restarts by itself.",
+          "look": ""
+        }
+      ],
+      "worked": "After the restart, the VM console shows an address again — open it and you see “create your admin account”.",
+      "stuck": [
+        {
+          "p": "It installed but won’t start afterwards",
+          "f": "The VM is set to SeaBIOS. Change it to OVMF (UEFI) with an EFI disk — the installed system only starts with UEFI."
+        },
+        {
+          "p": "I want two disks for safety",
+          "f": "Add a second disk of at least 16 GiB and choose mirror during install."
+        }
+      ],
+      "shot": "login"
+    },
+    {
+      "cat": "start",
+      "title": "Sign in and run the setup wizard",
+      "what": "Create your admin account and tell WardenOS which cable is the internet. It takes a few minutes.",
+      "time": "About 5 min",
+      "level": "Easy",
+      "where": "https://192.168.1.1",
+      "need": [
+        "WardenOS installed and switched on",
+        "A laptop and an ethernet cable"
+      ],
+      "steps": [
+        {
+          "t": "Plug your laptop into a port the box’s screen marks as “cable in”. Turn the laptop’s Wi-Fi off for now.",
+          "look": "The port list on the box’s screen."
+        },
+        {
+          "t": "In your browser, go to https://192.168.1.1",
+          "look": ""
+        },
+        {
+          "t": "Your browser warns the connection isn’t private. That’s normal for a new router — choose to continue.",
+          "look": "A button like Advanced → Continue."
+        },
+        {
+          "t": "Create your admin account. Use a strong password you won’t forget.",
+          "look": ""
+        },
+        {
+          "t": "Check which port is the internet. WardenOS suggests one and explains why.",
+          "look": "A port with “cable in” and an internet connection behind it."
+        },
+        {
+          "t": "Keep the suggested home network address, or type your own, and finish.",
+          "look": ""
+        }
+      ],
+      "worked": "You land on the Dashboard and its big status says Online with a green dot.",
+      "stuck": [
+        {
+          "p": "The page doesn’t load",
+          "f": "Give your laptop a fixed address of 192.168.1.10, mask 255.255.255.0, gateway blank, then try again."
+        },
+        {
+          "p": "I see a 169.254… address",
+          "f": "That only means the network hasn’t given your laptop an address yet. Use https://192.168.1.1 instead."
+        }
+      ],
+      "shot": "dashboard"
+    },
+    {
+      "cat": "start",
+      "title": "Find your way around the console",
+      "what": "A two-minute tour, so nothing on the screen surprises you later.",
+      "time": "About 3 min",
+      "level": "Easy",
+      "where": "The whole console",
+      "need": [
+        "Signed in to the console"
+      ],
+      "steps": [
+        {
+          "t": "The menu on the left has five groups: Overview, Network, Security, Hardware and System.",
+          "look": ""
+        },
+        {
+          "t": "Home is the Dashboard. It answers one question: is everything OK?",
+          "look": "A big word such as Online at the top."
+        },
+        {
+          "t": "Switch between Simple and Technical view. Simple hides the expert pages; Technical shows routes, HA and topology.",
+          "look": "The view switch in the menu."
+        },
+        {
+          "t": "Press Search to jump to any setting by typing what you want.",
+          "look": ""
+        },
+        {
+          "t": "Press Docs on any page for a beginner guide to that screen. Hover the little ? marks for quick tips.",
+          "look": "Docs in the page header."
+        }
+      ],
+      "worked": "You can open Devices, find the Docs button, and get back to the Dashboard without guessing.",
+      "stuck": [
+        {
+          "p": "A page from a guide is missing",
+          "f": "You’re in Simple view. Switch to Technical."
+        }
+      ],
+      "shot": "dashClean"
+    },
+    {
+      "cat": "start",
+      "title": "Save a change safely",
+      "what": "How every change works in WardenOS — and why you can never lock yourself out.",
+      "time": "About 3 min",
+      "level": "Easy",
+      "where": "The apply bar",
+      "need": [
+        "Signed in to the console"
+      ],
+      "steps": [
+        {
+          "t": "Change any setting. Nothing happens yet — it waits in the pending-changes tray.",
+          "look": "A bar at the bottom saying a change is staged."
+        },
+        {
+          "t": "Press Review to see exactly what will change, in plain words.",
+          "look": ""
+        },
+        {
+          "t": "Press Apply. The change goes live and a 90-second countdown starts.",
+          "look": ""
+        },
+        {
+          "t": "Check things still work, then press Confirm.",
+          "look": "The Confirm button in the same bar."
+        },
+        {
+          "t": "If you can’t reach the console any more, do nothing. After 90 seconds the change undoes itself.",
+          "look": ""
+        }
+      ],
+      "worked": "The bar disappears after you press Confirm, and the change is listed in Overview → History.",
+      "stuck": [
+        {
+          "p": "I missed the countdown",
+          "f": "The change was undone and you got a notice. Make it again and confirm in time."
+        },
+        {
+          "p": "I want to undo something I confirmed",
+          "f": "See the guide “Undo a change”."
+        }
+      ],
+      "shot": "history"
+    },
+    {
+      "cat": "every",
+      "title": "Check everything is OK",
+      "what": "The Dashboard tells you in one glance if the internet and your network are healthy.",
+      "time": "About 1 min",
+      "level": "Easy",
+      "where": "Overview → Dashboard",
+      "need": [
+        "Signed in to the console or the phone app"
+      ],
+      "steps": [
+        {
+          "t": "Open the Dashboard — it’s the first page after signing in.",
+          "look": ""
+        },
+        {
+          "t": "Read the big word at the top. Online with a green dot means all is well.",
+          "look": ""
+        },
+        {
+          "t": "Look at the Internet card. Each line shows its speed of reply (latency) and whether it’s healthy.",
+          "look": "Healthy, Standby or Down next to each link."
+        },
+        {
+          "t": "If anything is red, click it. It takes you to the page that fixes it.",
+          "look": ""
+        }
+      ],
+      "worked": "You see Online, a green dot, and every internet link says Healthy or Standby.",
+      "stuck": [
+        {
+          "p": "It says something is waiting for confirmation",
+          "f": "Someone applied a change. Confirm it from the bar, or let it undo itself."
+        }
+      ],
+      "shot": "dashClean"
+    },
+    {
+      "cat": "every",
+      "title": "See who’s using the internet",
+      "what": "Find which device or person is using all the bandwidth, and which sites they visit.",
+      "time": "About 3 min",
+      "level": "Easy",
+      "where": "Overview → Insights",
+      "need": [
+        "Signed in",
+        "Devices named — see “Give a device a proper name”"
+      ],
+      "steps": [
+        {
+          "t": "Open Insights.",
+          "look": ""
+        },
+        {
+          "t": "Choose whose activity to see: yourself, a person, or one device.",
+          "look": "A picker at the top of the page."
+        },
+        {
+          "t": "Pick a time window, then look at the usage chart and the top lists.",
+          "look": ""
+        },
+        {
+          "t": "Open DNS to see which websites were looked up, or Destinations to see where traffic went.",
+          "look": ""
+        },
+        {
+          "t": "If a security alert is listed, click it to read what happened.",
+          "look": ""
+        }
+      ],
+      "worked": "You can say “the TV used the most this evening” and name the sites a device talked to.",
+      "stuck": [
+        {
+          "p": "Everything is listed by strange names",
+          "f": "Name your devices first. Insights is only as readable as your device names."
+        }
+      ],
+      "shot": "insights"
+    },
+    {
+      "cat": "every",
+      "title": "Give a device a proper name",
+      "what": "Turn “a4:83:e7:…” into “Living room TV” so everything else is easy to read.",
+      "time": "About 2 min",
+      "level": "Easy",
+      "where": "Network → Devices",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open Devices.",
+          "look": "A list of every phone, laptop and gadget the router has seen."
+        },
+        {
+          "t": "Search or scroll to the device. Its maker (Apple, Samsung…) helps you tell which is which.",
+          "look": ""
+        },
+        {
+          "t": "Open it and type a friendly name, like “Sam’s iPad”.",
+          "look": ""
+        },
+        {
+          "t": "If you know who owns it, attach it to that person.",
+          "look": ""
+        },
+        {
+          "t": "Save, then apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "The device shows its new name in Devices, Insights and the phone app.",
+      "stuck": [
+        {
+          "p": "I can’t tell which device is which",
+          "f": "Turn the device’s Wi-Fi off and on — the one that drops and reappears is it."
+        }
+      ],
+      "shot": "device"
+    },
+    {
+      "cat": "every",
+      "title": "Put devices under a person",
+      "what": "Group someone’s phone, tablet and laptop under their name, so rules and reports follow the person.",
+      "time": "About 4 min",
+      "level": "Easy",
+      "where": "Security → People",
+      "need": [
+        "Signed in",
+        "The devices already named"
+      ],
+      "steps": [
+        {
+          "t": "Open People.",
+          "look": ""
+        },
+        {
+          "t": "Create a person, for example “Sam”.",
+          "look": ""
+        },
+        {
+          "t": "Add Sam’s devices from the device list.",
+          "look": ""
+        },
+        {
+          "t": "Link your own account to your person if you want a “Me” view in Insights.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "Sam’s card lists all of Sam’s devices, and Insights can show “Sam” as one line.",
+      "stuck": [
+        {
+          "p": "Shared devices like the family TV",
+          "f": "Leave them without a person, or make a “Household” person for them."
+        },
+        {
+          "p": "Someone got a new phone",
+          "f": "Add it to their person. Old devices can be removed."
+        }
+      ],
+      "shot": "people"
+    },
+    {
+      "cat": "every",
+      "title": "Pause the internet, set bedtime and daily time",
+      "what": "Stop the internet for one person now, every night, or after they’ve used their time for the day.",
+      "time": "About 4 min",
+      "level": "Easy",
+      "where": "Security → People",
+      "need": [
+        "A person with their devices added",
+        "Optional: the phone app"
+      ],
+      "steps": [
+        {
+          "t": "Open People and choose the person.",
+          "look": ""
+        },
+        {
+          "t": "To stop it right now, press Pause. Press Resume to turn it back on.",
+          "look": "Pause internet on their card, or in the app."
+        },
+        {
+          "t": "For every night, set a bedtime schedule, for example 21:00 to 07:00.",
+          "look": ""
+        },
+        {
+          "t": "For a daily limit, set the daily time, for example 2 hours.",
+          "look": "A bar showing how much time is left today."
+        },
+        {
+          "t": "Turn on safe search if you want search engines to hide adult results.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "The person’s card shows Paused, the bedtime, or how many minutes are left — and their devices stop at the right time.",
+      "stuck": [
+        {
+          "p": "It didn’t stop one device",
+          "f": "That device isn’t added to the person yet. Add it under People."
+        },
+        {
+          "p": "They use mobile data instead",
+          "f": "The router can only control what goes through it."
+        }
+      ],
+      "shot": "personEdit"
+    },
+    {
+      "cat": "every",
+      "title": "Set up the phone app and alerts",
+      "what": "Control the router from your phone and get a notification when something needs you.",
+      "time": "About 5 min",
+      "level": "Easy",
+      "where": "Phone app",
+      "need": [
+        "The WardenOS app on your phone",
+        "Your phone on the home Wi-Fi"
+      ],
+      "steps": [
+        {
+          "t": "Connect your phone to your home Wi-Fi and open the app.",
+          "look": ""
+        },
+        {
+          "t": "The app looks for the router by itself. If it doesn’t find it, tap Find gateway or type the address.",
+          "look": ""
+        },
+        {
+          "t": "Sign in with your admin account.",
+          "look": ""
+        },
+        {
+          "t": "Allow notifications when your phone asks.",
+          "look": ""
+        },
+        {
+          "t": "Explore the tabs: Home, Insights, Devices, Apps and Settings.",
+          "look": ""
+        }
+      ],
+      "worked": "The app shows your Dashboard, and you get a notification if the internet drops.",
+      "stuck": [
+        {
+          "p": "The app can’t find the router (iPhone)",
+          "f": "Allow it in Settings → Privacy & Security → Local Network."
+        },
+        {
+          "p": "I want to use it away from home",
+          "f": "See “Reach home from your phone”."
+        }
+      ],
+      "shot": "mHome"
+    },
+    {
+      "cat": "every",
+      "title": "Run a speed test and fix lag",
+      "what": "Measure your internet speed, then stop video calls and games from lagging when someone downloads.",
+      "time": "About 5 min",
+      "level": "Medium",
+      "where": "Network → Internet",
+      "need": [
+        "Signed in",
+        "A quiet moment on the network"
+      ],
+      "steps": [
+        {
+          "t": "Open Internet.",
+          "look": ""
+        },
+        {
+          "t": "Run the speed test and wait for the result.",
+          "look": "Download and upload speeds."
+        },
+        {
+          "t": "Choose to apply the result to bufferbloat control. WardenOS uses 90% of the measured speed so the line never gets clogged.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "The last result also shows on the Dashboard.",
+          "look": ""
+        }
+      ],
+      "worked": "Video calls stay smooth while a big download runs.",
+      "stuck": [
+        {
+          "p": "The test is slower than my plan",
+          "f": "Test again when nobody is streaming, and try a wired laptop."
+        }
+      ],
+      "shot": "wans"
+    },
+    {
+      "cat": "net",
+      "title": "Change the Wi-Fi name or password",
+      "what": "Rename your Wi-Fi or set a new password. Every access point WardenOS manages updates at once.",
+      "time": "About 3 min",
+      "level": "Easy",
+      "where": "Network → Wi-Fi",
+      "need": [
+        "Signed in",
+        "Access points adopted by WardenOS"
+      ],
+      "steps": [
+        {
+          "t": "Open Wi-Fi.",
+          "look": "A list of your Wi-Fi names (SSIDs)."
+        },
+        {
+          "t": "Choose the Wi-Fi you want to change.",
+          "look": ""
+        },
+        {
+          "t": "Type the new name or password. Use at least 12 characters for the password.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Reconnect your phones with the new name or password.",
+          "look": ""
+        }
+      ],
+      "worked": "Your phone connects with the new password.",
+      "stuck": [
+        {
+          "p": "Changed it from a Wi-Fi device and got cut off",
+          "f": "Normal — your device was on the old password. Reconnect with the new one, then confirm before the countdown ends."
+        }
+      ],
+      "shot": "wifi"
+    },
+    {
+      "cat": "net",
+      "title": "Make a guest Wi-Fi",
+      "what": "Give visitors internet without letting them near your computers, printer or files.",
+      "time": "About 5 min",
+      "level": "Easy",
+      "where": "Network → Networks · Wi-Fi",
+      "need": [
+        "Signed in",
+        "Access points adopted by WardenOS"
+      ],
+      "steps": [
+        {
+          "t": "Open Networks and add a network called “Guest”.",
+          "look": ""
+        },
+        {
+          "t": "Set its purpose to Guest. WardenOS fills in the rest; keep its suggestions.",
+          "look": "A purpose picker: Trusted LAN, Guest, IoT, Isolated."
+        },
+        {
+          "t": "Open Wi-Fi, add a Wi-Fi name like “Home-Guest” with a password, and connect it to the Guest network.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Join it from a phone and check the internet works.",
+          "look": ""
+        }
+      ],
+      "worked": "A phone on Home-Guest can browse the web but cannot see your printer or shared folders.",
+      "stuck": [
+        {
+          "p": "Guests can’t cast to the TV",
+          "f": "That’s on purpose. Put the TV on an IoT network instead — your trusted devices can reach it, guests can’t."
+        }
+      ],
+      "shot": "netAdd"
+    },
+    {
+      "cat": "net",
+      "title": "Keep smart gadgets separate",
+      "what": "Put smart plugs, cameras and TVs on their own network, so a hacked gadget can’t reach your laptop.",
+      "time": "About 6 min",
+      "level": "Easy",
+      "where": "Network → Networks",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open Networks and add a network called “Smart home”.",
+          "look": ""
+        },
+        {
+          "t": "Set its purpose to IoT.",
+          "look": ""
+        },
+        {
+          "t": "Give it its own Wi-Fi name, or assign it to the ports the gadgets plug into.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Move your gadgets onto it one at a time.",
+          "look": ""
+        }
+      ],
+      "worked": "Your phone on the main network still controls the gadgets, but the gadgets can’t reach your computers.",
+      "stuck": [
+        {
+          "p": "My phone can’t find a gadget any more",
+          "f": "Your phone must be on the trusted network. Gadget discovery (AirPlay, Cast) is passed from IoT to trusted."
+        }
+      ],
+      "shot": "networks"
+    },
+    {
+      "cat": "net",
+      "title": "Give your media server an easy name",
+      "what": "Type plex.internal instead of a number like 10.10.10.101:32400.",
+      "time": "About 4 min",
+      "level": "Easy",
+      "where": "Network → Internal names",
+      "need": [
+        "Signed in",
+        "The device’s address and the port it uses"
+      ],
+      "steps": [
+        {
+          "t": "Open Internal names and choose Edit names.",
+          "look": ""
+        },
+        {
+          "t": "Press + Add name.",
+          "look": ""
+        },
+        {
+          "t": "Type the short name, the device’s address and its port.",
+          "look": ""
+        },
+        {
+          "t": "Tick “Open in the browser without a port” so you can leave off the :32400.",
+          "look": ""
+        },
+        {
+          "t": "Optional: tick HTTPS. Install the site certificate once from System → Services → Certificates.",
+          "look": ""
+        },
+        {
+          "t": "Apply, then confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "Typing plex.internal in a browser on your network opens the server.",
+      "stuck": [
+        {
+          "p": "The name doesn’t work on one device",
+          "f": "That device uses its own DNS. Let it get its settings automatically from the router."
+        }
+      ],
+      "shot": "names"
+    },
+    {
+      "cat": "net",
+      "title": "Add a backup internet connection",
+      "what": "Plug in a second line or a 4G/5G modem so the internet keeps working when the main one drops.",
+      "time": "About 8 min",
+      "level": "Medium",
+      "where": "Network → Internet",
+      "need": [
+        "A second internet line or 4G/5G modem",
+        "A free port on the box"
+      ],
+      "steps": [
+        {
+          "t": "Plug the backup modem into a free port.",
+          "look": ""
+        },
+        {
+          "t": "Open Internet and add a connection on that port.",
+          "look": ""
+        },
+        {
+          "t": "Choose how it connects: usually Automatic (DHCP). Use PPPoE or Static only if your provider says so.",
+          "look": ""
+        },
+        {
+          "t": "Mark it as the backup (failover).",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm. Then check the Dashboard: it should say Standby.",
+          "look": ""
+        }
+      ],
+      "worked": "The backup shows Standby. If the main line fails, you get “Switched to another uplink” and stay online.",
+      "stuck": [
+        {
+          "p": "PPPoE authentication failed",
+          "f": "Re-type the username and password from your provider exactly."
+        }
+      ],
+      "shot": "wans"
+    },
+    {
+      "cat": "net",
+      "title": "Tell WardenOS what each port is for",
+      "what": "Choose which socket on the box is the internet and which go to your networks.",
+      "time": "About 5 min",
+      "level": "Medium",
+      "where": "Hardware → Equipment",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open Equipment. A picture of your box’s ports is at the top.",
+          "look": "Little lights showing which ports have a cable."
+        },
+        {
+          "t": "Not sure which socket is which? Unplug a cable and watch which picture goes dark.",
+          "look": ""
+        },
+        {
+          "t": "Drag a role (Internet, or a network) onto a port.",
+          "look": ""
+        },
+        {
+          "t": "Apply, then confirm before the countdown ends.",
+          "look": ""
+        }
+      ],
+      "worked": "Each port in the picture shows the role you gave it, and devices plugged in get the right network.",
+      "stuck": [
+        {
+          "p": "I gave the internet role to my laptop’s port",
+          "f": "Do nothing — it undoes itself in 90 seconds. Then try again."
+        }
+      ],
+      "shot": "ports"
+    },
+    {
+      "cat": "sec",
+      "title": "Block ads, trackers and malware",
+      "what": "Stop ads and dangerous sites on every device at once — phones, TVs and consoles included. Nothing to install on them.",
+      "time": "About 3 min",
+      "level": "Easy",
+      "where": "Security → Filtering",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open Filtering.",
+          "look": "A list of blocklists with on/off switches."
+        },
+        {
+          "t": "Turn on a list for ads and malware, such as StevenBlack or Hagezi Multi.",
+          "look": ""
+        },
+        {
+          "t": "Turn on a threat list such as ThreatFox to block known malware servers.",
+          "look": ""
+        },
+        {
+          "t": "Optional: turn on adult or gambling lists for the whole house.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "Ads disappear on websites and in apps after they reload.",
+      "stuck": [
+        {
+          "p": "A site I need stopped working",
+          "f": "See “Unblock a site that should work”."
+        },
+        {
+          "p": "Ads still show on one device",
+          "f": "It may use its own DNS or an encrypted DNS setting. Turn that off on the device."
+        }
+      ],
+      "shot": "lists"
+    },
+    {
+      "cat": "sec",
+      "title": "Unblock a site that should work",
+      "what": "Find out why a site is blocked and let it through.",
+      "time": "About 2 min",
+      "level": "Easy",
+      "where": "Security → Filtering",
+      "need": [
+        "The site’s address, like mybank.example"
+      ],
+      "steps": [
+        {
+          "t": "Open Filtering and find Check a site.",
+          "look": ""
+        },
+        {
+          "t": "Type the address and check it.",
+          "look": "Which list blocks it, or that it’s allowed."
+        },
+        {
+          "t": "If it’s blocked by mistake, add it to the allowlist. The allowlist always wins.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm, then reload the site.",
+          "look": ""
+        }
+      ],
+      "worked": "Check a site now says Allowed, and the site loads.",
+      "stuck": [
+        {
+          "p": "It says allowed but still won’t load",
+          "f": "The problem isn’t filtering. Check Intrusion detection or App control."
+        }
+      ],
+      "shot": "filtering"
+    },
+    {
+      "cat": "sec",
+      "title": "Open a port for a game or server",
+      "what": "Let people on the internet reach one thing at home, like a game server — and nothing else.",
+      "time": "About 6 min",
+      "level": "Medium",
+      "where": "Security → Firewall",
+      "need": [
+        "The device’s address",
+        "The port number the game or server needs"
+      ],
+      "steps": [
+        {
+          "t": "Give the device a fixed address so it doesn’t move.",
+          "look": "A reservation option on the device in Devices."
+        },
+        {
+          "t": "Open Firewall and choose Port forwards.",
+          "look": ""
+        },
+        {
+          "t": "Add one: the outside port, the device, and its port.",
+          "look": ""
+        },
+        {
+          "t": "If only certain people should reach it, limit the source to their addresses.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm. Test from outside, using mobile data.",
+          "look": ""
+        }
+      ],
+      "worked": "Your friend can join the game from outside, and nothing else in your home is reachable.",
+      "stuck": [
+        {
+          "p": "I get “Someone is trying to get into…”",
+          "f": "Many attempts hit your open port. Limit the source, or close the forward if you don’t need it."
+        }
+      ],
+      "shot": "forwards"
+    },
+    {
+      "cat": "sec",
+      "title": "Watch for attacks",
+      "what": "Get warned when something on your network is scanned, probed or attacked.",
+      "time": "About 5 min",
+      "level": "Medium",
+      "where": "Security → Intrusion detection",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open Intrusion detection and turn it on.",
+          "look": ""
+        },
+        {
+          "t": "Choose the networks to watch.",
+          "look": ""
+        },
+        {
+          "t": "Leave it in alert-only for now. It reports but doesn’t block.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Read the alerts for a week or two before you let it block anything.",
+          "look": "Alerts in Insights and in the notification bell."
+        }
+      ],
+      "worked": "Alerts start appearing in Insights.",
+      "stuck": [
+        {
+          "p": "There are lots of harmless alerts",
+          "f": "That’s why you start in alert-only. Learn what’s normal before blocking."
+        }
+      ],
+      "shot": "ids"
+    },
+    {
+      "cat": "sec",
+      "title": "Block an app",
+      "what": "Stop an app like a game or social network — for one person, all the time or at set hours.",
+      "time": "About 4 min",
+      "level": "Easy",
+      "where": "Phone app → Apps · Security → App control",
+      "need": [
+        "The phone app, or the console"
+      ],
+      "steps": [
+        {
+          "t": "In the app, open the Apps tab.",
+          "look": ""
+        },
+        {
+          "t": "Pick the app you want to block.",
+          "look": ""
+        },
+        {
+          "t": "Choose who: everyone, or one person.",
+          "look": ""
+        },
+        {
+          "t": "Choose when: now, always, or at set hours.",
+          "look": ""
+        },
+        {
+          "t": "Confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "The app stops loading on that person’s devices at the times you chose.",
+      "stuck": [
+        {
+          "p": "It still works through a website",
+          "f": "Also block the site under Filtering."
+        },
+        {
+          "p": "Technical: check App control",
+          "f": "Its worker must be running and receiving labels, or app rules match nothing."
+        }
+      ],
+      "shot": "apps"
+    },
+    {
+      "cat": "sec",
+      "title": "Lock down your admin account",
+      "what": "Make sure only you can change the router, even if someone learns your password.",
+      "time": "About 5 min",
+      "level": "Easy",
+      "where": "Your account · System → Users",
+      "need": [
+        "An authenticator app or a passkey on your phone"
+      ],
+      "steps": [
+        {
+          "t": "Open your Account from the bottom of the menu.",
+          "look": ""
+        },
+        {
+          "t": "Change to a strong password if you haven’t.",
+          "look": ""
+        },
+        {
+          "t": "Turn on two-step sign-in with your authenticator app, or add a passkey. Save the recovery codes somewhere safe.",
+          "look": ""
+        },
+        {
+          "t": "Look at Active sessions and sign out anything you don’t recognise.",
+          "look": ""
+        },
+        {
+          "t": "Giving someone else access? Create their own user under System → Users with the smallest role they need.",
+          "look": ""
+        }
+      ],
+      "worked": "Signing in asks for your code or passkey, and only your sessions are listed.",
+      "stuck": [
+        {
+          "p": "I lost my phone with the authenticator",
+          "f": "Use a recovery code, or reset the password at the box’s own screen."
+        }
+      ],
+      "shot": "account"
+    },
+    {
+      "cat": "remote",
+      "title": "Reach home from your phone (WireGuard)",
+      "what": "A private tunnel so your phone can use your home network from anywhere.",
+      "time": "About 6 min",
+      "level": "Medium",
+      "where": "Security → VPN → WireGuard",
+      "need": [
+        "The WireGuard app on your phone"
+      ],
+      "steps": [
+        {
+          "t": "Open VPN and choose the WireGuard tab.",
+          "look": ""
+        },
+        {
+          "t": "Turn on the server.",
+          "look": ""
+        },
+        {
+          "t": "Add a peer (that’s your phone) and choose what it may reach.",
+          "look": ""
+        },
+        {
+          "t": "Open the WireGuard app and scan the QR code on screen.",
+          "look": "A QR code next to the new peer."
+        },
+        {
+          "t": "Apply and confirm. Then turn off your phone’s Wi-Fi and test on mobile data.",
+          "look": ""
+        }
+      ],
+      "worked": "On mobile data, your phone opens your home server or the console.",
+      "stuck": [
+        {
+          "p": "It never connects",
+          "f": "Your provider may use CGNAT. Turn on the optional Relay, or use Tailscale instead."
+        }
+      ],
+      "shot": "wg"
+    },
+    {
+      "cat": "remote",
+      "title": "Manage from anywhere with Tailscale",
+      "what": "Reach the console from your laptop anywhere, without opening anything to the internet.",
+      "time": "About 6 min",
+      "level": "Medium",
+      "where": "Security → VPN → Tailscale",
+      "need": [
+        "A Tailscale account"
+      ],
+      "steps": [
+        {
+          "t": "Open VPN and choose the Tailscale tab.",
+          "look": ""
+        },
+        {
+          "t": "Turn it on and sign in to your Tailscale account when asked.",
+          "look": ""
+        },
+        {
+          "t": "Choose to advertise your home networks.",
+          "look": ""
+        },
+        {
+          "t": "Approve the routes in the Tailscale admin website.",
+          "look": "The VPN page says when it’s waiting for approval."
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "From another place, your laptop with Tailscale opens the console.",
+      "stuck": [
+        {
+          "p": "Have a second way in",
+          "f": "Tailscale is one door. Also set up WireGuard, in case Tailscale is ever unavailable."
+        }
+      ],
+      "shot": "ts"
+    },
+    {
+      "cat": "remote",
+      "title": "Send the whole house through a VPN provider",
+      "what": "Hide every device’s address behind a VPN provider, without installing an app on each device.",
+      "time": "About 6 min",
+      "level": "Medium",
+      "where": "Security → VPN → Network VPN",
+      "need": [
+        "A VPN provider subscription that offers WireGuard configs"
+      ],
+      "steps": [
+        {
+          "t": "Download a WireGuard config file from your VPN provider’s website.",
+          "look": ""
+        },
+        {
+          "t": "Open VPN and choose Network VPN.",
+          "look": ""
+        },
+        {
+          "t": "Import the config.",
+          "look": ""
+        },
+        {
+          "t": "Turn on the kill switch, so nothing leaks out if the VPN drops.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm. Check your public IP on a “what’s my IP” site.",
+          "look": ""
+        }
+      ],
+      "worked": "Every device shows the VPN provider’s address instead of yours.",
+      "stuck": [
+        {
+          "p": "Some sites block VPNs",
+          "f": "That’s the site, not WardenOS. Your provider may offer other server locations."
+        }
+      ],
+      "shot": "vpn"
+    },
+    {
+      "cat": "fix",
+      "title": "Undo a change",
+      "what": "Go back to how things were before something broke.",
+      "time": "About 2 min",
+      "level": "Easy",
+      "where": "Overview → History",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "If the countdown is still running, do nothing. It undoes itself.",
+          "look": ""
+        },
+        {
+          "t": "Otherwise open History.",
+          "look": "Every change, newest first."
+        },
+        {
+          "t": "Open the change that broke things and read what it did.",
+          "look": ""
+        },
+        {
+          "t": "Choose roll back.",
+          "look": ""
+        },
+        {
+          "t": "Confirm, then check the Dashboard.",
+          "look": ""
+        }
+      ],
+      "worked": "Things work again. History shows the roll-back as a new entry — nothing was deleted.",
+      "stuck": [
+        {
+          "p": "I can’t open the console at all",
+          "f": "See “Locked out? Use the box’s own screen”."
+        }
+      ],
+      "shot": "history"
+    },
+    {
+      "cat": "fix",
+      "title": "Locked out? Use the box’s own screen",
+      "what": "When nothing works over the network, plug a screen and keyboard into the box itself.",
+      "time": "About 5 min",
+      "level": "Medium",
+      "where": "Recovery console on the box",
+      "need": [
+        "A screen and keyboard for the box, or a serial cable"
+      ],
+      "steps": [
+        {
+          "t": "Plug a screen and keyboard into the WardenOS box.",
+          "look": "The recovery console menu."
+        },
+        {
+          "t": "To get back in: reset the admin password, or set an address on a port.",
+          "look": ""
+        },
+        {
+          "t": "To undo damage: restore an earlier revision.",
+          "look": ""
+        },
+        {
+          "t": "You can also read the logs, or make a new root console password (shown once).",
+          "look": ""
+        },
+        {
+          "t": "Factory reset is the last resort. It erases your settings.",
+          "look": ""
+        }
+      ],
+      "worked": "You can open the console in your browser again.",
+      "stuck": [
+        {
+          "p": "The screen stays black",
+          "f": "Press a key. Try another video port on the box."
+        }
+      ],
+      "shot": null
+    },
+    {
+      "cat": "fix",
+      "title": "Back up your settings",
+      "what": "Keep a copy of your setup so a new box can be ready in minutes.",
+      "time": "About 2 min",
+      "level": "Easy",
+      "where": "System → General",
+      "need": [
+        "Signed in"
+      ],
+      "steps": [
+        {
+          "t": "Open System (called Settings in Simple view).",
+          "look": ""
+        },
+        {
+          "t": "Under General, find Backup.",
+          "look": ""
+        },
+        {
+          "t": "Export a backup and save the file somewhere safe, not only on the router.",
+          "look": ""
+        },
+        {
+          "t": "To restore on a new box, choose restore during setup.",
+          "look": ""
+        }
+      ],
+      "worked": "You have a backup file saved on your computer or cloud drive.",
+      "stuck": [
+        {
+          "p": "When should I back up?",
+          "f": "Before updates, before big changes, and before swapping hardware."
+        }
+      ],
+      "shot": "system"
+    },
+    {
+      "cat": "fix",
+      "title": "Install an update",
+      "what": "Get the latest version, with an automatic way back if anything goes wrong.",
+      "time": "About 5 min",
+      "level": "Easy",
+      "where": "System → Updates",
+      "need": [
+        "Signed in",
+        "A recent backup"
+      ],
+      "steps": [
+        {
+          "t": "Open System and choose Updates.",
+          "look": "Installed version and available version, side by side."
+        },
+        {
+          "t": "If an update is available, read whether it needs a restart.",
+          "look": ""
+        },
+        {
+          "t": "Install it. Most updates finish without a restart.",
+          "look": ""
+        },
+        {
+          "t": "If it needs a restart, do it at a quiet time.",
+          "look": ""
+        },
+        {
+          "t": "After it starts, check the Dashboard.",
+          "look": ""
+        }
+      ],
+      "worked": "The installed version matches the available one and the Dashboard says Online.",
+      "stuck": [
+        {
+          "p": "Available is empty",
+          "f": "The box couldn’t reach the update server. It says so rather than pretending you’re up to date."
+        },
+        {
+          "p": "Something broke after updating",
+          "f": "Live updates go back by themselves if unhealthy. Bigger ones can be rolled back to the previous version."
+        }
+      ],
+      "shot": "updates"
+    },
+    {
+      "cat": "adv",
+      "title": "Add a Wi-Fi access point",
+      "what": "Let WardenOS run your access points, so Wi-Fi settings live in one place.",
+      "time": "About 15 min",
+      "level": "Advanced",
+      "where": "Hardware → Equipment",
+      "need": [
+        "An access point that runs OpenWrt"
+      ],
+      "steps": [
+        {
+          "t": "Install the WardenOS agent package on the OpenWrt access point. No reflash needed.",
+          "look": ""
+        },
+        {
+          "t": "Plug the access point into your network.",
+          "look": ""
+        },
+        {
+          "t": "Open Equipment and adopt it when it appears.",
+          "look": "A new device waiting to be adopted."
+        },
+        {
+          "t": "Your Wi-Fi names from Network → Wi-Fi apply to it automatically.",
+          "look": ""
+        },
+        {
+          "t": "Apply and confirm.",
+          "look": ""
+        }
+      ],
+      "worked": "The access point shows as adopted and broadcasts your Wi-Fi.",
+      "stuck": [
+        {
+          "p": "How many can I add?",
+          "f": "Free includes a few managed access points; paid is unlimited."
+        }
+      ],
+      "shot": "equipment"
+    },
+    {
+      "cat": "adv",
+      "title": "Pair two gateways for failover",
+      "what": "If one box dies, the second takes over. For businesses that can’t be offline. Paid feature.",
+      "time": "About 30 min",
+      "level": "Advanced",
+      "where": "Hardware → HA (Technical view)",
+      "need": [
+        "Two matching WardenOS boxes",
+        "A cable between them",
+        "A screen for each, just in case"
+      ],
+      "steps": [
+        {
+          "t": "Switch to Technical view and open HA.",
+          "look": ""
+        },
+        {
+          "t": "Choose which box is primary and which is standby.",
+          "look": ""
+        },
+        {
+          "t": "Set the shared addresses both boxes will use.",
+          "look": ""
+        },
+        {
+          "t": "Apply carefully and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Test failover at a quiet time: switch off the primary and check the standby takes over.",
+          "look": ""
+        }
+      ],
+      "worked": "With the primary off, the internet keeps working through the standby.",
+      "stuck": [
+        {
+          "p": "Address conflicts",
+          "f": "Both boxes are claiming the same address. Check the HA settings, using each box’s own screen if needed."
+        },
+        {
+          "p": "Calls dropped during the switch",
+          "f": "A short break is normal. Turn on connection sync to keep sessions."
+        }
+      ],
+      "shot": "ha"
+    },
+    {
+      "cat": "adv",
+      "title": "Move over from OPNsense",
+      "what": "Bring your old router’s settings across instead of typing everything again.",
+      "time": "About 20 min",
+      "level": "Advanced",
+      "where": "System → Advanced → Import",
+      "need": [
+        "A configuration export from your old router"
+      ],
+      "steps": [
+        {
+          "t": "Open System and choose Advanced.",
+          "look": ""
+        },
+        {
+          "t": "Choose Import and upload your old configuration.",
+          "look": ""
+        },
+        {
+          "t": "Read every warning. Some things may not convert exactly.",
+          "look": ""
+        },
+        {
+          "t": "Review the result, then apply and confirm.",
+          "look": ""
+        },
+        {
+          "t": "Test the internet, Wi-Fi and any port forwards.",
+          "look": ""
+        }
+      ],
+      "worked": "Your networks, addresses and forwards show up in WardenOS.",
+      "stuck": [
+        {
+          "p": "Something didn’t come across",
+          "f": "Add it by hand. The warnings tell you what was skipped."
+        }
+      ],
+      "shot": "system"
+    }
+  ],
+  "shots": {
+    "login": {
+      "src": "/images/site/login.webp",
+      "url": "/login",
+      "alt": "The WardenOS sign-in page"
+    },
+    "dashboard": {
+      "src": "/images/site/dashboard.webp",
+      "url": "/",
+      "alt": "Dashboard with the Finish setting up checklist"
+    },
+    "dashClean": {
+      "src": "/images/site/dashboard-clean.webp",
+      "url": "/",
+      "alt": "Dashboard showing internet status, needs-attention list and equipment"
+    },
+    "history": {
+      "src": "/images/site/history-full.webp",
+      "url": "/history",
+      "alt": "History page listing revisions"
+    },
+    "insights": {
+      "src": "/images/site/insights.webp",
+      "url": "/insights",
+      "alt": "Insights page with activity charts"
+    },
+    "device": {
+      "src": "/images/site/device-detail2.webp",
+      "url": "/clients",
+      "alt": "Devices page with one device opened"
+    },
+    "people": {
+      "src": "/images/site/people.webp",
+      "url": "/people",
+      "alt": "People page listing Alex, Sam and Guest phone"
+    },
+    "personEdit": {
+      "src": "/images/site/person-edit2.webp",
+      "url": "/people",
+      "alt": "Editing a person and their devices"
+    },
+    "mHome": {
+      "src": "/images/site/m-dark-home.webp",
+      "url": "phone app · Home",
+      "alt": "The WardenOS phone app home screen showing an alert, live speed and quick actions",
+      "phone": true
+    },
+    "wans": {
+      "src": "/images/site/wans.webp",
+      "url": "/wans",
+      "alt": "Internet page with the fibre line and its latency graph"
+    },
+    "wifi": {
+      "src": "/images/site/wifi-list.webp",
+      "url": "/wifi",
+      "alt": "Wi-Fi names list with access points"
+    },
+    "netAdd": {
+      "src": "/images/site/networks-add2.webp",
+      "url": "/networks",
+      "alt": "Adding a network: name, purpose, VLAN and subnet"
+    },
+    "networks": {
+      "src": "/images/site/networks.webp",
+      "url": "/networks",
+      "alt": "Networks page"
+    },
+    "names": {
+      "src": "/images/site/internal-names.webp",
+      "url": "/internal-names",
+      "alt": "Internal names page"
+    },
+    "ports": {
+      "src": "/images/site/equipment-ports.webp",
+      "url": "/equipment",
+      "alt": "Physical ports faceplate on the Equipment page"
+    },
+    "lists": {
+      "src": "/images/site/filtering-lists.webp",
+      "url": "/filtering",
+      "alt": "Filtering with strictness and blocklists"
+    },
+    "filtering": {
+      "src": "/images/site/filtering.webp",
+      "url": "/filtering",
+      "alt": "Filtering page with blocked share over time"
+    },
+    "forwards": {
+      "src": "/images/site/firewall-forwards.webp",
+      "url": "/firewall",
+      "alt": "Firewall port forwards tab"
+    },
+    "ids": {
+      "src": "/images/site/intrusion-detection.webp",
+      "url": "/intrusion-detection",
+      "alt": "Intrusion detection page"
+    },
+    "apps": {
+      "src": "/images/site/app-control.webp",
+      "url": "/app-control",
+      "alt": "App control page with app blocks"
+    },
+    "account": {
+      "src": "/images/site/profile-security.webp",
+      "url": "/profile",
+      "alt": "Account page: appearance, help tips and notifications"
+    },
+    "wg": {
+      "src": "/images/site/vpn-wireguard.webp",
+      "url": "/vpn",
+      "alt": "VPN page, WireGuard tab"
+    },
+    "ts": {
+      "src": "/images/site/vpn-tailscale.webp",
+      "url": "/vpn",
+      "alt": "VPN page, Tailscale tab"
+    },
+    "vpn": {
+      "src": "/images/site/vpn.webp",
+      "url": "/vpn",
+      "alt": "VPN page overview"
+    },
+    "system": {
+      "src": "/images/site/system.webp",
+      "url": "/system",
+      "alt": "System settings page"
+    },
+    "updates": {
+      "src": "/images/site/system-updates.webp",
+      "url": "/system",
+      "alt": "System updates tab: installed and available versions"
+    },
+    "equipment": {
+      "src": "/images/site/equipment-tech.webp",
+      "url": "/equipment",
+      "alt": "Equipment page: adopted switches and access points"
+    },
+    "ha": {
+      "src": "/images/site/ha-tech.webp",
+      "url": "/ha",
+      "alt": "High availability page"
+    }
+  },
+  "terms": [
+    {
+      "w": "Router / gateway",
+      "short": "The box that connects your home to the internet.",
+      "long": "Everything in your home talks to the internet through it. WardenOS turns a computer into one."
+    },
+    {
+      "w": "WAN",
+      "short": "The internet side.",
+      "long": "The cable that comes from your internet provider’s modem. “WAN port” means the socket that cable plugs into."
+    },
+    {
+      "w": "LAN",
+      "short": "The home side.",
+      "long": "Your own devices — laptops, phones, TVs. A trusted LAN can reach everything else in your home."
+    },
+    {
+      "w": "VLAN",
+      "short": "A separate network on the same cables.",
+      "long": "Like having several networks without running new wires. Each one gets a number, such as 30 for guests."
+    },
+    {
+      "w": "SSID",
+      "short": "A Wi-Fi name.",
+      "long": "The name you pick from the list on your phone, like “Home” or “Home-Guest”."
+    },
+    {
+      "w": "IP address",
+      "short": "A device’s address on the network.",
+      "long": "A number like 10.10.10.25 so data finds the right device — like a house number."
+    },
+    {
+      "w": "DHCP",
+      "short": "Hands out addresses automatically.",
+      "long": "When a phone joins, the router gives it an address so you never have to type one."
+    },
+    {
+      "w": "DNS",
+      "short": "The internet’s phone book.",
+      "long": "Turns names like wikipedia.org into addresses. Blocking a name here is how ad blocking works."
+    },
+    {
+      "w": "Firewall",
+      "short": "The bouncer.",
+      "long": "Decides which traffic is allowed in, out and between your networks."
+    },
+    {
+      "w": "Port forward",
+      "short": "A door opened on purpose.",
+      "long": "Lets people on the internet reach one thing at home, like a game server. Keep as few as possible."
+    },
+    {
+      "w": "Purpose",
+      "short": "What a network is for.",
+      "long": "Trusted LAN, Guest, IoT or Isolated. WardenOS works out all the rules from this one choice."
+    },
+    {
+      "w": "Apply & confirm",
+      "short": "Save, then say “yes, keep it”.",
+      "long": "If you don’t confirm within 90 seconds, the change undoes itself — so a mistake can’t lock you out."
+    },
+    {
+      "w": "Revision",
+      "short": "A saved version of your settings.",
+      "long": "Every change makes one. History lists them so you can go back."
+    },
+    {
+      "w": "Blocklist / allowlist",
+      "short": "Lists of sites to block, or always allow.",
+      "long": "Blocklists stop ads and malware. The allowlist always wins, for sites that must work."
+    },
+    {
+      "w": "VPN",
+      "short": "A private tunnel over the internet.",
+      "long": "Lets your phone reach home safely from anywhere, or hides your home’s address."
+    },
+    {
+      "w": "WireGuard",
+      "short": "A fast, simple kind of VPN.",
+      "long": "You scan a QR code on your phone and you’re connected."
+    },
+    {
+      "w": "Tailscale",
+      "short": "A VPN that links your own devices.",
+      "long": "Handy for reaching the console from anywhere without opening anything to the internet."
+    },
+    {
+      "w": "Access point",
+      "short": "The thing that broadcasts Wi-Fi.",
+      "long": "WardenOS manages them centrally, so changing Wi-Fi in one place updates them all."
+    },
+    {
+      "w": "Bufferbloat",
+      "short": "Lag when the line is busy.",
+      "long": "Why calls stutter during a big download. WardenOS can fix it with a speed test and one click."
+    },
+    {
+      "w": "High availability (HA)",
+      "short": "A spare router on standby.",
+      "long": "Two boxes; if one fails, the other takes over."
+    },
+    {
+      "w": "Intrusion detection",
+      "short": "An alarm for attacks.",
+      "long": "Watches traffic for known attack patterns and tells you."
+    },
+    {
+      "w": "ZFS",
+      "short": "A safe way of storing data on disk.",
+      "long": "WardenOS uses it so updates can be rolled back to a working version."
+    }
+  ],
+  "_hidden": [],
+  "seo": {
+    "title": "How-to guides — WardenOS",
+    "description": "Step-by-step guides for everyday jobs: guest Wi-Fi, bedtime rules, ad blocking, port forwarding, VPN and more."
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WardenOS site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="position:relative;border-bottom:1px solid rgba(229,229,229,0.2);background:rgba(0,0,0,0.92);font-family:Inter,system-ui,sans-serif;color:#fff">
+  <div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between">
+    <a href="Main.dc.html" aria-label="WardenOS home" style="display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none">
+      <img src="/_blob/9e705d9f2ec666d89f3b162e001c8817" alt="" aria-hidden="true" style="width:30px;height:30px">
+      <span style="font-weight:300;font-size:26px;letter-spacing:0.1px">WardenOS</span>
+    </a>
+    <nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:500">
+      <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
+        <a href="{{ l.href }}" aria-current="{{ l.aria }}" style="color:{{ l.ink }};background:{{ l.bg }};padding:10px 16px;border-radius:999px;text-decoration:none;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <a href="Install.dc.html" style="background:#0070d1;color:#fff;font-weight:700;font-size:14px;letter-spacing:0.324px;padding:12px 20px;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;text-decoration:none">Download free</a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","features","guides","hardware","install","legal"],"default":"home"},"$preview":{"width":1440,"height":80}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cur = this.props.current ?? 'home';
+    const raw = [['home', 'Home', 'Main.dc.html'], ['features', 'Features', 'Features.dc.html'], ['guides', 'How-to guides', 'Guides.dc.html'], ['hardware', 'Hardware', 'Hardware.dc.html'], ['install', 'Install', 'Install.dc.html']];
+    const links = raw.map(([id, label, href]) => ({ label, href,
+      aria: id === cur ? 'page' : 'false',
+      ink: id === cur ? '#ffffff' : '#cccccc',
+      bg: id === cur ? 'rgba(83,177,255,0.15)' : 'transparent' }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>
