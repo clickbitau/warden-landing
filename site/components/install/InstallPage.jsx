@@ -104,7 +104,11 @@ export default function InstallPage({ c }) {
           <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={card}>
               <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(229,229,229,0.6)' }}>{c.steps.getTitle}</div>
-              <a href={dl.href} style={{ marginTop: 14, ...inputBase, background: '#0070d1', color: '#fff', justifyContent: 'center', width: '100%', boxSizing: 'border-box' }}>{dl.label}</a>
+              {/^https?:|^mailto:/.test(dl.href) ? (
+                <a href={dl.href} style={{ marginTop: 14, ...inputBase, background: '#0070d1', color: '#fff', justifyContent: 'center', width: '100%', boxSizing: 'border-box' }}>{dl.label}</a>
+              ) : (
+                <Link href={dl.href} style={{ marginTop: 14, ...inputBase, background: '#0070d1', color: '#fff', justifyContent: 'center', width: '100%', boxSizing: 'border-box' }}>{dl.label}</Link>
+              )}
               <div style={{ marginTop: 10, fontSize: 13, color: 'rgba(229,229,229,0.55)' }}>{c.steps.getNote}</div>
             </div>
             <div style={card}>

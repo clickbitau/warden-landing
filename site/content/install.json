@@ -52,21 +52,21 @@
     "nextCta": "Step 3 ↓",
     "nextHref": "#first",
     "getTitle": "Get the file",
-    "getNote": "Link placeholder — release URL goes here.",
+    "getNote": "Version, file size, SHA-256 checksum and release notes are on the Downloads page.",
     "needTitle": "You'll need",
     "warnTitle": "Good to know",
     "downloadLinks": {
       "0": {
         "label": "Download warden-os.img",
-        "href": "#steps"
+        "href": "/downloads"
       },
       "1": {
         "label": "Download warden-os.iso",
-        "href": "#steps"
+        "href": "/downloads"
       },
       "2": {
         "label": "Download the .deb package",
-        "href": "#steps"
+        "href": "/downloads"
       }
     }
   },

@@ -34,7 +34,7 @@
     ],
     "cta": {
       "label": "Download free",
-      "href": "/install"
+      "href": "/downloads"
     }
   },
   "footer": {
@@ -46,6 +46,10 @@
           {
             "label": "Home",
             "href": "/"
+          },
+          {
+            "label": "Downloads",
+            "href": "/downloads"
           },
           {
             "label": "All features",

@@ -1,11 +1,12 @@
 import { getContent } from '@/lib/content';
+import { buildPageMetadata } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import GuidesPage from '@/components/guides/GuidesPage';
 
 export const dynamic = 'force-dynamic';
 export function generateMetadata() {
-  return getContent('guides').seo;
+  return buildPageMetadata(getContent('guides').seo, '/guides');
 }
 
 export default function Page() {
