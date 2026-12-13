@@ -150,7 +150,7 @@
       "steps": [
         {
           "t": "Download the file called warden-os.img.",
-          "look": "The download button on the Install page."
+          "look": "The Downloads page, or the download button on the Install page."
         },
         {
           "t": "Install the free app balenaEtcher on your other computer and open it.",

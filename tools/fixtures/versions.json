@@ -1,0 +1,24 @@
+[
+  {
+    "version": "0.0.9-rc1",
+    "releasedAt": "2026-11-28T00:00:00Z",
+    "files": [
+      {
+        "kind": "img",
+        "name": "warden-os-0.0.9-rc1-amd64.img.xz",
+        "url": "/dl/v0.0.9-rc1/warden-os-0.0.9-rc1-amd64.img.xz",
+        "size": 712000000,
+        "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "label": "Disk image for PC or mini PC (.img)"
+      },
+      {
+        "kind": "iso",
+        "name": "warden-os-0.0.9-rc1-amd64.iso",
+        "url": "/dl/v0.0.9-rc1/warden-os-0.0.9-rc1-amd64.iso",
+        "size": 864000000,
+        "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "label": "Installer ISO for virtual machines (.iso)"
+      }
+    ]
+  }
+]
