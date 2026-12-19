@@ -248,7 +248,9 @@ function ImgPicker({ v, set, imgs, onNewImg }) {
 }
 
 function Field({ name, v, path, set, imgs, onNewImg }) {
-  const tag = isImgPath(v) ? 'image' : isLink(name, v) ? 'link' : null;
+  const [isImg] = useState(() => isImgPath(v));
+  const [isLong] = useState(() => isLongText(v));
+  const tag = isImg || isImgPath(v) ? 'image' : isLink(name, v) ? 'link' : null;
   return (
     <div style={s.field}>
       <div style={s.flabel}>
@@ -261,11 +263,11 @@ function Field({ name, v, path, set, imgs, onNewImg }) {
       {typeof v === 'number' && (
         <input type="number" style={{ ...s.input, width: 110 }} value={v} onChange={(e) => set(path, e.target.value === '' ? 0 : Number(e.target.value))} />
       )}
-      {typeof v === 'string' && isImgPath(v) && (
+      {typeof v === 'string' && isImg && (
         <ImgPicker v={v} set={(val) => set(path, val)} imgs={imgs} onNewImg={onNewImg} />
       )}
-      {typeof v === 'string' && !isImgPath(v) && (
-        isLongText(v) ? (
+      {typeof v === 'string' && !isImg && (
+        isLong ? (
           <textarea style={{ ...s.area, ...(String(name) === 'icon' || tag ? mono : {}) }} rows={Math.min(7, Math.max(2, Math.ceil(v.length / 60)))} value={v} onChange={(e) => set(path, e.target.value)} />
         ) : (
           <input style={{ ...s.input, ...(tag ? mono : {}) }} value={v} onChange={(e) => set(path, e.target.value)} />
@@ -329,7 +331,7 @@ function Node({ name, v, path, set, exp, toggle, imgs, onNewImg, bare }) {
                 <button type="button" style={{ ...s.addBtn, marginTop: 6 }} onClick={() => set(path, [...v, v.length ? blank(v[v.length - 1]) : ''])}>+ Add item</button>
               </>
             ) : (
-              Object.entries(v).map(([ck, cv]) => <Node key={ck} name={ck} v={cv} path={[...path, ck]} set={set} exp={exp} toggle={toggle} imgs={imgs} />)
+              Object.entries(v).map(([ck, cv]) => <Node key={ck} name={ck} v={cv} path={[...path, ck]} set={set} exp={exp} toggle={toggle} imgs={imgs} onNewImg={onNewImg} />)
             )}
           </div>
         )}
@@ -337,6 +339,28 @@ function Node({ name, v, path, set, exp, toggle, imgs, onNewImg, bare }) {
     );
   }
   return <Field name={name} v={v} path={path} set={set} imgs={imgs} onNewImg={onNewImg} />;
+}
+
+/* ═══════════════ shared bits ═══════════════ */
+function Ghost({ children, ...rest }) {
+  return <button style={s.tbtn} {...rest}>{children}</button>;
+}
+function NavItem({ icon, label, count, on, onClick }) {
+  return (
+    <button style={s.nav(on)} onClick={onClick}>
+      <Ico d={icon} s={16} c={on ? C.acc : 'rgba(229,229,229,0.5)'} />
+      <span>{label}</span>
+      {count !== '' && count != null && <span style={s.navCount}>{count}</span>}
+    </button>
+  );
+}
+function FieldCard({ title, hint, children }) {
+  return (
+    <div style={{ marginBottom: 16 }}>
+      {title && <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(229,229,229,0.45)', marginBottom: 8 }}>{title}{hint && <span style={{ marginLeft: 8, fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>{hint}</span>}</div>}
+      {children}
+    </div>
+  );
 }
 
 /* ═══════════════ main ═══════════════ */
@@ -356,7 +380,11 @@ export default function AdminEditor() {
   const [pvMax, setPvMax] = useState(false);
   const frameRef = useRef(null);
   const saveTimer = useRef(null);
-  const pendingSave = useRef(null);
+  const pendingSaves = useRef(new Map());
+  const filesRef = useRef(files);
+  const viewKeyRef = useRef(view.key);
+  filesRef.current = files;
+  viewKeyRef.current = view.key;
 
   const loadKey = (k) => fetch('/api/content/' + k + '?mode=both').then((r) => r.json());
   const loadMeta = () => fetch('/api/meta').then((r) => r.json()).then(setMeta);
@@ -368,6 +396,7 @@ export default function AdminEditor() {
       const d = await loadKey(k);
       setFiles((f) => ({ ...f, [k]: { live: d.live, draft: d.draft, data: d.draft ?? d.live, rev: d.revision } }));
     }));
+    return () => clearTimeout(saveTimer.current);
   }, []);
 
   const f = files[view.key || 'home'];
@@ -379,31 +408,40 @@ export default function AdminEditor() {
   const hidden = new Set(data?._hidden || []);
 
   function queueSave(key, nd) {
-    pendingSave.current = { key, data: nd };
+    pendingSaves.current.set(key, nd);
     clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => { flushSave(); }, 800);
   }
   async function flushSave() {
-    const p = pendingSave.current;
-    if (!p) return true;
-    pendingSave.current = null;
+    if (!pendingSaves.current.size) return true;
+    const batch = Array.from(pendingSaves.current.entries());
+    pendingSaves.current.clear();
     setStatus('Saving…');
-    const r = await fetch('/api/content/' + p.key, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p.data) });
-    if (r.status === 401) { window.location.href = '/admin/login?next=/admin'; return false; }
-    if (!r.ok) { setStatus('Save failed'); return false; }
-    setFiles((all) => ({ ...all, [p.key]: { ...all[p.key], draft: p.data } }));
+    let reloadPreview = false;
+    for (const [key, payload] of batch) {
+      const r = await fetch('/api/content/' + key, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (r.status === 401) { window.location.href = '/admin/login?next=/admin'; return false; }
+      if (!r.ok) { setStatus('Save failed'); return false; }
+      setFiles((all) => ({ ...all, [key]: { ...all[key], draft: payload } }));
+      if (key === viewKeyRef.current) reloadPreview = true;
+    }
     setStatus('Saved');
     loadMeta();
-    if (p.key === view.key) setPv((v) => v + 1);
+    if (reloadPreview) setPv((v) => v + 1);
     return true;
   }
 
+  function setFieldForKey(key, path, val) {
+    const cur = filesRef.current[key];
+    if (!cur) return;
+    const nd = deepSet(cur.data, path, val);
+    const nextFile = { ...cur, data: nd };
+    filesRef.current = { ...filesRef.current, [key]: nextFile };
+    setFiles((all) => ({ ...all, [key]: { ...all[key], data: nd } }));
+    queueSave(key, nd);
+  }
   function setField(path, val) {
-    setFiles((all) => {
-      const nd = deepSet(all[view.key].data, path, val);
-      queueSave(view.key, nd);
-      return { ...all, [view.key]: { ...all[view.key], data: nd } };
-    });
+    setFieldForKey(viewKeyRef.current, path, val);
   }
   function toggle(pk) {
     setExp((e) => { const c = new Set(e); c.has(pk) ? c.delete(pk) : c.add(pk); return c; });
@@ -417,7 +455,7 @@ export default function AdminEditor() {
 
   async function saveDraft() {
     clearTimeout(saveTimer.current);
-    pendingSave.current = { key: view.key, data };
+    pendingSaves.current.set(view.key, filesRef.current[view.key]?.data ?? data);
     await flushSave();
   }
   async function publish() {
@@ -435,7 +473,7 @@ export default function AdminEditor() {
   async function discard() {
     if (!confirm('Discard the unpublished draft for ' + view.key + '?')) return;
     clearTimeout(saveTimer.current);
-    pendingSave.current = null;
+    pendingSaves.current.delete(view.key);
     await fetch('/api/content/' + view.key + '/publish', { method: 'DELETE' });
     setFiles((all) => ({ ...all, [view.key]: { ...all[view.key], data: all[view.key].live, draft: null } }));
     setStatus('Draft discarded'); loadMeta(); setPv((v) => v + 1);
@@ -449,22 +487,6 @@ export default function AdminEditor() {
   const pageHref = PAGES.find((p) => p.key === view.key)?.href || '/';
   const siteImgs = images.filter((i) => !/m-(dark|light)-|logo/.test(i));
   const phoneImgs = images.filter((i) => /m-(dark|light)-/.test(i));
-
-  /* ---------- shared bits ---------- */
-  const Ghost = ({ children, ...rest }) => <button style={s.tbtn} {...rest}>{children}</button>;
-  const NavItem = ({ icon, label, count, on, onClick }) => (
-    <button style={s.nav(on)} onClick={onClick}>
-      <Ico d={icon} s={16} c={on ? C.acc : 'rgba(229,229,229,0.5)'} />
-      <span>{label}</span>
-      {count !== '' && count != null && <span style={s.navCount}>{count}</span>}
-    </button>
-  );
-  const FieldCard = ({ title, hint, children }) => (
-    <div style={{ marginBottom: 16 }}>
-      {title && <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(229,229,229,0.45)', marginBottom: 8 }}>{title}{hint && <span style={{ marginLeft: 8, fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>{hint}</span>}</div>}
-      {children}
-    </div>
-  );
 
   const selSec = secs[sel];
   const onNewImg = (p) => setImages((all) => (all.includes(p) ? all : [p, ...all]));
@@ -599,7 +621,7 @@ export default function AdminEditor() {
               </span>
             )}
             {view.type === 'page' && view.key !== 'site' && <Ghost onClick={() => window.open(pageHref, '_blank')}>◉ Preview</Ghost>}
-            {dirty && <Ghost onClick={saveDraft}>Save draft</Ghost>}
+            {view.type === 'page' && dirty && <Ghost onClick={saveDraft}>Save draft</Ghost>}
             {view.type === 'page' && <button style={s.primary} onClick={publish} disabled={!dirty && !hasDraft}>✓ Publish changes</button>}
           </span>
         </div>
@@ -662,7 +684,7 @@ export default function AdminEditor() {
                   const fd = files[p.key];
                   if (!fd) return null;
                   const seo = fd.data.seo || {};
-                  const setSeo = (k, v) => setFiles((all) => ({ ...all, [p.key]: { ...all[p.key], data: deepSet(all[p.key].data, ['seo', k], v) } }));
+                  const setSeo = (k, v) => setFieldForKey(p.key, ['seo', k], v);
                   return (
                     <div key={p.key} style={{ ...s.secCard, padding: 16, marginBottom: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -800,7 +822,7 @@ export default function AdminEditor() {
               </div>
               <div style={{ flex: 1, overflowY: 'auto', padding: 14 }}>
                 {itab === 'content' && selSec.paths.map((p) => (
-                  <FieldCard key={p} title={selSec.paths.length > 1 ? humanize(p) : null}>
+                  <FieldCard key={`${view.key}:${selSec.id}:${p}`} title={selSec.paths.length > 1 ? humanize(p) : null}>
                     <Node name={p} v={getPath(data, [p])} path={[p]} set={setField} exp={exp} toggle={toggle} imgs={images} onNewImg={onNewImg} bare />
                   </FieldCard>
                 ))}
