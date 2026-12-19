@@ -57,7 +57,7 @@
     "warnTitle": "Good to know",
     "downloadLinks": {
       "0": {
-        "label": "Download warden-os.img",
+        "label": "Download warden-os.iso",
         "href": "/downloads"
       },
       "1": {
@@ -73,48 +73,48 @@
   "paths": [
     {
       "label": "A spare PC or mini PC",
-      "file": "warden-os.img",
-      "sub": "The recommended way. Gets its own box.",
+      "file": "warden-os.iso",
+      "sub": "The recommended way. Installs onto its internal disk with ZFS.",
       "title": "Install on a real computer",
       "time": "About 15 minutes",
       "icon": "M4 5h16v11H4zM8 20h8M12 16v4",
       "need": [
-        "A spare PC or mini PC — its disk will be erased",
-        "A USB stick or the disk you’ll install to",
-        "Another computer to flash from",
-        "An ethernet cable"
+        "A spare PC or mini PC with UEFI boot — its internal disk (16 GiB+) will be erased",
+        "A USB stick (2 GB or larger) for the installer",
+        "Another computer to flash the USB stick",
+        "A monitor and keyboard, or a laptop with an ethernet cable"
       ],
-      "warn": "Flashing erases the target disk. In Etcher, check the disk size twice before you press Flash!",
+      "warn": "The installed system only boots with UEFI — enable UEFI boot in BIOS/firmware before starting. Flashing erases the USB stick, and the installer erases the internal disk you pick after you type ERASE.",
       "next": "create your admin account and pick your internet port.",
       "steps": [
         {
-          "t": "Download warden-os.img",
-          "d": "Use the download button below.",
+          "t": "Download warden-os.iso",
+          "d": "Use the download button below. The same ISO works for real PCs (via USB) and virtual machines.",
           "code": ""
         },
         {
-          "t": "Open balenaEtcher",
-          "d": "It’s free for Windows, Mac and Linux. Click Flash from file and choose warden-os.img.",
+          "t": "Flash the ISO to a USB stick",
+          "d": "Open balenaEtcher (free for Windows, Mac and Linux). Click Flash from file, choose warden-os.iso, pick your USB stick, then press Flash! On Windows with Rufus, choose DD Image mode.",
           "code": ""
         },
         {
-          "t": "Choose the target and flash",
-          "d": "Click Select target, pick the USB stick or the router’s disk, then Flash! Wait until it’s done.",
+          "t": "Boot the spare PC from the USB stick",
+          "d": "Plug in the USB stick, power and an ethernet cable, then switch it on. Open the boot menu (often F12, F11 or Esc) and pick the USB stick. Keep the default menu entry: Install warden-os (browser).",
           "code": ""
         },
         {
-          "t": "Boot the router",
-          "d": "Put the disk in the spare PC, connect power and an ethernet cable, switch it on.",
+          "t": "Install onto the internal disk",
+          "d": "With a monitor attached, the installer opens on the PC’s screen — choose On this machine. Without a monitor, open the address shown on the console (or https://192.168.1.1) from another computer. Pick your internal disk (ZFS single, mirror or RAIDZ1), type ERASE (plus the one-time code if using a laptop) and wait for it to finish.",
           "code": ""
         },
         {
-          "t": "Read its screen",
-          "d": "It tells you which port to plug into and which address to open.",
-          "code": "warden-os is ready\nPlug into a port with \"cable in\" and open its URL\neth0  cable in\n  →  https://192.168.1.1"
+          "t": "Unplug the USB stick and let it reboot",
+          "d": "When the installer says finished, remove the USB stick. The PC restarts on its own in about a minute and boots from its internal disk.",
+          "code": ""
         },
         {
-          "t": "Open the address on another computer",
-          "d": "Accept the security warning — the router uses its own certificate — and create your admin account.",
+          "t": "Open the console and finish setup",
+          "d": "With a monitor, setup continues on the same screen. From another computer, open https://192.168.1.1, accept the security warning — the router uses its own certificate — and create your admin account.",
           "code": ""
         }
       ]
@@ -183,7 +183,7 @@
         "A Debian or Ubuntu machine with sudo",
         "The warden-os .deb package"
       ],
-      "warn": "Prefer the appliance image unless you already run Debian and want to keep it. Official over-the-air updates need the ZFS layout the image installs.",
+      "warn": "Prefer the installer ISO unless you already run Debian and want to keep it. Official over-the-air updates need the ZFS layout the ISO installs.",
       "next": "browse to https://<the box>/ and finish the setup wizard.",
       "steps": [
         {
@@ -307,8 +307,8 @@
         "a": "It’s set to SeaBIOS. Switch the VM to OVMF (UEFI) and add an EFI disk."
       },
       {
-        "q": "Etcher won’t show my disk",
-        "a": "It hides your computer’s own system disk on purpose. Plug in the USB stick or external disk and click Select target again."
+        "q": "Etcher won’t show my USB stick",
+        "a": "It hides your computer’s own system disk on purpose. Plug in the USB stick and click Select target again."
       },
       {
         "q": "I lost the root console password",
@@ -316,7 +316,7 @@
       },
       {
         "q": "Updates say they can’t be installed",
-        "a": "Over-the-air updates need the ZFS layout the installer creates. If you installed another way, reinstall with the image or ISO."
+        "a": "Over-the-air updates need the ZFS layout the installer ISO creates. If you installed another way, reinstall with warden-os.iso."
       }
     ]
   },

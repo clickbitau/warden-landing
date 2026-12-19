@@ -11,7 +11,7 @@ export function generateMetadata() {
     {
       title: 'Downloads — WardenOS',
       description:
-        'Download WardenOS disk images (.img for PCs and USB), virtual machine installer ISOs (.iso for UEFI/OVMF), and Debian packages (.deb) with SHA-256 checksums.',
+        'Download the WardenOS installer ISO (.iso for PCs via USB and UEFI/OVMF virtual machines) and Debian package (.deb) with SHA-256 checksums.',
     },
     '/downloads'
   );
