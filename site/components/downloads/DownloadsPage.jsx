@@ -4,34 +4,34 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 const KIND_INFO = {
-  img: {
+  iso: {
     order: 0,
-    badge: 'Recommended · PC / USB',
-    heading: 'A spare PC or mini PC',
-    formatTag: 'warden-os.img',
-    usage: 'For a real PC or mini PC. Flash to a USB stick or disk with balenaEtcher — erases the target disk. Gets its own box.',
-    cta: 'Download .img',
+    badge: 'Recommended · PC, USB & VM',
+    heading: 'PC, mini PC, or virtual machine',
+    formatTag: 'warden-os.iso',
+    usage: 'Bootable installer for real PCs (flash to a USB stick with balenaEtcher, or Rufus in DD mode) and VMs (Proxmox, VMware, ESXi, VirtualBox). Installs WardenOS onto your internal disk with ZFS so over-the-air updates work.',
+    cta: 'Download .iso',
     icon: 'M4 5h16v11H4zM8 20h8M12 16v4',
     highlight: true,
   },
-  iso: {
-    order: 1,
-    badge: 'Virtual machine',
-    heading: 'A virtual machine',
-    formatTag: 'warden-os.iso',
-    usage: 'For Proxmox, VMware, ESXi or VirtualBox. Needs UEFI (OVMF with an EFI disk) — SeaBIOS can start the installer, not the finished install.',
-    cta: 'Download .iso',
-    icon: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
-    highlight: false,
-  },
   deb: {
-    order: 2,
+    order: 1,
     badge: 'Linux package',
     heading: 'An existing Debian or Ubuntu box',
     formatTag: '.deb package',
-    usage: 'Keep your own OS. For people comfortable with Linux. Over-the-air updates need the ZFS layout the disk image installs.',
+    usage: 'Keep your own OS. For people comfortable with Linux. Official over-the-air updates require the ZFS layout installed by the ISO.',
     cta: 'Download .deb',
     icon: 'M4 17l6-6-6-6M12 19h8',
+    highlight: false,
+  },
+  img: {
+    order: 2,
+    badge: 'Legacy raw disk',
+    heading: 'Pre-installed raw disk image',
+    formatTag: 'warden-os.img',
+    usage: 'Legacy pre-installed A/B disk image (not a USB installer and no ZFS). Use warden-os.iso instead for new installs and over-the-air updates.',
+    cta: 'Download .img',
+    icon: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
     highlight: false,
   },
 };
@@ -103,6 +103,12 @@ function sortFiles(files) {
     const bo = KIND_INFO[b?.kind]?.order ?? 99;
     return ao - bo;
   });
+}
+
+function visibleFiles(files) {
+  const list = Array.isArray(files) ? files : [];
+  const hasIso = list.some((f) => f?.kind === 'iso');
+  return sortFiles(hasIso ? list.filter((f) => f?.kind !== 'img') : list);
 }
 
 function ShaBox({ sha256, idKey, copiedKey, onCopy, label }) {
@@ -224,7 +230,7 @@ export default function DownloadsPage() {
             Get WardenOS
           </h1>
           <p style={{ margin: '18px auto 0', fontSize: 18, lineHeight: 1.6, color: 'rgba(255,255,255,0.72)', maxWidth: '58ch' }}>
-            Free for a home or single site. Pick the image for a real PC, a virtual machine, or an existing Debian box.
+            Free for a home or single site. Use the installer ISO for any PC, mini PC, or virtual machine — or the Debian package for an existing Linux box.
           </p>
           <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 14, fontSize: 14 }}>
             <Link href="/install" style={{ fontWeight: 600 }}>Read the 3-step install guide →</Link>
@@ -254,7 +260,7 @@ export default function DownloadsPage() {
               Downloads are being prepared — check back soon
             </h2>
             <p style={{ margin: '14px auto 0', fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,0.72)', maxWidth: '58ch' }}>
-              Release builds and verified SHA-256 checksums are not published at this address yet. Once available, you will find the USB/disk image (<code style={{ fontFamily: "'JetBrains Mono',monospace" }}>.img</code> for balenaEtcher), virtual machine installer (<code style={{ fontFamily: "'JetBrains Mono',monospace" }}>.iso</code>), and <code style={{ fontFamily: "'JetBrains Mono',monospace" }}>.deb</code> package right here.
+              Release builds and verified SHA-256 checksums are not published at this address yet. Once available, you will find the bootable installer ISO (<code style={{ fontFamily: "'JetBrains Mono',monospace" }}>.iso</code> for USB sticks, PCs, and virtual machines) and <code style={{ fontFamily: "'JetBrains Mono',monospace" }}>.deb</code> package right here.
             </p>
             <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
               <Link href="/install" style={{ minHeight: 48, borderRadius: 999, background: '#0070d1', color: '#fff', fontWeight: 700, fontSize: 15, padding: '12px 24px', display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
@@ -288,8 +294,9 @@ export default function DownloadsPage() {
 
             {/* Download cards */}
             <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 14 }}>
-              {sortFiles(latest.files).map((file, idx) => {
-                const info = KIND_INFO[file.kind] || {
+              {visibleFiles(latest.files).map((file, idx) => {
+                const knownInfo = KIND_INFO[file.kind];
+                const info = knownInfo || {
                   badge: file.kind ? String(file.kind).toUpperCase() : 'Download',
                   heading: file.label || file.name || 'WardenOS download',
                   formatTag: file.name || '',
@@ -328,7 +335,7 @@ export default function DownloadsPage() {
                     <h2 style={{ margin: '18px 0 0', fontSize: 21, fontWeight: 600, lineHeight: 1.25 }}>
                       {info.heading}
                     </h2>
-                    {file.label && file.label !== info.heading && (
+                    {!knownInfo && file.label && file.label !== info.heading && (
                       <div style={{ marginTop: 4, fontSize: 13.5, fontWeight: 600, color: '#8fcbff' }}>
                         {file.label}
                       </div>
@@ -337,7 +344,7 @@ export default function DownloadsPage() {
                     <p style={{ margin: '10px 0 0', fontSize: 14.5, lineHeight: 1.55, color: 'rgba(229,229,229,0.74)' }}>
                       {info.usage}
                     </p>
-                    {file.note && file.note !== info.usage && (
+                    {!knownInfo && file.note && file.note !== info.usage && (
                       <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.5, color: 'rgba(229,229,229,0.6)' }}>
                         {file.note}
                       </p>
@@ -460,7 +467,7 @@ export default function DownloadsPage() {
                           )}
                         </div>
                         <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                          {sortFiles(ver.files).map((f, fi) => {
+                          {visibleFiles(ver.files).map((f, fi) => {
                             const info = KIND_INFO[f.kind];
                             const oldKey = `old-${ver.version}-${f.kind || fi}-${f.name || fi}`;
                             return (
@@ -468,7 +475,7 @@ export default function DownloadsPage() {
                                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                                   <div style={{ minWidth: 0, flex: '1 1 200px' }}>
                                     <div style={{ fontSize: 14.5, fontWeight: 600, color: '#fff' }}>
-                                      {f.label || info?.heading || f.name}
+                                      {info?.heading || f.label || f.name}
                                     </div>
                                     <div style={{ marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: '4px 12px', fontFamily: "'JetBrains Mono',monospace", fontSize: 12.5, color: 'rgba(229,229,229,0.72)' }}>
                                       <span style={{ wordBreak: 'break-all', overflowWrap: 'anywhere' }}>{f.name}</span>
@@ -525,7 +532,7 @@ export default function DownloadsPage() {
             Good to know · UEFI required
           </div>
           <p style={{ margin: '10px 0 0', fontSize: 15, lineHeight: 1.65, color: '#f0dcc0', maxWidth: '78ch' }}>
-            The installed system needs UEFI. On a PC or mini PC, enable UEFI boot in BIOS/firmware before booting the flashed disk. In a virtual machine (Proxmox, VMware, ESXi or VirtualBox), set the BIOS to OVMF (UEFI) and attach an EFI disk — SeaBIOS can start the installer, but it cannot boot the finished install.
+            The installed system needs UEFI. On a PC or mini PC, enable UEFI boot in BIOS/firmware before booting the installer USB. In a virtual machine (Proxmox, VMware, ESXi or VirtualBox), set the BIOS to OVMF (UEFI) and attach an EFI disk — SeaBIOS can start the installer, but it cannot boot the finished install.
           </p>
           <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.6, color: 'rgba(240,220,192,0.82)', maxWidth: '78ch' }}>
             Images and packages are for 64-bit Intel and AMD (x86_64) systems, not ARM boards such as a Raspberry Pi. Need step-by-step setup help?{' '}

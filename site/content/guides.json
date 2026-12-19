@@ -138,50 +138,58 @@
     {
       "cat": "start",
       "title": "Put WardenOS on a spare computer",
-      "what": "Turn an old PC or mini PC into your router. You copy one file onto its disk, then switch it on.",
+      "what": "Turn an old PC or mini PC into your router. Flash the installer ISO to a USB stick, boot from it, and install onto the PC’s internal disk with ZFS.",
       "time": "About 15 min",
       "level": "Easy",
       "where": "Your other computer",
       "need": [
-        "A spare PC or mini PC (its disk will be wiped)",
+        "A spare PC or mini PC with UEFI boot (its internal disk will be wiped)",
         "Another computer with internet",
-        "A USB stick or the PC’s disk, and an ethernet cable"
+        "A USB stick (2 GB+) and an ethernet cable"
       ],
       "steps": [
         {
-          "t": "Download the file called warden-os.img.",
+          "t": "Download the file called warden-os.iso.",
           "look": "The Downloads page, or the download button on the Install page."
         },
         {
           "t": "Install the free app balenaEtcher on your other computer and open it.",
-          "look": "Three big buttons: Flash from file, Select target, Flash!"
+          "look": "Three big buttons: Flash from file, Select target, Flash! (On Windows with Rufus, use DD Image mode.)"
         },
         {
-          "t": "Click Flash from file and pick warden-os.img.",
+          "t": "Click Flash from file and pick warden-os.iso.",
           "look": ""
         },
         {
-          "t": "Click Select target and pick the USB stick or disk for the router. Everything on it will be erased — double-check it’s the right one.",
-          "look": "The size of the disk, so you can tell which is which."
+          "t": "Click Select target, pick your USB stick, and press Flash! Everything on the USB stick will be erased.",
+          "look": "Check the drive size so you pick the USB stick, not another drive."
         },
         {
-          "t": "Click Flash! and wait until it says it’s finished.",
-          "look": ""
+          "t": "Plug the USB stick into the spare PC, connect power and an ethernet cable, and boot from the USB stick. Keep the first menu option: Install warden-os (browser).",
+          "look": "Enable UEFI boot in BIOS/firmware if needed. Use the boot menu (often F12, F11 or Esc) to pick the USB stick."
         },
         {
-          "t": "Put the disk in the spare PC, plug in power and an ethernet cable, and switch it on.",
-          "look": "Its screen says “warden-os is ready” and shows an address."
+          "t": "Install onto the PC’s internal disk. With a monitor attached, pick On this machine; otherwise open the address on the console (or https://192.168.1.1) from another computer. Choose your internal disk (ZFS single, mirror or RAIDZ1), type ERASE, and wait for it to finish.",
+          "look": "The installer never offers the USB stick itself as an install target."
+        },
+        {
+          "t": "When it says it’s finished, unplug the USB stick. The PC restarts on its own and boots from its internal disk.",
+          "look": "After reboot, setup continues on the PC’s screen or at https://192.168.1.1."
         }
       ],
-      "worked": "The spare PC’s screen says “warden-os is ready” and lists an address such as https://192.168.1.1.",
+      "worked": "After removing the USB stick and rebooting, WardenOS starts from the internal disk and opens the setup screen (or shows https://192.168.1.1 on the console).",
       "stuck": [
         {
           "p": "The PC boots something else",
-          "f": "Open its boot menu (often F12 or Esc while starting) and pick the USB stick or disk."
+          "f": "Open its boot menu (often F12, F11 or Esc while starting) and pick the USB stick. Also make sure UEFI boot is enabled in BIOS/firmware."
         },
         {
-          "p": "Etcher won’t let me pick a disk",
+          "p": "Etcher won’t let me pick my USB stick",
           "f": "It hides your system disk on purpose. Plug the USB stick in and click Select target again."
+        },
+        {
+          "p": "It installed, but won’t boot after I remove the USB stick",
+          "f": "The PC is set to Legacy/CSM boot instead of UEFI. Enable UEFI boot in BIOS/firmware — the installed system only boots with UEFI."
         }
       ],
       "shot": "login"
