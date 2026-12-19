@@ -621,7 +621,7 @@ export default function AdminEditor() {
               </span>
             )}
             {view.type === 'page' && view.key !== 'site' && <Ghost onClick={() => window.open(pageHref, '_blank')}>◉ Preview</Ghost>}
-            {dirty && <Ghost onClick={saveDraft}>Save draft</Ghost>}
+            {view.type === 'page' && dirty && <Ghost onClick={saveDraft}>Save draft</Ghost>}
             {view.type === 'page' && <button style={s.primary} onClick={publish} disabled={!dirty && !hasDraft}>✓ Publish changes</button>}
           </span>
         </div>
