@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { resolveDownloadUrl } from '@/lib/downloads';
 
 const KIND_INFO = {
   iso: {
@@ -61,13 +62,6 @@ function formatDate(raw) {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(d);
-}
-
-function resolveDownloadUrl(url) {
-  if (!url) return '#';
-  const s = String(url).trim();
-  if (/^https?:\/\//i.test(s) || s.startsWith('/')) return s;
-  return `/dl/${s.replace(/^\.?\//, '')}`;
 }
 
 async function copyText(text) {
@@ -142,7 +136,7 @@ function ShaBox({ sha256, idKey, copiedKey, onCopy, label }) {
   );
 }
 
-export default function DownloadsPage() {
+export default function DownloadsPage({ dlOrigin = '' }) {
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'empty'
   const [latest, setLatest] = useState(null);
   const [versions, setVersions] = useState([]);
@@ -306,7 +300,7 @@ export default function DownloadsPage() {
                   highlight: false,
                 };
                 const idKey = `latest-${file.kind || idx}-${file.name || idx}`;
-                const href = resolveDownloadUrl(file.url);
+                const href = resolveDownloadUrl(file.url, dlOrigin);
                 const sizeText = formatSize(file.size);
 
                 return (
@@ -483,7 +477,7 @@ export default function DownloadsPage() {
                                     </div>
                                   </div>
                                   <a
-                                    href={resolveDownloadUrl(f.url)}
+                                    href={resolveDownloadUrl(f.url, dlOrigin)}
                                     download={f.name || undefined}
                                     style={{
                                       minHeight: 40,
