@@ -1,4 +1,5 @@
 import { getContent } from '@/lib/content';
+import { normalizeDlOrigin } from '@/lib/downloads';
 import { buildPageMetadata, SITE_URL } from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -39,6 +40,7 @@ const DOWNLOADS_JSON_LD = {
 
 export default function Page() {
   const site = getContent('site');
+  const dlOrigin = normalizeDlOrigin(process.env.DL_ORIGIN);
   return (
     <>
       <script
@@ -48,7 +50,7 @@ export default function Page() {
         }}
       />
       <SiteHeader site={site} />
-      <DownloadsPage />
+      <DownloadsPage dlOrigin={dlOrigin} />
       <SiteFooter site={site} />
     </>
   );
